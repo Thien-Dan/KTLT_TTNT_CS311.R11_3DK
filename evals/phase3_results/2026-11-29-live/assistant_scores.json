@@ -1,0 +1,10 @@
+{
+  "judged_turns": 23,
+  "total_turns": 23,
+  "reviewer": {
+    "kind": "assistant",
+    "name": "Codex rubric review; independent human review pending"
+  },
+  "coverage": 1.0,
+  "mean_score": 0.9492753623188406
+}

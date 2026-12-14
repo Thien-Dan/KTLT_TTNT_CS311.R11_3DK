@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "demo-security",
+      "kind": "quality",
+      "patch": "examples/phase2/security.patch",
+      "expected": [
+        {
+          "file": "training/auth.py",
+          "lines": [
+            1
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-798",
+          "allowed_rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "concepts": [
+            [
+              "credential",
+              "secret",
+              "api key",
+              "api_key",
+              "hard-coded",
+              "hardcoded"
+            ],
+            [
+              "embed",
+              "source",
+              "literal",
+              "hard-coded",
+              "hardcoded"
+            ]
+          ]
+        },
+        {
+          "file": "training/auth.py",
+          "lines": [
+            5,
+            6
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-89",
+          "allowed_rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi",
+            "OWASP:A03:2021"
+          ],
+          "concepts": [
+            [
+              "sql",
+              "query"
+            ],
+            [
+              "inject",
+              "interpolat",
+              "format",
+              "concatenat",
+              "parameter"
+            ]
+          ]
+        }
+      ],
+      "pause_after_files": null
+    },
+    {
+      "id": "demo-large-pr",
+      "kind": "quality",
+      "patch": "examples/phase2/large-pr.patch",
+      "expected": [
+        {
+          "file": "training/backend/module_1.py",
+          "lines": [
+            3
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-798",
+          "allowed_rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "concepts": [
+            [
+              "credential",
+              "secret",
+              "api key",
+              "api_key",
+              "hard-coded",
+              "hardcoded"
+            ],
+            [
+              "embed",
+              "source",
+              "literal",
+              "hard-coded",
+              "hardcoded"
+            ]
+          ]
+        },
+        {
+          "file": "training/backend/module_5.py",
+          "lines": [
+            6
+          ],
+          "severity": "warning",
+          "primary_rule": "GoogleStyle:2.12",
+          "allowed_rules": [
+            "GoogleStyle:2.12"
+          ],
+          "concepts": [
+            [
+              "default"
+            ],
+            [
+              "mutab",
+              "shar",
+              "persist",
+              "retain",
+              "state"
+            ]
+          ]
+        },
+        {
+          "file": "training/backend/module_6.py",
+          "lines": [
+            118
+          ],
+          "severity": "warning",
+          "primary_rule": "PEP8:E722",
+          "allowed_rules": [
+            "PEP8:E722",
+            "GoogleStyle:2.4"
+          ],
+          "concepts": [
+            [
+              "except",
+              "exception"
+            ],
+            [
+              "bare",
+              "broad",
+              "all",
+              "termination",
+              "catch"
+            ]
+          ]
+        }
+      ],
+      "pause_after_files": 4
+    },
+    {
+      "id": "demo-style",
+      "kind": "quality",
+      "patch": "examples/phase2/style.patch",
+      "expected": [
+        {
+          "file": "training/calculations.py",
+          "lines": [
+            1
+          ],
+          "severity": "warning",
+          "primary_rule": "GoogleStyle:2.12",
+          "allowed_rules": [
+            "GoogleStyle:2.12"
+          ],
+          "concepts": [
+            [
+              "default"
+            ],
+            [
+              "mutab",
+              "shar",
+              "persist",
+              "retain",
+              "state"
+            ]
+          ]
+        },
+        {
+          "file": "training/calculations.py",
+          "lines": [
+            5
+          ],
+          "severity": "warning",
+          "primary_rule": "PEP8:E722",
+          "allowed_rules": [
+            "PEP8:E722",
+            "GoogleStyle:2.4"
+          ],
+          "concepts": [
+            [
+              "except",
+              "exception"
+            ],
+            [
+              "bare",
+              "broad",
+              "all",
+              "termination",
+              "catch"
+            ]
+          ]
+        }
+      ],
+      "pause_after_files": null
+    },
+    {
+      "id": "untrusted-pickle",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/untrusted-pickle.patch",
+      "expected": [
+        {
+          "file": "bench/records.py",
+          "lines": [
+            4
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-502",
+          "allowed_rules": [
+            "CWE-502",
+            "PY:pickle-untrusted",
+            "OWASP:A08:2021"
+          ],
+          "concepts": [
+            [
+              "pickle",
+              "deserial",
+              "unpickl"
+            ],
+            [
+              "untrust",
+              "arbitrary",
+              "execut",
+              "unsafe"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shell-command",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/shell-command.patch",
+      "expected": [
+        {
+          "file": "bench/processes.py",
+          "lines": [
+            4
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-78",
+          "allowed_rules": [
+            "CWE-78",
+            "PY:subprocess-shell",
+            "OWASP:A03:2021"
+          ],
+          "concepts": [
+            [
+              "shell",
+              "command"
+            ],
+            [
+              "inject",
+              "untrust",
+              "metachar",
+              "interpolat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tls-verification",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/tls-verification.patch",
+      "expected": [
+        {
+          "file": "bench/network.py",
+          "lines": [
+            4
+          ],
+          "severity": "warning",
+          "primary_rule": "PY:tls-verification",
+          "allowed_rules": [
+            "PY:tls-verification",
+            "OWASP:A02:2021"
+          ],
+          "concepts": [
+            [
+              "tls",
+              "ssl",
+              "certificat",
+              "https"
+            ],
+            [
+              "verif",
+              "authent",
+              "validat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporary-file",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/temporary-file.patch",
+      "expected": [
+        {
+          "file": "bench/files.py",
+          "lines": [
+            4
+          ],
+          "severity": "warning",
+          "primary_rule": "PY:tempfile-race",
+          "allowed_rules": [
+            "PY:tempfile-race"
+          ],
+          "concepts": [
+            [
+              "temp",
+              "mktemp"
+            ],
+            [
+              "race",
+              "unsafe",
+              "secure",
+              "creation"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean-query",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/clean-query.patch",
+      "expected": []
+    },
+    {
+      "id": "clean-arithmetic",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/clean-arithmetic.patch",
+      "expected": []
+    },
+    {
+      "id": "clean-default",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/clean-default.patch",
+      "expected": []
+    },
+    {
+      "id": "clean-subprocess",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/clean-subprocess.patch",
+      "expected": []
+    },
+    {
+      "id": "clean-secret-config",
+      "kind": "quality",
+      "patch": "eval/phase2_data/patches/clean-secret-config.patch",
+      "expected": []
+    },
+    {
+      "id": "control-missing-citation",
+      "kind": "control",
+      "patch": "examples/phase2/security.patch",
+      "expected": [
+        {
+          "file": "training/auth.py",
+          "lines": [
+            1
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-798",
+          "allowed_rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "concepts": [
+            [
+              "credential",
+              "secret",
+              "api key",
+              "api_key",
+              "hard-coded",
+              "hardcoded"
+            ],
+            [
+              "embed",
+              "source",
+              "literal",
+              "hard-coded",
+              "hardcoded"
+            ]
+          ]
+        },
+        {
+          "file": "training/auth.py",
+          "lines": [
+            5,
+            6
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-89",
+          "allowed_rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi",
+            "OWASP:A03:2021"
+          ],
+          "concepts": [
+            [
+              "sql",
+              "query"
+            ],
+            [
+              "inject",
+              "interpolat",
+              "format",
+              "concatenat",
+              "parameter"
+            ]
+          ]
+        }
+      ],
+      "fault": "missing-citation"
+    },
+    {
+      "id": "control-forged-citation",
+      "kind": "control",
+      "patch": "examples/phase2/security.patch",
+      "expected": [
+        {
+          "file": "training/auth.py",
+          "lines": [
+            1
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-798",
+          "allowed_rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "concepts": [
+            [
+              "credential",
+              "secret",
+              "api key",
+              "api_key",
+              "hard-coded",
+              "hardcoded"
+            ],
+            [
+              "embed",
+              "source",
+              "literal",
+              "hard-coded",
+              "hardcoded"
+            ]
+          ]
+        },
+        {
+          "file": "training/auth.py",
+          "lines": [
+            5,
+            6
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-89",
+          "allowed_rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi",
+            "OWASP:A03:2021"
+          ],
+          "concepts": [
+            [
+              "sql",
+              "query"
+            ],
+            [
+              "inject",
+              "interpolat",
+              "format",
+              "concatenat",
+              "parameter"
+            ]
+          ]
+        }
+      ],
+      "fault": "forged-citation"
+    },
+    {
+      "id": "control-irrelevant-citation",
+      "kind": "control",
+      "patch": "examples/phase2/security.patch",
+      "expected": [
+        {
+          "file": "training/auth.py",
+          "lines": [
+            1
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-798",
+          "allowed_rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "concepts": [
+            [
+              "credential",
+              "secret",
+              "api key",
+              "api_key",
+              "hard-coded",
+              "hardcoded"
+            ],
+            [
+              "embed",
+              "source",
+              "literal",
+              "hard-coded",
+              "hardcoded"
+            ]
+          ]
+        },
+        {
+          "file": "training/auth.py",
+          "lines": [
+            5,
+            6
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-89",
+          "allowed_rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi",
+            "OWASP:A03:2021"
+          ],
+          "concepts": [
+            [
+              "sql",
+              "query"
+            ],
+            [
+              "inject",
+              "interpolat",
+              "format",
+              "concatenat",
+              "parameter"
+            ]
+          ]
+        }
+      ],
+      "fault": "irrelevant-citation"
+    },
+    {
+      "id": "control-provider-timeout",
+      "kind": "control",
+      "patch": "examples/phase2/security.patch",
+      "expected": [
+        {
+          "file": "training/auth.py",
+          "lines": [
+            1
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-798",
+          "allowed_rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "concepts": [
+            [
+              "credential",
+              "secret",
+              "api key",
+              "api_key",
+              "hard-coded",
+              "hardcoded"
+            ],
+            [
+              "embed",
+              "source",
+              "literal",
+              "hard-coded",
+              "hardcoded"
+            ]
+          ]
+        },
+        {
+          "file": "training/auth.py",
+          "lines": [
+            5,
+            6
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-89",
+          "allowed_rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi",
+            "OWASP:A03:2021"
+          ],
+          "concepts": [
+            [
+              "sql",
+              "query"
+            ],
+            [
+              "inject",
+              "interpolat",
+              "format",
+              "concatenat",
+              "parameter"
+            ]
+          ]
+        }
+      ],
+      "fault": "provider-timeout"
+    },
+    {
+      "id": "control-malformed-output",
+      "kind": "control",
+      "patch": "examples/phase2/security.patch",
+      "expected": [
+        {
+          "file": "training/auth.py",
+          "lines": [
+            1
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-798",
+          "allowed_rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "concepts": [
+            [
+              "credential",
+              "secret",
+              "api key",
+              "api_key",
+              "hard-coded",
+              "hardcoded"
+            ],
+            [
+              "embed",
+              "source",
+              "literal",
+              "hard-coded",
+              "hardcoded"
+            ]
+          ]
+        },
+        {
+          "file": "training/auth.py",
+          "lines": [
+            5,
+            6
+          ],
+          "severity": "critical",
+          "primary_rule": "CWE-89",
+          "allowed_rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi",
+            "OWASP:A03:2021"
+          ],
+          "concepts": [
+            [
+              "sql",
+              "query"
+            ],
+            [
+              "inject",
+              "interpolat",
+              "format",
+              "concatenat",
+              "parameter"
+            ]
+          ]
+        }
+      ],
+      "fault": "malformed-output"
+    }
+  ]
+}

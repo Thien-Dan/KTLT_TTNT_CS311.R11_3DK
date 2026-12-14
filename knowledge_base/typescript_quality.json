@@ -1,0 +1,18 @@
+[
+  {
+    "rule_id": "TS:noUnusedLocals",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Unused declarations in TypeScript",
+    "standard": "TypeScript TSConfig Reference",
+    "url": "https://www.typescriptlang.org/tsconfig/#noUnusedLocals",
+    "excerpt": "TypeScript can report unused local declarations when noUnusedLocals is enabled.",
+    "pattern_description": "Removing the last reference can leave an unused local declaration or import.",
+    "remediation": "Inspect the complete module at the selected commit, then remove a binding only if it has no remaining references and the import has no required side effects.",
+    "keywords": "typescript tsx unused import local declaration noUnusedLocals removed reference icon",
+    "languages": ["typescript"],
+    "applies_when": "The changed code removes a binding's last use and the binding remains declared in the module.",
+    "false_positive_notes": "A removed usage alone does not prove the declaration is unused. Preserve intentional side-effect imports and distinguish lint findings from compiler errors when project settings are unknown.",
+    "content_kind": "curated_summary"
+  }
+]

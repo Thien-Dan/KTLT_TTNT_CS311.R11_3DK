@@ -1,0 +1,511 @@
+[
+  {
+    "rule_id": "CWE-89",
+    "category": "security",
+    "severity": "critical",
+    "title": "SQL injection",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/89.html",
+    "excerpt": "Untrusted input concatenated or formatted into SQL commands",
+    "pattern_description": "Untrusted input concatenated or formatted into SQL commands",
+    "remediation": "Use bound parameters rather than string interpolation",
+    "keywords": "sql injection cursor execute f-string query parameterized",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted data reaches SQL syntax. Placeholder syntax depends on the database driver.",
+    "false_positive_notes": "A constant query with bound parameters is not SQL injection.",
+    "bad_example": "cursor.execute(f\"SELECT * FROM users WHERE name = {username}\")",
+    "good_example": "cursor.execute(\"SELECT * FROM users WHERE name = ?\", (username,))"
+  },
+  {
+    "rule_id": "CWE-798",
+    "category": "security",
+    "severity": "critical",
+    "title": "Hard-coded credentials",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/798.html",
+    "excerpt": "Credentials embedded in source code can be disclosed",
+    "pattern_description": "Credentials embedded in source code can be disclosed",
+    "remediation": "Load secrets from managed configuration and rotate exposed keys",
+    "keywords": "hardcoded api key secret token password",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "A credential literal is embedded in source, including comments or configuration.",
+    "false_positive_notes": "Public identifiers and clearly marked dummy test fixtures may not be usable credentials; inspect scope.",
+    "bad_example": "STRIPE_KEY = \"sk_live_SYNTHETIC_EXAMPLE\"",
+    "good_example": "STRIPE_KEY = os.environ[\"STRIPE_API_KEY\"]"
+  },
+  {
+    "rule_id": "CWE-522",
+    "category": "security",
+    "severity": "warning",
+    "title": "Insufficiently protected credentials",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/522.html",
+    "excerpt": "Authentication credentials are stored or transmitted in a way that permits unauthorized retrieval.",
+    "keywords": "credential secret API key password token getenv sidebar UI display print log response",
+    "languages": ["any"],
+    "content_kind": "curated_summary",
+    "applies_when": "A raw credential value reaches a UI, response, or log where it can be retrieved by an unauthorized party.",
+    "false_positive_notes": "Reading a secret from the environment for internal use, displaying a variable name, or showing configuration status is not disclosure.",
+    "remediation": "Keep the value server-side and display configuration status without the credential."
+  },
+  {
+    "rule_id": "CWE-22",
+    "category": "security",
+    "severity": "critical",
+    "title": "Path traversal",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/22.html",
+    "excerpt": "Untrusted path components can escape intended directories",
+    "pattern_description": "Untrusted path components can escape intended directories",
+    "remediation": "Resolve and constrain paths to a trusted base directory",
+    "keywords": "path traversal ../ directory file",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted path components can escape intended directories",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-94",
+    "category": "security",
+    "severity": "critical",
+    "title": "Code injection",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/94.html",
+    "excerpt": "Untrusted input interpreted as code enables arbitrary execution",
+    "pattern_description": "Untrusted input interpreted as code enables arbitrary execution",
+    "remediation": "Avoid eval and exec on untrusted data",
+    "keywords": "eval exec code injection rce",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted input interpreted as code enables arbitrary execution",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-918",
+    "category": "security",
+    "severity": "critical",
+    "title": "Server-side request forgery",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/918.html",
+    "excerpt": "Untrusted URL targets can trigger unauthorized server-side requests",
+    "pattern_description": "Untrusted URL targets can trigger unauthorized server-side requests",
+    "remediation": "Allowlist destinations and block internal addresses",
+    "keywords": "ssrf requests url internal metadata",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted URL targets can trigger unauthorized server-side requests",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-862",
+    "category": "security",
+    "severity": "critical",
+    "title": "Missing authorization",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/862.html",
+    "excerpt": "Sensitive operations lack a required authorization check",
+    "pattern_description": "Sensitive operations lack a required authorization check",
+    "remediation": "Verify permissions on each protected operation",
+    "keywords": "idor missing authorization access control",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Sensitive operations lack a required authorization check",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-639",
+    "category": "security",
+    "severity": "critical",
+    "title": "Authorization bypass through user-controlled key",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/639.html",
+    "excerpt": "User-controlled object identifiers may expose other users' records",
+    "pattern_description": "User-controlled object identifiers may expose other users' records",
+    "remediation": "Authorize access to each referenced object",
+    "keywords": "idor user id object ownership",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "User-controlled object identifiers may expose other users' records",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-79",
+    "category": "security",
+    "severity": "critical",
+    "title": "Cross-site scripting",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/79.html",
+    "excerpt": "Untrusted input reaches a browser without context-aware output encoding",
+    "pattern_description": "Untrusted input reaches a browser without context-aware output encoding",
+    "remediation": "Escape output for its HTML context",
+    "keywords": "xss html script injection",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted input reaches a browser without context-aware output encoding",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-78",
+    "category": "security",
+    "severity": "critical",
+    "title": "OS command injection",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/78.html",
+    "excerpt": "Untrusted input becomes part of an operating system command",
+    "pattern_description": "Untrusted input becomes part of an operating system command",
+    "remediation": "Avoid shell execution and use argument arrays",
+    "keywords": "subprocess shell true command injection",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted input becomes part of an operating system command",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-502",
+    "category": "security",
+    "severity": "critical",
+    "title": "Unsafe deserialization",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/502.html",
+    "excerpt": "Untrusted serialized data may instantiate dangerous objects",
+    "pattern_description": "Untrusted serialized data may instantiate dangerous objects",
+    "remediation": "Use safe formats and validate incoming data",
+    "keywords": "pickle yaml load deserialize",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted serialized data may instantiate dangerous objects",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-400",
+    "category": "security",
+    "severity": "warning",
+    "title": "Uncontrolled resource consumption",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/400.html",
+    "excerpt": "Unbounded operations can exhaust time or memory",
+    "pattern_description": "Unbounded operations can exhaust time or memory",
+    "remediation": "Apply bounded limits and resource quotas",
+    "keywords": "resource exhaustion infinite loop limit",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Unbounded operations can exhaust time or memory",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "CWE-369",
+    "category": "logic",
+    "severity": "warning",
+    "title": "Divide by zero",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/369.html",
+    "excerpt": "Arithmetic may divide by a zero-valued denominator",
+    "pattern_description": "Arithmetic may divide by a zero-valued denominator",
+    "remediation": "Validate denominator before division",
+    "keywords": "division zero denominator average empty",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Arithmetic may divide by a zero-valued denominator",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "OWASP:A01:2021",
+    "category": "security",
+    "severity": "critical",
+    "title": "Broken Access Control",
+    "standard": "OWASP Top 10 (2021)",
+    "url": "https://owasp.org/Top10/A01_2021-Broken_Access_Control/",
+    "excerpt": "Access control failures allow unauthorized actions or disclosures",
+    "pattern_description": "Access control failures allow unauthorized actions or disclosures",
+    "remediation": "Enforce server-side object and operation authorization",
+    "keywords": "broken access control idor authorization",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Access control failures allow unauthorized actions or disclosures",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "OWASP:A02:2021",
+    "category": "security",
+    "severity": "critical",
+    "title": "Cryptographic Failures",
+    "standard": "OWASP Top 10 (2021)",
+    "url": "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/",
+    "excerpt": "Weak or missing protection can expose sensitive data",
+    "pattern_description": "Weak or missing protection can expose sensitive data",
+    "remediation": "Use established encryption and safe key management",
+    "keywords": "crypto plaintext encryption sensitive data",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Weak or missing protection can expose sensitive data",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "OWASP:A03:2021",
+    "category": "security",
+    "severity": "critical",
+    "title": "Injection",
+    "standard": "OWASP Top 10 (2021)",
+    "url": "https://owasp.org/Top10/A03_2021-Injection/",
+    "excerpt": "Untrusted data is interpreted as part of a command or query",
+    "pattern_description": "Untrusted data is interpreted as part of a command or query",
+    "remediation": "Separate data from commands with parameterized interfaces",
+    "keywords": "sql injection xss command",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted data is interpreted as part of a command or query",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "OWASP:A05:2021",
+    "category": "security",
+    "severity": "warning",
+    "title": "Security Misconfiguration",
+    "standard": "OWASP Top 10 (2021)",
+    "url": "https://owasp.org/Top10/A05_2021-Security_Misconfiguration/",
+    "excerpt": "Insecure defaults and configurations increase attack surface",
+    "pattern_description": "Insecure defaults and configurations increase attack surface",
+    "remediation": "Harden configuration and disable unnecessary capabilities",
+    "keywords": "debug true insecure config",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Insecure defaults and configurations increase attack surface",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "OWASP:A07:2021",
+    "category": "security",
+    "severity": "critical",
+    "title": "Identification and Authentication Failures",
+    "standard": "OWASP Top 10 (2021)",
+    "url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/",
+    "excerpt": "Weak identity and session controls enable account compromise",
+    "pattern_description": "Weak identity and session controls enable account compromise",
+    "remediation": "Use secure authentication and session handling",
+    "keywords": "authentication login session password",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Weak identity and session controls enable account compromise",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "OWASP:A08:2021",
+    "category": "security",
+    "severity": "critical",
+    "title": "Software and Data Integrity Failures",
+    "standard": "OWASP Top 10 (2021)",
+    "url": "https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/",
+    "excerpt": "Untrusted software or data may be processed without integrity checks",
+    "pattern_description": "Untrusted software or data may be processed without integrity checks",
+    "remediation": "Verify integrity and use trusted update channels",
+    "keywords": "unsafe deserialize integrity dependency",
+    "languages": [
+      "any"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Untrusted software or data may be processed without integrity checks",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "PEP8:E722",
+    "category": "style",
+    "severity": "warning",
+    "title": "Avoid bare except",
+    "standard": "PEP 8",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "excerpt": "A bare except catches exceptions that should generally propagate",
+    "pattern_description": "A bare except catches exceptions that should generally propagate",
+    "remediation": "Catch specific exception classes instead",
+    "keywords": "bare except except:",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "A bare except also intercepts termination-related exceptions.",
+    "false_positive_notes": "A bare handler that performs cleanup and immediately re-raises can be intentional; inspect control flow.",
+    "bad_example": "try:\n    run()\nexcept:\n    pass",
+    "good_example": "try:\n    run()\nexcept ValueError:\n    handle_error()"
+  },
+  {
+    "rule_id": "PEP8:E501",
+    "category": "style",
+    "severity": "info",
+    "title": "Line length guidance",
+    "standard": "PEP 8",
+    "url": "https://peps.python.org/pep-0008/#maximum-line-length",
+    "excerpt": "PEP 8 recommends limiting code lines to 79 characters",
+    "pattern_description": "PEP 8 recommends limiting code lines to 79 characters",
+    "remediation": "Break long statements into readable lines",
+    "keywords": "long line length formatting",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "PEP 8 recommends limiting code lines to 79 characters",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "PEP8:Naming",
+    "category": "style",
+    "severity": "info",
+    "title": "Naming conventions",
+    "standard": "PEP 8",
+    "url": "https://peps.python.org/pep-0008/#naming-conventions",
+    "excerpt": "Functions and variables should normally use lowercase words separated by underscores",
+    "pattern_description": "Functions and variables should normally use lowercase words separated by underscores",
+    "remediation": "Use snake_case for functions and variables",
+    "keywords": "naming function variable snake case",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Functions and variables should normally use lowercase words separated by underscores",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "PEP8:Imports",
+    "category": "style",
+    "severity": "info",
+    "title": "Import grouping",
+    "standard": "PEP 8",
+    "url": "https://peps.python.org/pep-0008/#imports",
+    "excerpt": "Imports should normally be on separate lines and grouped consistently",
+    "pattern_description": "Imports should normally be on separate lines and grouped consistently",
+    "remediation": "Separate and group imports per PEP 8",
+    "keywords": "imports order style",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Imports should normally be on separate lines and grouped consistently",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "PEP257:OneLine",
+    "category": "style",
+    "severity": "info",
+    "title": "One-line docstrings",
+    "standard": "PEP 257",
+    "url": "https://peps.python.org/pep-0257/#one-line-docstrings",
+    "excerpt": "One-line docstrings should fit on one line and use triple double quotes",
+    "pattern_description": "One-line docstrings should fit on one line and use triple double quotes",
+    "remediation": "Use concise triple-double-quoted docstrings",
+    "keywords": "docstring one line documentation",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "One-line docstrings should fit on one line and use triple double quotes",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "PEP257:MultiLine",
+    "category": "style",
+    "severity": "info",
+    "title": "Multi-line docstrings",
+    "standard": "PEP 257",
+    "url": "https://peps.python.org/pep-0257/#multi-line-docstrings",
+    "excerpt": "Multi-line docstrings should have a summary followed by a blank line",
+    "pattern_description": "Multi-line docstrings should have a summary followed by a blank line",
+    "remediation": "Separate summary and details in docstrings",
+    "keywords": "docstring multiline summary",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Multi-line docstrings should have a summary followed by a blank line",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "GoogleStyle:2.12",
+    "category": "style",
+    "severity": "warning",
+    "title": "Default argument values",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#212-default-argument-values",
+    "excerpt": "Mutable default arguments can retain state across function calls",
+    "pattern_description": "Mutable default arguments can retain state across function calls",
+    "remediation": "Use None and create a fresh list or dict inside the function",
+    "keywords": "mutable default argument def data=[]",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "A mutable object used as a default retains mutations between calls.",
+    "false_positive_notes": "An intentionally shared object with documented behavior may be acceptable; None and immutable defaults are different.",
+    "bad_example": "def process(data=[]): ...",
+    "good_example": "def process(data=None):\n    if data is None:\n        data = []"
+  },
+  {
+    "rule_id": "GoogleStyle:2.4",
+    "category": "style",
+    "severity": "warning",
+    "title": "Exceptions",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#24-exceptions",
+    "excerpt": "Exception handlers should be specific and should not silently suppress failures",
+    "pattern_description": "Exception handlers should be specific and should not silently suppress failures",
+    "remediation": "Catch explicit exception types and handle errors deliberately",
+    "keywords": "except bare exceptions error handling",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Exception handlers should be specific and should not silently suppress failures",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  },
+  {
+    "rule_id": "GoogleStyle:3.16",
+    "category": "style",
+    "severity": "info",
+    "title": "Naming",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#316-naming",
+    "excerpt": "Google Python style defines conventions for naming variables and functions",
+    "pattern_description": "Google Python style defines conventions for naming variables and functions",
+    "remediation": "Use descriptive and consistent names",
+    "keywords": "naming conventions python",
+    "languages": [
+      "python"
+    ],
+    "content_kind": "curated_summary",
+    "applies_when": "Google Python style defines conventions for naming variables and functions",
+    "false_positive_notes": "Check actual changed code, data provenance, surrounding guards and project conventions before reporting."
+  }
+]

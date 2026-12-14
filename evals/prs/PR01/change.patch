@@ -1,0 +1,48 @@
+diff --git a/app/services/inventory.py b/app/services/inventory.py
+index 7ef86ae..cf1d00a 100644
+--- a/app/services/inventory.py
++++ b/app/services/inventory.py
+@@ -49,10 +49,13 @@ def update_inventory(db: Session, product_id: int, data: InventoryUpdate) -> Inv
+ 
+ 
+ def adjust_inventory(db: Session, product_id: int, data: InventoryAdjust) -> Inventory:
++    """Change the stock level. It may drop to the reserved quantity, but not below it."""
+     inv = get_inventory(db, product_id)
+     new_quantity = inv.quantity + data.change
+     if new_quantity < 0:
+         raise HTTPException(status_code=400, detail="Inventory cannot go below zero")
++    if new_quantity <= inv.reserved:
++        raise HTTPException(status_code=400, detail="Inventory cannot go below the reserved quantity")
+     inv.quantity = new_quantity
+     db.add(InventoryLog(product_id=product_id, change=data.change, reason=data.reason))
+     db.commit()
+diff --git a/tests/test_inventory.py b/tests/test_inventory.py
+index 7698d46..0329409 100644
+--- a/tests/test_inventory.py
++++ b/tests/test_inventory.py
+@@ -1,3 +1,6 @@
++from app.models.inventory import Inventory
++
++
+ def test_create_inventory(client, admin_auth_headers, product_and_inventory):
+     resp = client.get(f"/inventory/{product_and_inventory}", headers=admin_auth_headers)
+     assert resp.status_code == 200
+@@ -36,6 +39,18 @@ def test_adjust_below_zero_rejected(client, admin_auth_headers, product_and_inve
+     assert resp.status_code == 400
+ 
+ 
++def test_adjust_below_reserved_rejected(client, db, admin_auth_headers, product_and_inventory):
++    inv = db.query(Inventory).filter(Inventory.product_id == product_and_inventory).one()
++    inv.reserved = 20
++    db.commit()
++    resp = client.post(
++        f"/inventory/{product_and_inventory}/adjust",
++        json={"change": -40, "reason": "correction"},
++        headers=admin_auth_headers,
++    )
++    assert resp.status_code == 400
++
++
+ def test_low_stock_detection(client, admin_auth_headers):
+     p = client.post(
+         "/products",

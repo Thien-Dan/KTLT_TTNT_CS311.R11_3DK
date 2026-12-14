@@ -1,0 +1,14 @@
+- id: PR10-B1
+  file: app/routers/admin.py
+  line: 43
+  line_range: [42, 44]
+  category: security
+  severity: critical
+  description: "Endpoint admin thiếu require_admin nên ai cũng xem được email và chi tiêu của khách hàng."
+- id: PR10-B2
+  file: app/services/analytics.py
+  line: 87
+  line_range: [86, 87]
+  category: performance
+  severity: major
+  description: "Tải user.orders riêng cho từng người dùng (N+1)."

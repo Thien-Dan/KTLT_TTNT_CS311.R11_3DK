@@ -1,0 +1,11 @@
+[
+  {
+    "id": "PILOT-01-B1",
+    "file": "booking/capacity.py",
+    "line": 3,
+    "line_range": [3, 3],
+    "category": "logic",
+    "severity": "major",
+    "description": "Từ chối đặt chỗ vừa đủ sức chứa vì dùng phép so sánh nghiêm ngặt."
+  }
+]

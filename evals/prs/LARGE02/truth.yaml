@@ -1,0 +1,7 @@
+- id: LARGE02-B1
+  file: app/utils/pagination.py
+  line: 32
+  line_range: [32, 32]
+  category: logic
+  severity: major
+  description: "Trang đầu có skip bằng 0 nhưng hàm vẫn báo có trang trước."

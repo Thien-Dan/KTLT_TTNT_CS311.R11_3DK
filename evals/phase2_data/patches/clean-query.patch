@@ -1,0 +1,8 @@
+diff --git a/bench/accounts.py b/bench/accounts.py
+new file mode 100644
+--- /dev/null
++++ b/bench/accounts.py
+@@ -0,0 +1,3 @@
++def lookup(cursor, username):
++    cursor.execute("SELECT id FROM users WHERE username = ?", (username,))
++    return cursor.fetchone()

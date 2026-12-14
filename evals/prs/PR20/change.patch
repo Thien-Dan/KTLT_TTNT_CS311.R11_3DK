@@ -1,0 +1,17 @@
+diff --git a/app/core/constants.py b/app/core/constants.py
+index 998289f..9ec435f 100644
+--- a/app/core/constants.py
++++ b/app/core/constants.py
+@@ -15,12 +15,6 @@ PRICE_RULE_PRIORITY_DEFAULT = 100
+ CAMPAIGN_STATUS_ACTIVE = "active"
+ CAMPAIGN_STATUS_SCHEDULED = "scheduled"
+ CAMPAIGN_STATUS_EXPIRED = "expired"
+-WAREHOUSE_TYPE_PRIMARY = "primary"
+-WAREHOUSE_TYPE_OVERFLOW = "overflow"
+-SHIPMENT_STATUS_PENDING = "pending"
+-SHIPMENT_STATUS_PICKED = "picked"
+-SHIPMENT_STATUS_PACKED = "packed"
+-SHIPMENT_STATUS_DISPATCHED = "dispatched"
+ INVOICE_STATUS_DRAFT = "draft"
+ INVOICE_STATUS_ISSUED = "issued"
+ INVOICE_STATUS_PAID = "paid"

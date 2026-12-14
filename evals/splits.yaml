@@ -1,0 +1,2 @@
+# Không xem kết quả hoặc chỉnh prompt theo các PR này. Các PR còn lại thuộc tập phát triển (dev).
+holdout: [PR05, PR07, PR08, PR11, PR13, PR18, PR20]

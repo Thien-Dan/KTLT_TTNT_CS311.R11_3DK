@@ -1,0 +1,26 @@
+{
+  "tested_core_commit": "ef3830c",
+  "production_manifest_matches_final_targeted_run": true,
+  "full_python_tests": {
+    "passed": 380,
+    "skipped": 4
+  },
+  "original_databases_unchanged": true,
+  "large_recovery_only_failed_perf_on_metrics": true,
+  "large_input_patch_hash_verified": true,
+  "publish_model_calls": 0,
+  "schema_and_grounding_bypassed": false,
+  "model_code_executed": false,
+  "old_generated_code_syntax_errors_found": [
+    {
+      "revision": "v3",
+      "case": "sql_discussion",
+      "turn": 3,
+      "block": 1,
+      "line": 30,
+      "error": "unterminated triple-quoted string literal (detected at line 45)"
+    }
+  ],
+  "credential_pattern_scan": "no matching PAT/key patterns in curated JSON",
+  "independent_human_review": false
+}

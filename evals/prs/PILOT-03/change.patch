@@ -1,0 +1,9 @@
+diff --git a/booking/capacity.py b/booking/capacity.py
+--- a/booking/capacity.py
++++ b/booking/capacity.py
+@@ -1,3 +1,4 @@
+ def can_accept(occupied, requested, capacity):
+     """Return whether requested seats fit, including an exact fill."""
+-    return occupied + requested <= capacity
++    occupied_after_booking = occupied + requested
++    return occupied_after_booking <= capacity

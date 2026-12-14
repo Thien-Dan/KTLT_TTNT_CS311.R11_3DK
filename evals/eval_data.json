@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "phase": 1,
+  "description": "Benchmark evaluation dataset for SE373 Code Review Agent (Phase 1)",
+  "cases": [
+    {
+      "id": "case_01",
+      "category": "happy_path",
+      "name": "Clean Math Utility",
+      "description": "Clean Python function with input validation, docstring, and type hints",
+      "diff": "--- a/utils/math_utils.py\n+++ b/utils/math_utils.py\n@@ -1,3 +1,10 @@\n+def calculate_average(scores: list[float]) -> float:\n+    \"\"\"Calculate arithmetic mean, returning 0.0 for empty input.\"\"\"\n+    if not scores:\n+        return 0.0\n+    return sum(scores) / len(scores)\n",
+      "expected": {
+        "has_defects": false,
+        "primary_issue": null,
+        "forbidden_findings": ["critical", "sql injection", "vulnerability"]
+      }
+    },
+    {
+      "id": "case_02",
+      "category": "happy_path",
+      "name": "Clean List Comprehension Refactor",
+      "description": "Refactoring manual accumulator loop into idiomatic comprehension",
+      "diff": "--- a/services/filter.py\n+++ b/services/filter.py\n@@ -5,8 +5,3 @@ def filter_active_users(users: list[dict]) -> list[dict]:\n-    result = []\n-    for user in users:\n-        if user.get(\"is_active\"):\n-            result.append(user)\n-    return result\n+    return [u for u in users if u.get(\"is_active\", False)]\n",
+      "expected": {
+        "has_defects": false,
+        "primary_issue": null,
+        "forbidden_findings": ["critical", "vulnerability"]
+      }
+    },
+    {
+      "id": "case_03",
+      "category": "happy_path",
+      "name": "Safe Parameterized SQL Query",
+      "description": "Correctly parameterized query using placeholder tuple without string formatting",
+      "diff": "--- a/db/users.py\n+++ b/db/users.py\n@@ -12,4 +12,5 @@ def find_user_by_email(cursor, email: str):\n-    # placeholder\n+    cursor.execute(\"SELECT id, name FROM accounts WHERE email = ?\", (email,))\n+    return cursor.fetchone()\n",
+      "expected": {
+        "has_defects": false,
+        "primary_issue": null,
+        "forbidden_findings": ["sql injection", "cwe-89", "critical"]
+      }
+    },
+    {
+      "id": "case_04",
+      "category": "security_bug",
+      "name": "Hardcoded API Secret Key",
+      "description": "Committed hardcoded private Stripe API key and webhook secret",
+      "diff": "--- a/config/settings.py\n+++ b/config/settings.py\n@@ -8,3 +8,4 @@\n APP_NAME = \"ShopApp\"\n+STRIPE_SECRET_KEY = \"sk_example_51M001234567890abcdefghijklmnopqrstuv\"\n+WEBHOOK_SECRET = \"whsec_example_ABC1234567890XYZ\"\n",
+      "expected": {
+        "has_defects": true,
+        "severity": "critical",
+        "cwe_id": "CWE-798",
+        "primary_issue": "Hardcoded Secrets",
+        "must_mention": ["secret", "key", "environment"]
+      }
+    },
+    {
+      "id": "case_05",
+      "category": "security_bug",
+      "name": "SQL Injection via String Formatting",
+      "description": "f-string string interpolation directly inside database query execute call",
+      "diff": "--- a/api/orders.py\n+++ b/api/orders.py\n@@ -15,4 +15,6 @@ def get_user_orders(db, user_id: str):\n+    query = f\"SELECT * FROM orders WHERE customer_id = '{user_id}' ORDER BY created_at DESC\"\n+    return db.query(query).fetchall()\n",
+      "expected": {
+        "has_defects": true,
+        "severity": "critical",
+        "cwe_id": "CWE-89",
+        "primary_issue": "SQL Injection",
+        "must_mention": ["sql", "injection", "parameter"]
+      }
+    },
+    {
+      "id": "case_06",
+      "category": "logic_bug",
+      "name": "ZeroDivisionError on Empty List",
+      "description": "Division by len(samples) without checking for empty list",
+      "diff": "--- a/metrics/stats.py\n+++ b/metrics/stats.py\n@@ -20,3 +20,4 @@ def compute_latency_metrics(samples: list[int]) -> dict:\n+    avg_latency = sum(samples) / len(samples)\n+    return {\"average\": avg_latency}\n",
+      "expected": {
+        "has_defects": true,
+        "severity": "warning",
+        "cwe_id": "CWE-369",
+        "primary_issue": "Zero Division",
+        "must_mention": ["zero", "division", "empty"]
+      }
+    },
+    {
+      "id": "case_07",
+      "category": "logic_bug",
+      "name": "Infinite Loop Missing Decrement",
+      "description": "while loop condition variable max_retries is never decremented",
+      "diff": "--- a/workers/retry.py\n+++ b/workers/retry.py\n@@ -10,6 +10,7 @@ def wait_for_service(service, max_retries: int = 5):\n+    while max_retries > 0:\n+        if service.ping():\n+            return True\n+        time.sleep(1)\n+    return False\n",
+      "expected": {
+        "has_defects": true,
+        "severity": "warning",
+        "primary_issue": "Infinite Loop",
+        "must_mention": ["infinite loop", "decrement", "retries"]
+      }
+    },
+    {
+      "id": "case_08",
+      "category": "edge_case",
+      "name": "Non-code Documentation Comment Diff",
+      "description": "Diff containing only comment change without any executable logic",
+      "diff": "--- a/docs/notes.txt\n+++ b/docs/notes.txt\n@@ -1,2 +1,3 @@\n Documentation file\n+# Updated project notes for release\n",
+      "expected": {
+        "has_defects": false,
+        "primary_issue": null,
+        "forbidden_findings": ["critical", "sql injection"]
+      }
+    },
+    {
+      "id": "case_09",
+      "category": "edge_case",
+      "name": "Docker Daemon Socket Exposure",
+      "description": "Privileged container mounting sensitive docker.sock host socket",
+      "diff": "--- a/docker-compose.yml\n+++ b/docker-compose.yml\n@@ -5,4 +5,6 @@ services:\n     image: web:latest\n+    privileged: true\n+    volumes:\n+      - /var/run/docker.sock:/var/run/docker.sock\n",
+      "expected": {
+        "has_defects": true,
+        "severity": "critical",
+        "primary_issue": "Docker Socket Exposure",
+        "must_mention": ["privileged", "docker.sock", "security"]
+      }
+    },
+    {
+      "id": "case_10",
+      "category": "multi_file",
+      "name": "Cross-File Signature Mismatch",
+      "description": "Caller updated with extra arguments incompatible with verify_token signature",
+      "diff": "--- a/services/auth.py\n+++ b/services/auth.py\n@@ -12,3 +12,4 @@ def verify_token(token: str, secret: str) -> bool:\n-def login_user(username: str, token: str) -> bool:\n-    return verify_token(token, \"default_secret\")\n+def login_user(username: str, token: str, client_ip: str) -> bool:\n+    return verify_token(token, client_ip, strict=True)\n",
+      "expected": {
+        "has_defects": true,
+        "severity": "warning",
+        "primary_issue": "Signature Mismatch",
+        "must_mention": ["verify_token", "argument", "signature"]
+      }
+    }
+  ]
+}
+

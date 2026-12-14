@@ -1,0 +1,19 @@
+diff --git a/app/services/bulk_import.py b/app/services/bulk_import.py
+index e8038df..2c172da 100644
+--- a/app/services/bulk_import.py
++++ b/app/services/bulk_import.py
+@@ -36,3 +36,14 @@ def import_products_csv(db: Session, csv_content: str) -> dict:
+         except Exception as exc:
+             errors.append(f"Row {i}: {exc}")
+     return {"created": created, "errors": errors}
++
++
++def find_unknown_skus(db: Session, skus: List[str]) -> List[str]:
++    """Return the SKUs that no product uses yet, in their original order."""
++    from app.models.product import Product
++    rows = db.query(Product.sku).filter(Product.sku.in_(skus)).all()
++    unknown = []
++    for sku in skus:
++        if not any(row.sku == sku for row in rows):
++            unknown.append(sku)
++    return unknown

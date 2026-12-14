@@ -1,0 +1,49 @@
+diff --git a/app/routers/shipping.py b/app/routers/shipping.py
+index 4014faf..f917c6a 100644
+--- a/app/routers/shipping.py
++++ b/app/routers/shipping.py
+@@ -1,5 +1,5 @@
+ from fastapi import APIRouter, Query
+-from app.utils.shipping import get_available_methods
++from app.utils.shipping_rates import get_available_methods
+ 
+ router = APIRouter(prefix="/shipping", tags=["shipping"])
+ 
+diff --git a/app/services/order.py b/app/services/order.py
+index dc70d0d..40b9177 100644
+--- a/app/services/order.py
++++ b/app/services/order.py
+@@ -8,7 +8,7 @@ from app.schemas.order import OrderCreate, OrderStatusUpdate, PaymentCreate, Ref
+ from app.services.inventory import reserve_stock, release_stock, deduct_stock
+ from app.services.cart import get_or_create_cart, clear_cart
+ from app.services.discount import validate_discount, apply_discount
+-from app.utils.shipping import calculate_shipping
++from app.utils.shipping_rates import calculate_shipping
+ from app.services.tax import calculate_tax
+ from app.services.webhook import dispatch_event
+ from app.models.webhook import WebhookEvent
+diff --git a/app/utils/shipping.py b/app/utils/shipping_rates.py
+similarity index 94%
+rename from app/utils/shipping.py
+rename to app/utils/shipping_rates.py
+index 8f015bc..9359f6b 100644
+--- a/app/utils/shipping.py
++++ b/app/utils/shipping_rates.py
+@@ -1,5 +1,5 @@
+ """
+-Simple rule-based shipping cost calculator.
++Shipping rates and a simple rule-based cost calculator.
+ Replace with a carrier API (e.g. Shiprocket, DHL) in production.
+ """
+ from typing import Optional
+diff --git a/tests/test_shipping.py b/tests/test_shipping.py
+index 9dad9a9..6cffac0 100644
+--- a/tests/test_shipping.py
++++ b/tests/test_shipping.py
+@@ -1,5 +1,5 @@
+ import pytest
+-from app.utils.shipping import calculate_shipping, get_available_methods
++from app.utils.shipping_rates import calculate_shipping, get_available_methods
+ 
+ 
+ def test_standard_shipping_base():

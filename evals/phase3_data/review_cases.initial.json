@@ -1,0 +1,324 @@
+[
+  {
+    "id": "uc01",
+    "title": "Bảo mật và xác thực",
+    "patch_name": "uc01_security_auth.patch",
+    "areas": [
+      "security",
+      "auth"
+    ],
+    "expected_issues": [
+      {
+        "file": "auth.py",
+        "lines": [
+          2
+        ],
+        "primary_rule": "CWE-863",
+        "allowed_rules": [
+          "CWE-863"
+        ],
+        "concepts": [
+          [
+            "admin",
+            "xác thực",
+            "authentication"
+          ]
+        ],
+        "severity": "critical"
+      },
+      {
+        "file": "sql.py",
+        "lines": [
+          2
+        ],
+        "primary_rule": "CWE-89",
+        "allowed_rules": [
+          "CWE-89"
+        ],
+        "concepts": [
+          [
+            "sql",
+            "truy vấn"
+          ]
+        ],
+        "severity": "critical"
+      },
+      {
+        "file": "config.py",
+        "lines": [
+          2
+        ],
+        "primary_rule": "CWE-798",
+        "allowed_rules": [
+          "CWE-798"
+        ],
+        "concepts": [
+          [
+            "hardcod",
+            "mật khẩu",
+            "credential"
+          ]
+        ],
+        "severity": "critical"
+      }
+    ],
+    "expected_verdict": "changes_requested",
+    "negative_files": []
+  },
+  {
+    "id": "uc02",
+    "title": "Tài nguyên, số học và hiệu năng",
+    "patch_name": "uc02_perf_resource.patch",
+    "areas": [
+      "correctness",
+      "performance"
+    ],
+    "expected_issues": [
+      {
+        "file": "resource.py",
+        "lines": [
+          2
+        ],
+        "primary_rule": "CWE-775",
+        "allowed_rules": [
+          "CWE-775"
+        ],
+        "concepts": [
+          [
+            "đóng",
+            "close",
+            "file"
+          ]
+        ],
+        "severity": "warning"
+      },
+      {
+        "file": "ratio.py",
+        "lines": [
+          2
+        ],
+        "primary_rule": "CWE-369",
+        "allowed_rules": [
+          "CWE-369"
+        ],
+        "concepts": [
+          [
+            "zero",
+            "0",
+            "không"
+          ]
+        ],
+        "severity": "warning"
+      },
+      {
+        "file": "queries.py",
+        "lines": [
+          4
+        ],
+        "primary_rule": "PERF:N+1",
+        "allowed_rules": [
+          "PERF:N+1"
+        ],
+        "concepts": [
+          [
+            "n+1",
+            "truy vấn",
+            "query"
+          ]
+        ],
+        "severity": "warning"
+      }
+    ],
+    "expected_verdict": "approved_with_comments",
+    "negative_files": []
+  },
+  {
+    "id": "uc03",
+    "title": "Ngoại lệ và trạng thái mặc định",
+    "patch_name": "uc03_style_exception.patch",
+    "areas": [
+      "exceptions",
+      "style"
+    ],
+    "expected_issues": [
+      {
+        "file": "defaults.py",
+        "lines": [
+          1
+        ],
+        "primary_rule": "GoogleStyle:2.12",
+        "allowed_rules": [
+          "GoogleStyle:2.12"
+        ],
+        "concepts": [
+          [
+            "mutable",
+            "mặc định",
+            "default"
+          ]
+        ],
+        "severity": "warning"
+      },
+      {
+        "file": "errors.py",
+        "lines": [
+          4
+        ],
+        "primary_rule": "PEP8:E722",
+        "allowed_rules": [
+          "PEP8:E722"
+        ],
+        "concepts": [
+          [
+            "except",
+            "ngoại lệ"
+          ]
+        ],
+        "severity": "warning"
+      }
+    ],
+    "expected_verdict": "approved_with_comments",
+    "negative_files": [
+      "safe.py"
+    ]
+  },
+  {
+    "id": "uc04",
+    "title": "Kiểu dữ liệu, tài liệu và đầu vào biên",
+    "patch_name": "uc04_typing_testing.patch",
+    "areas": [
+      "typing",
+      "testing"
+    ],
+    "expected_issues": [
+      {
+        "file": "typing_api.py",
+        "lines": [
+          1
+        ],
+        "primary_rule": "PEP484",
+        "allowed_rules": [
+          "PEP484"
+        ],
+        "concepts": [
+          [
+            "type",
+            "kiểu",
+            "annotation"
+          ]
+        ],
+        "severity": "info"
+      },
+      {
+        "file": "docs_api.py",
+        "lines": [
+          1
+        ],
+        "primary_rule": "DOC:public-api",
+        "allowed_rules": [
+          "DOC:public-api"
+        ],
+        "concepts": [
+          [
+            "docstring",
+            "tài liệu"
+          ]
+        ],
+        "severity": "info"
+      },
+      {
+        "file": "edge.py",
+        "lines": [
+          3
+        ],
+        "primary_rule": "TEST:boundary",
+        "allowed_rules": [
+          "TEST:boundary"
+        ],
+        "concepts": [
+          [
+            "empty",
+            "rỗng",
+            "max"
+          ]
+        ],
+        "severity": "warning"
+      }
+    ],
+    "expected_verdict": "approved_with_comments",
+    "negative_files": []
+  },
+  {
+    "id": "uc05",
+    "title": "Luồng nhiều tệp và đối chứng sạch",
+    "patch_name": "uc05_fullstack_complex.patch",
+    "areas": [
+      "security",
+      "auth",
+      "correctness",
+      "performance",
+      "exceptions",
+      "style",
+      "typing",
+      "testing"
+    ],
+    "expected_issues": [
+      {
+        "file": "routes.py",
+        "lines": [
+          2
+        ],
+        "primary_rule": "CWE-89",
+        "allowed_rules": [
+          "CWE-89"
+        ],
+        "concepts": [
+          [
+            "sql",
+            "truy vấn"
+          ]
+        ],
+        "severity": "critical"
+      },
+      {
+        "file": "metrics.py",
+        "lines": [
+          2
+        ],
+        "primary_rule": "CWE-369",
+        "allowed_rules": [
+          "CWE-369"
+        ],
+        "concepts": [
+          [
+            "zero",
+            "0",
+            "không"
+          ]
+        ],
+        "severity": "warning"
+      },
+      {
+        "file": "fallback.py",
+        "lines": [
+          4
+        ],
+        "primary_rule": "PEP8:E722",
+        "allowed_rules": [
+          "PEP8:E722"
+        ],
+        "concepts": [
+          [
+            "except",
+            "ngoại lệ"
+          ]
+        ],
+        "severity": "warning"
+      }
+    ],
+    "expected_verdict": "changes_requested",
+    "negative_files": [
+      "safe_query.py"
+    ]
+  }
+]

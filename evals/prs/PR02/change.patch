@@ -1,0 +1,42 @@
+diff --git a/app/services/product.py b/app/services/product.py
+index 30792a8..5131b41 100644
+--- a/app/services/product.py
++++ b/app/services/product.py
+@@ -4,6 +4,7 @@ from fastapi import HTTPException
+ from app.models.product import Product, Category
+ from app.models.inventory import Inventory
+ from app.schemas.product import ProductCreate, ProductUpdate, CategoryCreate
++from app.services.inventory import get_inventory
+ from app.utils.pagination import paginate
+ from typing import Optional
+ 
+@@ -93,6 +94,11 @@ def get_products(
+     return paginate(q, skip, limit)
+ 
+ 
++def is_low_stock(db: Session, product_id: int) -> bool:
++    """Return whether the product is at or below its low-stock threshold."""
++    return get_inventory(db, product_id).is_low_stock()
++
++
+ def update_product(db: Session, product_id: int, data: ProductUpdate) -> Product:
+     product = get_product(db, product_id)
+     for field, value in data.model_dump(exclude_unset=True).items():
+diff --git a/tests/test_products.py b/tests/test_products.py
+index ffbc9f0..fd0e0cc 100644
+--- a/tests/test_products.py
++++ b/tests/test_products.py
+@@ -78,3 +78,13 @@ def test_delete_product(client, admin_auth_headers):
+     assert res.status_code == 204
+     listing = client.get("/products").json()
+     assert all(p["id"] != pid for p in listing["items"])
++
++
++def test_is_low_stock_uses_inventory(monkeypatch):
++    from types import SimpleNamespace
++
++    from app.services import product
++
++    inventory = SimpleNamespace(is_low_stock=lambda: True)
++    monkeypatch.setattr(product, "get_inventory", lambda db, product_id: inventory)
++    assert product.is_low_stock(None, 1) is True

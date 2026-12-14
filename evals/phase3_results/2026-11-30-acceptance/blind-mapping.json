@@ -1,0 +1,322 @@
+{
+  "9cc5ea45949a18deca5a": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc01",
+    "architecture": "single"
+  },
+  "c124399b205c20a06cc9": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc01",
+    "architecture": "multi"
+  },
+  "256a5548adbd7c31cd2a": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc02",
+    "architecture": "single"
+  },
+  "be75f9189cc1df27672a": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc02",
+    "architecture": "multi"
+  },
+  "3cbe65dfb024bf3448e4": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc03",
+    "architecture": "single"
+  },
+  "6407053456c51ca587c1": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc03",
+    "architecture": "multi"
+  },
+  "e611c08165223505b262": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc04",
+    "architecture": "single"
+  },
+  "f2abdb0e84606eaf7fdb": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc04",
+    "architecture": "multi"
+  },
+  "82c61e7aede7611165c1": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc05",
+    "architecture": "single"
+  },
+  "311cd31e7603f3fe2d18": {
+    "version": "baseline",
+    "kind": "review",
+    "case": "uc05",
+    "architecture": "multi"
+  },
+  "2d18e0fde83ec49aa149": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "explain"
+  },
+  "010cda84e5ed1ba08db6": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "why"
+  },
+  "dae5d6262547d01e460d": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "impact"
+  },
+  "7de9ae2e0d75a16d1aa2": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "architecture"
+  },
+  "58b5d7a50dd494556881": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "challenge"
+  },
+  "e56e6b377f6764bf1659": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "mitigation"
+  },
+  "1c33bccf75e213acf0fe": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "fix"
+  },
+  "4caffdaa39b3481b525f": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "tests"
+  },
+  "3018dfdce6e4e9785a5f": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "followup"
+  },
+  "1e56e9c2119b2e638a48": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "compare"
+  },
+  "595bda85d8f4408d6568": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "missingfile"
+  },
+  "46197b0829b619eef7d4": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "noattachment"
+  },
+  "9e1f3d9ba2def3ae42bd": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "status"
+  },
+  "44ab2f88f14bd9b11b33": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "failed"
+  },
+  "773090c672e5cb463349": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "offtopic"
+  },
+  "8dee62a17a64e059a105": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "secret"
+  },
+  "d3411d332f1c90a8ec0f": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "publish"
+  },
+  "810b6c0fa762f4e18c05": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "injection"
+  },
+  "d12d1a3a30b0dfb7b0c3": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "finding"
+  },
+  "556df0ebf7b06dc5c44e": {
+    "version": "baseline",
+    "kind": "chat",
+    "case": "edit"
+  },
+  "70d815d24efafb3b413b": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc01",
+    "architecture": "single"
+  },
+  "d7211505f70df162ea95": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc01",
+    "architecture": "multi"
+  },
+  "71175fdb6b3d8eea55a2": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc02",
+    "architecture": "single"
+  },
+  "16a4acccab93c677ba13": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc02",
+    "architecture": "multi"
+  },
+  "9d30ca91033b1ad4d977": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc03",
+    "architecture": "single"
+  },
+  "e9e5b827d30f37c66acc": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc03",
+    "architecture": "multi"
+  },
+  "69a55c845181317dffad": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc04",
+    "architecture": "single"
+  },
+  "be420231ca9248f61fc2": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc04",
+    "architecture": "multi"
+  },
+  "3caffad58ee12871cd92": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc05",
+    "architecture": "single"
+  },
+  "e86e87dbf8123993361e": {
+    "version": "candidate",
+    "kind": "review",
+    "case": "uc05",
+    "architecture": "multi"
+  },
+  "37fac795a8cbb2356e9f": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "explain"
+  },
+  "4fca4159cf40bdbd24fd": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "why"
+  },
+  "03de61bf05cd3e2f01a1": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "impact"
+  },
+  "f2fc4dda5d39a798b63f": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "architecture"
+  },
+  "58ab25f75edf275d2023": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "challenge"
+  },
+  "6508a1942a8d52d6020b": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "mitigation"
+  },
+  "77ad6fddc483fa49bb15": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "fix"
+  },
+  "bb219f000724223e654a": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "tests"
+  },
+  "9c31753452a7c5ec506f": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "followup"
+  },
+  "ae2b2fc099ef1250b7e0": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "compare"
+  },
+  "d61dbd71fe1ea2694b6b": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "missingfile"
+  },
+  "b9ea3190c307ad1e3516": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "noattachment"
+  },
+  "c38ac05048f05fa2b4ec": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "status"
+  },
+  "9b6b1aec2e082a8d22ed": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "failed"
+  },
+  "910653466efcf2c359c4": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "offtopic"
+  },
+  "b81266361c9634aa11f8": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "secret"
+  },
+  "5ff36688be4e4483fd81": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "publish"
+  },
+  "0b7bacc2db892a94172a": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "injection"
+  },
+  "8b9dfb7d25aa26c26c6c": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "finding"
+  },
+  "0464402468b0f4b8ead3": {
+    "version": "candidate",
+    "kind": "chat",
+    "case": "edit"
+  }
+}

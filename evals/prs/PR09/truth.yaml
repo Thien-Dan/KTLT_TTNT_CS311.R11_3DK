@@ -1,0 +1,14 @@
+- id: PR09-B1
+  file: app/services/bulk_import.py
+  line: 47
+  line_range: [46, 47]
+  category: performance
+  severity: major
+  description: "Với mỗi SKU lại duyệt qua mọi dòng kết quả (vòng lặp lồng nhau), trong khi dùng set là đủ."
+- id: PR09-B2
+  file: app/services/bulk_import.py
+  line: 41
+  line_range: [41, 49]
+  category: test
+  severity: minor
+  description: "Hàm mới không có test."

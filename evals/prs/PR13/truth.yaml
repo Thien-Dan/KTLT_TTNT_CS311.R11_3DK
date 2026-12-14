@@ -1,0 +1,14 @@
+- id: PR13-B1
+  file: app/services/subscription.py
+  line: 57
+  line_range: [57, 57]
+  category: security
+  severity: critical
+  description: "Dùng eval với công thức từ request nên có thể bị chạy mã tùy ý."
+- id: PR13-B2
+  file: app/services/subscription.py
+  line: 64
+  line_range: [63, 64]
+  category: performance
+  severity: major
+  description: "Truy vấn riêng cho từng sản phẩm trong vòng lặp (N+1)."

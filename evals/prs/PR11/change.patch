@@ -1,0 +1,57 @@
+diff --git a/app/services/returns.py b/app/services/returns.py
+index 1b99c4d..c09fc29 100644
+--- a/app/services/returns.py
++++ b/app/services/returns.py
+@@ -1,6 +1,6 @@
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
+ from typing import List, Optional
+ from app.models.return_request import ReturnRequest, ReturnItem, ReturnStatus
+ from app.models.order import Order, OrderStatus
+@@ -12,10 +12,19 @@ from app.models.webhook import WebhookEvent
+ from app.schemas.order import RefundRequest
+ 
+ 
++def _check_return_window(order: Order) -> None:
++    if order.delivered_at is None:
++        return
++    age = datetime.now(timezone.utc) - order.delivered_at.replace(tzinfo=timezone.utc)
++    if age > timedelta(days=30):
++        raise HTTPException(status_code=400, detail="The return period for this order has ended")
++
++
+ def create_return(db: Session, user_id: int, data: ReturnCreate) -> ReturnRequest:
+     order = get_order(db, data.order_id, user_id=user_id)
+     if order.status != OrderStatus.DELIVERED:
+         raise HTTPException(status_code=400, detail="Returns are only allowed for delivered orders")
++    _check_return_window(order)
+ 
+     existing = db.query(ReturnRequest).filter(
+         ReturnRequest.order_id == order.id,
+diff --git a/tests/test_return_window.py b/tests/test_return_window.py
+new file mode 100644
+index 0000000..5f88298
+--- /dev/null
++++ b/tests/test_return_window.py
+@@ -0,0 +1,19 @@
++from datetime import datetime, timedelta, timezone
++from types import SimpleNamespace
++
++import pytest
++from fastapi import HTTPException
++
++from app.services.returns import _check_return_window
++
++
++def delivered(days_ago):
++    return SimpleNamespace(delivered_at=datetime.now(timezone.utc) - timedelta(days=days_ago))
++
++
++def test_return_window():
++    _check_return_window(SimpleNamespace(delivered_at=None))
++    _check_return_window(delivered(29))
++    with pytest.raises(HTTPException) as error:
++        _check_return_window(delivered(31))
++    assert error.value.status_code == 400

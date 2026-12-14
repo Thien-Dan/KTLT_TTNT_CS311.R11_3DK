@@ -1,0 +1,144 @@
+{
+  "auth.py": [
+    {
+      "line": 2,
+      "rule": "CWE-863",
+      "role": "security",
+      "severity": "critical",
+      "description": "Mẫu giả lập CWE-863: admin cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "sql.py": [
+    {
+      "line": 2,
+      "rule": "CWE-89",
+      "role": "security",
+      "severity": "critical",
+      "description": "Mẫu giả lập CWE-89: sql cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "config.py": [
+    {
+      "line": 2,
+      "rule": "CWE-798",
+      "role": "security",
+      "severity": "critical",
+      "description": "Mẫu giả lập CWE-798: hardcod cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "resource.py": [
+    {
+      "line": 2,
+      "rule": "CWE-775",
+      "role": "perf",
+      "severity": "warning",
+      "description": "Mẫu giả lập CWE-775: đóng cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "ratio.py": [
+    {
+      "line": 2,
+      "rule": "CWE-369",
+      "role": "perf",
+      "severity": "warning",
+      "description": "Mẫu giả lập CWE-369: zero cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "queries.py": [
+    {
+      "line": 4,
+      "rule": "PERF:N+1",
+      "role": "perf",
+      "severity": "warning",
+      "description": "Mẫu giả lập PERF:N+1: n+1 cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "defaults.py": [
+    {
+      "line": 1,
+      "rule": "GoogleStyle:2.12",
+      "role": "style",
+      "severity": "warning",
+      "description": "Mẫu giả lập GoogleStyle:2.12: mutable cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "errors.py": [
+    {
+      "line": 4,
+      "rule": "PEP8:E722",
+      "role": "style",
+      "severity": "warning",
+      "description": "Mẫu giả lập PEP8:E722: except cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "safe.py": [],
+  "typing_api.py": [
+    {
+      "line": 1,
+      "rule": "PEP484",
+      "role": "style",
+      "severity": "info",
+      "description": "Mẫu giả lập PEP484: type cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "docs_api.py": [
+    {
+      "line": 1,
+      "rule": "DOC:public-api",
+      "role": "style",
+      "severity": "info",
+      "description": "Mẫu giả lập DOC:public-api: docstring cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "edge.py": [
+    {
+      "line": 3,
+      "rule": "TEST:boundary",
+      "role": "test",
+      "severity": "warning",
+      "description": "Mẫu giả lập TEST:boundary: empty cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "routes.py": [
+    {
+      "line": 2,
+      "rule": "CWE-89",
+      "role": "security",
+      "severity": "critical",
+      "description": "Mẫu giả lập CWE-89: sql cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "metrics.py": [
+    {
+      "line": 2,
+      "rule": "CWE-369",
+      "role": "perf",
+      "severity": "warning",
+      "description": "Mẫu giả lập CWE-369: zero cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "fallback.py": [
+    {
+      "line": 4,
+      "rule": "PEP8:E722",
+      "role": "style",
+      "severity": "warning",
+      "description": "Mẫu giả lập PEP8:E722: except cần được kiểm tra.",
+      "fix": "Áp dụng khuyến nghị của nguồn tiêu chuẩn và bổ sung kiểm thử phù hợp."
+    }
+  ],
+  "safe_query.py": []
+}

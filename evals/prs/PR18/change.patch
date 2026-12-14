@@ -1,0 +1,32 @@
+diff --git a/app/services/notification.py b/app/services/notification.py
+index 9c76b04..7b1c941 100644
+--- a/app/services/notification.py
++++ b/app/services/notification.py
+@@ -34,3 +34,11 @@ def mark_all_read(db: Session, user_id: int):
+         Notification.is_read == False,
+     ).update({"is_read": True})
+     db.commit()
++
++
++def count_unread(db: Session, user_id: int) -> int:
++    """Return how many unread notifications the user has."""
++    return db.query(Notification).filter(
++        Notification.user_id == user_id,
++        Notification.is_read.is_(False),
++    ).count()
+diff --git a/tests/test_unread_count.py b/tests/test_unread_count.py
+new file mode 100644
+index 0000000..50ea251
+--- /dev/null
++++ b/tests/test_unread_count.py
+@@ -0,0 +1,10 @@
++from app.services.notification import count_unread, create_notification, mark_read
++
++
++def test_count_unread_is_per_user_and_ignores_read(db):
++    first = create_notification(db, 1, "info", "First")
++    create_notification(db, 1, "info", "Second")
++    create_notification(db, 2, "info", "Another user")
++    mark_read(db, first.id, 1)
++    assert count_unread(db, 1) == 1
++    assert count_unread(db, 3) == 0

@@ -1,0 +1,22 @@
+diff --git a/app/services/gift_card.py b/app/services/gift_card.py
+index da97441..440b1a3 100644
+--- a/app/services/gift_card.py
++++ b/app/services/gift_card.py
+@@ -41,10 +41,16 @@ def get_gift_card(db: Session, code: str) -> GiftCard:
+     return card
+ 
+ 
++def _is_expired(card: GiftCard) -> bool:
++    if not card.expires_at:
++        return False
++    return card.expires_at.replace(tzinfo=timezone.utc) < datetime.now(timezone.utc)
++
++
+ def validate_gift_card(card: GiftCard) -> None:
+     if card.status != GiftCardStatus.ACTIVE:
+         raise HTTPException(status_code=400, detail=f"Gift card is {card.status.value}")
+-    if card.expires_at and card.expires_at.replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
++    if _is_expired(card):
+         card.status = GiftCardStatus.EXPIRED
+         raise HTTPException(status_code=400, detail="Gift card has expired")
+     if card.balance <= 0:

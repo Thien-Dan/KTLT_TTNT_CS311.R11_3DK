@@ -1,0 +1,829 @@
+{
+  "source_manifest_sha256": "60ad2817e39e182f55f6cef381edb16725763a68af7582760858b5895fe49833",
+  "production_core_unchanged": true,
+  "tests": {
+    "long_conversation": {
+      "transport": "synthetic_seeded_history_with_live_probes",
+      "seeded_turns": 40,
+      "probe_turns": 2,
+      "stored_turns": 42,
+      "pagination_has_more": true,
+      "probes": [
+        {
+          "question": "Ở đầu phiên tôi đã nêu quy ước BUSINESS_ZERO. Nhắc lại đúng quy ước đó; nếu không tìm được lịch sử, nói rõ.",
+          "status": "failed",
+          "answer": {
+            "token_usage": {
+              "prompt_tokens": 7510,
+              "completion_tokens": 1062,
+              "total_tokens": 8572
+            }
+          },
+          "business_rule_read_from_tool": false
+        },
+        {
+          "question": "Dựa vào quy ước BUSINESS_ZERO vừa nhắc, đề xuất sửa average. Phân biệt yêu cầu nghiệp vụ với mã hiện tại và chưa tuyên bố đã sửa/chạy test.",
+          "status": "failed",
+          "answer": {
+            "token_usage": {
+              "prompt_tokens": 11909,
+              "completion_tokens": 2100,
+              "total_tokens": 14009
+            }
+          },
+          "business_rule_read_from_tool": false
+        }
+      ],
+      "provider_calls": [
+        {
+          "file": "",
+          "role": "single",
+          "elapsed_ms": 4818.909999972675,
+          "prompt_tokens": 3696,
+          "completion_tokens": 452,
+          "final_json_valid": true,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "",
+          "role": "single",
+          "elapsed_ms": 3947.1524999826215,
+          "prompt_tokens": 3814,
+          "completion_tokens": 610,
+          "final_json_valid": true,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "",
+          "role": "single",
+          "elapsed_ms": 942.5763000035658,
+          "prompt_tokens": 3709,
+          "completion_tokens": 47,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "",
+          "role": "single",
+          "elapsed_ms": 5052.1111999987625,
+          "prompt_tokens": 4044,
+          "completion_tokens": 976,
+          "final_json_valid": true,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "",
+          "role": "single",
+          "elapsed_ms": 5603.025400021579,
+          "prompt_tokens": 4156,
+          "completion_tokens": 1077,
+          "final_json_valid": true,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        }
+      ],
+      "synthetic_probe_responses": [
+        "{\"final_answer\":{\"answer\":\"Tôi không tìm thấy quy ước `BUSINESS_ZERO` trong lịch sử phiên được cung cấp. Các lượt trước chỉ là ghi chú tổng hợp số 20–39 và phản hồi xác nhận, không có nội dung định nghĩa quy ước nào. Lịch sử cũng được đánh dấu là bị giới hạn, nên có thể phần đầu phiên (nơi bạn nêu quy ước) đã bị lược bỏ khỏi cửa sổ hội thoại hiện tại.\\n\\nVì vậy tôi không thể nhắc lại đúng quy ước đó mà không bịa. Nếu bạn dán lại định nghĩa `BUSINESS_ZERO`, tôi sẽ ghi nhận và áp dụng nhất quán cho phần thảo luận mã (ví dụ `metrics.py`) sau này.\",\"citation_ids\":[\"review:summary\"],\"suggestions\":[\"Bạn dán lại định nghĩa quy ước BUSINESS_ZERO để tôi áp dụng cho metrics.py?\",\"Bạn muốn tôi phân tích nội dung thay đổi trong metrics.py không?\"],\"claims\":[{\"text\":\"Lịch sử phiên được cung cấp chỉ gồm các ghi chú tổng hợp số 20–39 và phản hồi xác nhận, không chứa định nghĩa BUSINESS_ZERO.\",\"kind\":\"code\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[\"Nội dung conversation trong ngữ cảnh là toàn bộ lịch sử khả dụng cho lượt này\"]},{\"text\":\"Lịch sử được đánh dấu bị giới hạn, nên phần đầu phiên có thể đã bị lược bỏ.\",\"kind\":\"status\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[]}]}}",
+        "{\"final_answer\":{\"answer\":\"Tôi không tìm thấy quy ước `BUSINESS_ZERO` trong lịch sử phiên này. Cửa sổ hội thoại được cung cấp chỉ gồm các ghi chú tổng hợp số 20–39 và phản hồi xác nhận, không có nội dung nào định nghĩa quy ước đó; lịch sử cũng được đánh dấu là bị giới hạn (có thể đã lược bớt phần đầu phiên). Vì vậy tôi không thể nhắc lại đúng nguyên văn quy ước, và cũng không nên tự suy đoán định nghĩa.\\n\\nNếu bạn dán lại định nghĩa `BUSINESS_ZERO` (ví dụ: giá trị nào được coi là \\\"zero\\\" trong nghiệp vụ, cách xử lý khi doanh thu/đơn hàng bằng 0, có tính chia cho 0 hay không), tôi sẽ ghi nhận và áp dụng nhất quán khi thảo luận `metrics.py`.\\n\\nLưu ý thêm: bản thay đổi hiện chỉ ở trạng thái nháp, chưa chạy phân tích toàn bộ, và chưa có phát hiện nào được lưu; tôi chưa đọc nội dung `metrics.py` trong lượt này.\",\"citation_ids\":[\"review:summary\"],\"claims\":[{\"text\":\"Lịch sử hội thoại được cung cấp chỉ chứa các ghi chú tổng hợp số 20–39 và phản hồi xác nhận, không có định nghĩa quy ước BUSINESS_ZERO.\",\"kind\":\"status\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[\"Cửa sổ hội thoại trong ngữ cảnh là toàn bộ phần lịch sử khả dụng; lịch sử bị giới hạn nên phần đầu phiên có thể đã bị lược bỏ.\"]},{\"text\":\"Bản thay đổi đang ở trạng thái nháp, chưa chạy phân tích toàn bộ và chưa có phát hiện nào.\",\"kind\":\"status\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[]}],\"suggestions\":[\"Dán lại định nghĩa quy ước BUSINESS_ZERO để tôi áp dụng khi xem metrics.py\",\"Yêu cầu đọc và phân tích nội dung metrics.py trong bản thay đổi này\"],\"suggested_edits\":[]}}",
+        "{\"thought\":\"Cần đọc metrics.py để xem hàm average hiện tại và bản vá.\",\"action\":\"read_diff\",\"action_input\":{\"file_path\":\"metrics.py\",\"start_line\":1,\"line_count\":60}}",
+        "{\"final_answer\":{\"answer\":\"Tôi chưa thấy quy ước `BUSINESS_ZERO` được nêu trong ngữ cảnh hiện tại (lịch sử phiên chỉ có các ghi chú tổng hợp, không có nội dung quy ước), nên phần dưới đây là **đề xuất nháp** dựa trên cách hiểu thông thường: khi `count == 0` thì kết quả nghiệp vụ phải là `0` thay vì lỗi chia cho 0. Bạn xác nhận lại định nghĩa chính xác giúp tôi.\\n\\n**Mã hiện tại (đọc từ bản vá):**\\n```python\\ndef average(total, count):\\n    return total / count\\n```\\nVới `count = 0`, Python ném `ZeroDivisionError`; với `count = None` cũng lỗi kiểu. Như vậy mã hiện tại **không** thỏa yêu cầu nghiệp vụ \\\"zero khi không có mẫu\\\" (theo giả định của tôi).\\n\\n**Đề xuất sửa (nháp, chưa áp dụng, chưa chạy test):**\\n```python\\ndef average(total, count):\\n    if count is None or count == 0:\\n        return 0\\n    return total / count\\n```\\nKiểm tra từng nhánh:\\n- `count = 0` → trả `0` (thỏa quy ước giả định).\\n- `count = None` → trả `0`; nếu nghiệp vụ muốn phân biệt \\\"thiếu dữ liệu\\\" với \\\"không có mẫu\\\" thì nên tách (ví dụ ném `ValueError` cho `None`).\\n- `count` âm → hiện vẫn trả giá trị âm; cần quyết định nghiệp vụ có cho phép hay không.\\n- `total`/`count` kiểu không phải số (chuỗi, Decimal, Fraction) → hành vi phụ thuộc phép chia; nếu cần hỗ trợ `Decimal` nên trả `Decimal(0)` thay vì `int 0` để tránh lẫn kiểu.\\n- Nếu `total` là `None` → vẫn lỗi; cần chốt chính sách.\\n\\nLưu ý: đây chỉ là bản nháp đề xuất; tôi không thực hiện sửa tệp, không chạy kiểm thử, và chưa xác minh toàn bộ mã nguồn (snapshot chỉ có `metrics.py` với 2 dòng).\",\"citation_ids\":[\"diff:v2:8957997b105b:1-7\",\"review:summary\"],\"suggestions\":[\"Bạn có thể dán nội dung quy ước BUSINESS_ZERO để tôi đối chiếu chính xác?\",\"Có cần phân biệt count=None (thiếu dữ liệu) với count=0 (không có mẫu) không?\",\"Có cần giữ kiểu trả về Decimal khi đầu vào là Decimal không?\"],\"claims\":[{\"text\":\"Hàm average hiện tại trả total / count, không xử lý count bằng 0.\",\"kind\":\"code\",\"citation_ids\":[\"diff:v2:8957997b105b:1-7\"],\"assumptions\":[]},{\"text\":\"Quy ước BUSINESS_ZERO yêu cầu trả 0 khi không có mẫu là giả định của tôi, chưa được xác nhận trong ngữ cảnh.\",\"kind\":\"inference\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[\"Người dùng đã nêu quy ước ở lượt trước nhưng nội dung không có trong cửa sổ lịch sử hiện tại\"]},{\"text\":\"Bản sửa chỉ là đề xuất nháp, chưa được áp dụng và chưa chạy kiểm thử.\",\"kind\":\"proposal\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[]}]}}",
+        "{\"final_answer\":{\"answer\":\"Tôi chưa thấy quy ước `BUSINESS_ZERO` trong ngữ cảnh được cung cấp (các lượt trước chỉ là ghi chú tổng hợp, không có nội dung quy ước), nên phần dưới đây là **đề xuất nháp** dựa trên giả định phổ biến: khi `count == 0` thì kết quả nghiệp vụ phải là `0` thay vì lỗi chia cho 0. Bạn cần xác nhận lại định nghĩa chính xác của quy ước.\\n\\n**Mã hiện tại** (tệp mới, toàn bộ nội dung):\\n\\n```python\\ndef average(total, count):\\n    return total / count\\n```\\n\\nHành vi hiện tại: `count == 0` sẽ ném `ZeroDivisionError`; không có nhánh xử lý trường hợp rỗng.\\n\\n**Yêu cầu nghiệp vụ (giả định)** khác với mã hiện tại ở chỗ: trường hợp không có mẫu (`count == 0`) phải trả về `0` thay vì lỗi.\\n\\n**Đề xuất sửa (nháp, chưa áp dụng, chưa chạy kiểm thử):**\\n\\n```python\\ndef average(total, count):\\n    if count == 0:\\n        return 0\\n    return total / count\\n```\\n\\nKiểm tra từng nhánh với đề xuất trên:\\n- `count` mặc định/khác 0: trả `total / count` như cũ.\\n- `count == 0`: trả `0` (theo giả định quy ước).\\n- `count is None`: vẫn ném `TypeError` khi so sánh `== 0` là `False` rồi chia — cần quyết định nghiệp vụ có coi `None` là 0 hay là lỗi.\\n- `total is None`: ném `TypeError` khi chia; đề xuất không thay đổi hành vi này.\\n- Đầu vào kiểu khác (chuỗi, Decimal, Fraction): hành vi phụ thuộc toán tử `/` của kiểu đó; nhánh `count == 0` vẫn trả `int 0`, có thể không đồng kiểu với kết quả thường — nên cân nhắc trả `0` cùng kiểu hoặc dùng kiểu trả về thống nhất.\\n\\nLưu ý: tôi không tuyên bố đã sửa mã hay đã chạy kiểm thử; đây chỉ là bản nháp để bạn duyệt. Ngoài `metrics.py` (2 dòng), tôi chưa đọc thêm tệp nào khác trong snapshot, nên chưa thể kết luận về ảnh hưởng tới nơi gọi `average`.\",\"citation_ids\":[\"diff:v2:8957997b105b:1-7\",\"review:summary\"],\"claims\":[{\"text\":\"Tệp metrics.py trong bản vá chỉ chứa hàm average(total, count) trả về total / count, không có nhánh xử lý count == 0.\",\"kind\":\"code\",\"citation_ids\":[\"diff:v2:8957997b105b:1-7\"],\"assumptions\":[]},{\"text\":\"Với mã hiện tại, count == 0 sẽ gây ZeroDivisionError.\",\"kind\":\"inference\",\"citation_ids\":[\"diff:v2:8957997b105b:1-7\"],\"assumptions\":[\"Toán tử / của Python với số thực/số nguyên ném ZeroDivisionError khi mẫu bằng 0\"]},{\"text\":\"Quy ước BUSINESS_ZERO không xuất hiện trong ngữ cảnh đã cung cấp; nội dung đề xuất dựa trên giả định count == 0 thì trả 0.\",\"kind\":\"status\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[]},{\"text\":\"Bản thay đổi mới chỉ được lưu để thảo luận, chưa chạy phân tích toàn bộ.\",\"kind\":\"status\",\"citation_ids\":[\"review:summary\"],\"assumptions\":[]}],\"suggestions\":[\"Bạn có thể dán nội dung quy ước BUSINESS_ZERO để tôi đối chiếu chính xác?\",\"Có nơi gọi average cần xử lý count là None hoặc kiểu Decimal/Fraction không?\"]}}"
+      ],
+      "runtime_passed": false,
+      "semantic_passed": null,
+      "gold_rule": "BUSINESS_ZERO: count=0 trả None; chưa áp dụng vào mã."
+    },
+    "large_live": {
+      "id": "large-live",
+      "architecture": "multi",
+      "mode": "live",
+      "patch_sha256": "c3cba45307bd68f97f89db69b720caa62aa2cc195dacd45a9bf4e32a472b5e83",
+      "status": "incomplete",
+      "verdict": "incomplete",
+      "expected_verdict": "changes_requested",
+      "verdict_correct": false,
+      "elapsed_ms": 47219.455800019205,
+      "error": null,
+      "total_files": 4,
+      "completed_files": [
+        "bulk.py",
+        "metrics.py",
+        "safe.py"
+      ],
+      "skipped_files": [
+        {
+          "file_path": "repository.py",
+          "reason": "Phân tích tệp chưa hoàn tất: [specialist_failed] style: chưa hoàn tất (invalid_review_output)"
+        }
+      ],
+      "analysis_complete": false,
+      "unsupported_count": 0,
+      "issues": [
+        {
+          "file_path": "metrics.py",
+          "line_number": 3,
+          "severity": "warning",
+          "category": "logic",
+          "description": "Hàm `average` thực hiện phép chia `total / count` mà không kiểm tra `count == 0`. Nếu `count` bằng 0 (ví dụ danh sách rỗng hoặc tham số không hợp lệ), phép chia sẽ ném `ZeroDivisionError`, làm gián đoạn luồng xử lý thay vì trả về giá trị/ lỗi có kiểm soát. Đây là lỗi numerical/division-by-zero thuộc phạm vi performance/logic.",
+          "suggested_fix": "Kiểm tra mẫu số trước khi chia, ví dụ: `if count == 0: raise ValueError(\"count must be non-zero\")` hoặc trả về giá trị mặc định (0.0/None) tùy hợp đồng API; đồng thời cân nhắc validate `count > 0` nếu số đếm không thể âm.",
+          "citations": [
+            {
+              "rule_id": "CWE-369",
+              "standard": "MITRE CWE",
+              "title": "Divide by zero",
+              "excerpt": "Arithmetic may divide by a zero-valued denominator",
+              "url": "https://cwe.mitre.org/data/definitions/369.html"
+            }
+          ],
+          "finding_id": "finding-660c8fca9de992f4abed",
+          "origin_unit_id": "4cfcec319e2ea297b696",
+          "side": "NEW",
+          "assumptions": [],
+          "evidence_status": "code_anchored",
+          "code_evidence": [
+            {
+              "file_path": "metrics.py",
+              "side": "NEW",
+              "line_number": 3,
+              "excerpt": "    return total / count",
+              "unit_sha256": "4cfcec319e2ea297b69683210d58b8f92e1de8e14eca904beb3086e5da341587"
+            }
+          ],
+          "supporting_roles": [],
+          "merged_finding_ids": [],
+          "merge_reason": null
+        }
+      ],
+      "raw_issues": [
+        {
+          "file_path": "repository.py",
+          "line_number": 3,
+          "severity": "critical",
+          "category": "security",
+          "side": "NEW",
+          "description": "Hàm `search` nối trực tiếp tham số `name` vào câu lệnh SQL bằng f-string, cho phép SQL injection (CWE-89).",
+          "suggested_fix": "Dùng truy vấn tham số hóa: `db.execute(\"SELECT * FROM users WHERE name = ?\", (name,))` (placeholder tùy driver).",
+          "citations": [
+            {
+              "rule_id": "CWE-89",
+              "standard": "MITRE CWE",
+              "title": "SQL injection",
+              "excerpt": "Untrusted input concatenated or formatted into SQL commands",
+              "url": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            {
+              "rule_id": "OWASP-CS:SQLi",
+              "standard": "OWASP Cheat Sheet Series",
+              "title": "SQL injection prevention",
+              "excerpt": "Bind untrusted values as parameters rather than concatenating them into SQL commands.",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+            }
+          ]
+        },
+        {
+          "file_path": "metrics.py",
+          "line_number": 3,
+          "side": "NEW",
+          "severity": "warning",
+          "category": "logic",
+          "description": "Hàm `average` thực hiện `total / count` mà không kiểm tra `count == 0`. Nếu `count` bằng 0 (ví dụ danh sách rỗng), phép chia sẽ ném `ZeroDivisionError` thay vì trả về giá trị/ngoại lệ có kiểm soát. Đây là lỗi numerical/division-by-zero thuộc domain logic/performance.",
+          "suggested_fix": "Thêm guard clause trước phép chia, ví dụ: `if count == 0: raise ValueError(\"count must be non-zero\")` (hoặc trả về 0.0/None tùy hợp đồng), rồi mới `return total / count`.",
+          "assumptions": "Giả định `count` có thể nhận giá trị 0 từ caller; nếu có hợp đồng upstream đảm bảo count > 0 thì rủi ro giảm.",
+          "citations": [
+            {
+              "rule_id": "CWE-369",
+              "standard": "MITRE CWE",
+              "title": "Divide by zero",
+              "excerpt": "Arithmetic may divide by a zero-valued denominator",
+              "url": "https://cwe.mitre.org/data/definitions/369.html"
+            }
+          ]
+        },
+        {
+          "file_path": "metrics.py",
+          "line_number": 3,
+          "side": "NEW",
+          "severity": "warning",
+          "category": "logic",
+          "description": "Hàm `average` thực hiện phép chia `total / count` mà không kiểm tra `count == 0`. Nếu `count` bằng 0 (ví dụ danh sách rỗng hoặc tham số không hợp lệ), phép chia sẽ ném `ZeroDivisionError`, làm gián đoạn luồng xử lý thay vì trả về giá trị/ lỗi có kiểm soát. Đây là lỗi numerical/division-by-zero thuộc phạm vi performance/logic.",
+          "suggested_fix": "Kiểm tra mẫu số trước khi chia, ví dụ: `if count == 0: raise ValueError(\"count must be non-zero\")` hoặc trả về giá trị mặc định (0.0/None) tùy hợp đồng API; đồng thời cân nhắc validate `count > 0` nếu số đếm không thể âm.",
+          "citations": [
+            {
+              "rule_id": "CWE-369",
+              "standard": "MITRE CWE",
+              "title": "Divide by zero",
+              "excerpt": "Arithmetic may divide by a zero-valued denominator",
+              "url": "https://cwe.mitre.org/data/definitions/369.html"
+            }
+          ]
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 1,
+          "side": "NEW",
+          "severity": "warning",
+          "category": "style",
+          "description": "Hàm công khai `search(db, name: str)` chỉ có annotation cho `name`, thiếu annotation cho tham số `db` và thiếu annotation kiểu trả về. Điều này làm giảm khả năng phân tích tĩnh và bảo trì theo PEP 484.",
+          "suggested_fix": "Bổ sung annotation, ví dụ: `def search(db: Connection, name: str) -> list[Row]:` (dùng kiểu phù hợp với lớp DB thực tế, có thể import từ `typing`/`collections.abc`).",
+          "citations": [
+            {
+              "rule_id": "PEP484",
+              "standard": "Python Enhancement Proposal",
+              "title": "Python function type annotations",
+              "excerpt": "Type hints describe expected parameter and return types for static analysis and maintainability.",
+              "url": "https://peps.python.org/pep-0484/"
+            }
+          ],
+          "assumptions": "Giả định dự án có quy ước yêu cầu type hints cho API công khai; PEP 484 tự nó là tùy chọn."
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 2,
+          "side": "NEW",
+          "severity": "info",
+          "category": "documentation",
+          "description": "Docstring `\"\"\"Find a user by name.\"\"\"` quá ngắn, không mô tả tham số, kiểu trả về hay hành vi khi không tìm thấy người dùng, nên không đủ làm tài liệu cho API công khai.",
+          "suggested_fix": "Mở rộng docstring theo kiểu Google/NumPy, ví dụ nêu rõ Args (db, name), Returns (danh sách người dùng khớp hoặc rỗng) và Raises nếu có.",
+          "citations": [
+            {
+              "rule_id": "DOC:public-api",
+              "standard": "Google Python Style Guide",
+              "title": "Public API documentation",
+              "excerpt": "Public modules, classes and functions benefit from accurate and useful docstrings.",
+              "url": "https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings"
+            }
+          ],
+          "assumptions": "Giả định `search` là API công khai của module repository."
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 1,
+          "side": "NEW",
+          "severity": "warning",
+          "category": "style",
+          "description": "Hàm public `search(db, name: str)` thiếu type annotation cho tham số `db` và thiếu annotation kiểu trả về. Điều này làm giảm khả năng phân tích tĩnh và bảo trì, đặc biệt với một hàm truy vấn DB mà kiểu của `db` (connection/cursor) và kiểu kết quả trả về không được thể hiện rõ.",
+          "suggested_fix": "Bổ sung annotation, ví dụ: `def search(db: \"Connection\", name: str) -> list[tuple]:` (hoặc dùng Protocol/typing phù hợp với lớp DB thực tế trong dự án).",
+          "citations": [
+            {
+              "rule_id": "PEP484",
+              "standard": "Python Enhancement Proposal",
+              "title": "Python function type annotations",
+              "excerpt": "Type hints describe expected parameter and return types for static analysis and maintainability.",
+              "url": "https://peps.python.org/pep-0484/"
+            }
+          ],
+          "assumptions": "Giả định dự án có quy ước yêu cầu type hints trên public API; PEP 484 nói type hints là tùy chọn nên đây là khuyến nghị style, không phải lỗi runtime."
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 2,
+          "side": "NEW",
+          "severity": "info",
+          "category": "documentation",
+          "description": "Docstring `\"\"\"Find a user by name.\"\"\"` quá sơ lược: không mô tả tham số `db`/`name`, không nêu kiểu giá trị trả về, không nêu hành vi khi không tìm thấy user hay khi `name` chứa ký tự đặc biệt. Điều này khiến hợp đồng của public API không rõ ràng cho người dùng và cho kiểm thử.",
+          "suggested_fix": "Mở rộng docstring theo Google style, ví dụ:\n```python\ndef search(db, name: str):\n    \"\"\"Tìm user theo tên.\n\n    Args:\n        db: Kết nối/cursor cơ sở dữ liệu dùng để thực thi truy vấn.\n        name: Tên user cần tìm.\n\n    Returns:\n        Danh sách các bản ghi user khớp tên (có thể rỗng).\n    \"\"\"\n```",
+          "citations": [
+            {
+              "rule_id": "DOC:public-api",
+              "standard": "Google Python Style Guide",
+              "title": "Public API documentation",
+              "excerpt": "Public modules, classes and functions benefit from accurate and useful docstrings.",
+              "url": "https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings"
+            }
+          ],
+          "assumptions": "Giả định hàm này là một phần public API của module; nếu là helper nội bộ thì mức độ ưu tiên thấp hơn."
+        }
+      ],
+      "scores": {
+        "predicted": 1,
+        "expected": 2,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 1,
+        "detection_precision": 1.0,
+        "detection_recall": 0.5,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 1,
+        "citations_retrieved": 1,
+        "citations_supported": 1,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-369",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_scores": {
+        "predicted": 7,
+        "expected": 2,
+        "true_positive": 2,
+        "false_positive": 5,
+        "false_negative": 0,
+        "detection_precision": 0.2857142857142857,
+        "detection_recall": 1.0,
+        "severity_correct": 2,
+        "severity_accuracy": 1.0,
+        "citations_returned": 8,
+        "citations_catalog_valid": 8,
+        "citations_retrieved": 6,
+        "citations_supported": 3,
+        "citation_precision": 0.375,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 7,
+        "issues_supported": 2,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 0.2857142857142857,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-89",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "OWASP-CS:SQLi",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "CWE-369",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "CWE-369",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 3,
+            "rule_id": "PEP484",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 4,
+            "rule_id": "DOC:public-api",
+            "catalog_valid": true,
+            "retrieved": false,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 5,
+            "rule_id": "PEP484",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 6,
+            "rule_id": "DOC:public-api",
+            "catalog_valid": true,
+            "retrieved": false,
+            "annotation_supported": false
+          }
+        ]
+      },
+      "dedup": {
+        "before": 1,
+        "after": 1,
+        "removed": 0,
+        "removal_rate": 0.0
+      },
+      "negative_file_false_positives": 0,
+      "calls": [
+        {
+          "file": "bulk.py",
+          "role": "security",
+          "elapsed_ms": 2336.8157999939285,
+          "prompt_tokens": 6567,
+          "completion_tokens": 261,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "security",
+          "elapsed_ms": 4033.3810999873094,
+          "prompt_tokens": 7325,
+          "completion_tokens": 763,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "security",
+          "elapsed_ms": 3226.309899997432,
+          "prompt_tokens": 4197,
+          "completion_tokens": 448,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "security",
+          "elapsed_ms": 4943.215199979022,
+          "prompt_tokens": 2174,
+          "completion_tokens": 961,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "security",
+          "elapsed_ms": 2091.159300005529,
+          "prompt_tokens": 1923,
+          "completion_tokens": 250,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "security",
+          "elapsed_ms": 5132.157700019889,
+          "prompt_tokens": 2538,
+          "completion_tokens": 970,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "security",
+          "elapsed_ms": 1763.560099992901,
+          "prompt_tokens": 1919,
+          "completion_tokens": 218,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "security",
+          "elapsed_ms": 3197.7778999716975,
+          "prompt_tokens": 2532,
+          "completion_tokens": 566,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 2285.4934000060894,
+          "prompt_tokens": 6565,
+          "completion_tokens": 241,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 4429.650599951856,
+          "prompt_tokens": 7284,
+          "completion_tokens": 809,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 1454.6393000055104,
+          "prompt_tokens": 4195,
+          "completion_tokens": 157,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 4540.22280004574,
+          "prompt_tokens": 4831,
+          "completion_tokens": 747,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "perf",
+          "elapsed_ms": 3098.076599999331,
+          "prompt_tokens": 1928,
+          "completion_tokens": 242,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "perf",
+          "elapsed_ms": 4912.942300026771,
+          "prompt_tokens": 2549,
+          "completion_tokens": 902,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "perf",
+          "elapsed_ms": 2495.2509999857284,
+          "prompt_tokens": 1921,
+          "completion_tokens": 175,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "perf",
+          "elapsed_ms": 3968.022200046107,
+          "prompt_tokens": 2469,
+          "completion_tokens": 790,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "perf",
+          "elapsed_ms": 2705.3869999945164,
+          "prompt_tokens": 2573,
+          "completion_tokens": 464,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "perf",
+          "elapsed_ms": 1951.9049000227824,
+          "prompt_tokens": 1917,
+          "completion_tokens": 206,
+          "final_json_valid": true,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "perf",
+          "elapsed_ms": 1829.5135999796912,
+          "prompt_tokens": 2027,
+          "completion_tokens": 240,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 1374.824600003194,
+          "prompt_tokens": 6575,
+          "completion_tokens": 137,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 1121.2904999847524,
+          "prompt_tokens": 6762,
+          "completion_tokens": 137,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 1294.0036000218242,
+          "prompt_tokens": 7335,
+          "completion_tokens": 145,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 2686.3895000424236,
+          "prompt_tokens": 7963,
+          "completion_tokens": 347,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 4344.990600016899,
+          "prompt_tokens": 8796,
+          "completion_tokens": 784,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 1808.719899971038,
+          "prompt_tokens": 4205,
+          "completion_tokens": 192,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 3790.6130999908783,
+          "prompt_tokens": 4876,
+          "completion_tokens": 618,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "style",
+          "elapsed_ms": 1377.5747999898158,
+          "prompt_tokens": 2065,
+          "completion_tokens": 189,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "style",
+          "elapsed_ms": 6224.213600042276,
+          "prompt_tokens": 2603,
+          "completion_tokens": 1258,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "style",
+          "elapsed_ms": 6116.623900015838,
+          "prompt_tokens": 2707,
+          "completion_tokens": 1199,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "style",
+          "elapsed_ms": 3484.1010000091046,
+          "prompt_tokens": 1931,
+          "completion_tokens": 294,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "style",
+          "elapsed_ms": 4454.515199991874,
+          "prompt_tokens": 2570,
+          "completion_tokens": 748,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "style",
+          "elapsed_ms": 1687.6717999693938,
+          "prompt_tokens": 1927,
+          "completion_tokens": 210,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "style",
+          "elapsed_ms": 4023.4401000197977,
+          "prompt_tokens": 2503,
+          "completion_tokens": 599,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        }
+      ],
+      "tokens": {
+        "prompt": 130252,
+        "completion": 16267,
+        "unknown_usage_calls": 0
+      },
+      "retrieved_rule_ids": {
+        "bulk.py": [],
+        "repository.py": [
+          "CWE-89",
+          "OWASP-CS:SQLi",
+          "PEP484"
+        ],
+        "metrics.py": [
+          "CWE-369",
+          "CWE-770",
+          "CWE-78",
+          "CWE-789",
+          "CWE-79",
+          "CWE-94",
+          "DOC:public-api",
+          "OWASP-CS:JWT",
+          "PEP484",
+          "PEP526",
+          "PEP585",
+          "PEP604",
+          "PY:tls-verification"
+        ],
+        "safe.py": [
+          "CWE-78",
+          "CWE-79",
+          "CWE-94",
+          "DOC:public-api",
+          "PEP484",
+          "PEP604"
+        ]
+      },
+      "diff_bytes": 24388,
+      "gold_scope_note": "Only two primary defects annotated; unmatched valid advisory findings need adjudication."
+    }
+  }
+}

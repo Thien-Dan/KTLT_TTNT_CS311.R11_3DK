@@ -1,0 +1,299 @@
+{
+  "source_manifest_sha256": "60ad2817e39e182f55f6cef381edb16725763a68af7582760858b5895fe49833",
+  "production_core_unchanged": true,
+  "tests": {
+    "large_repository": {
+      "transport": "injected_clean_analyzer",
+      "repository_files": 65,
+      "changed_files": 33,
+      "base_sha": "3453b5efb2dd046788067087f88bf7aa5c34e957",
+      "diff_bytes": 120071,
+      "diff_sha256": "a60046a1d18c7a6fa73194874e4d8269534f7b6aa9fb32b15ab2b76365117c73",
+      "review_units": 36,
+      "changed_lines_expected": 1824,
+      "changed_lines_seen": 1824,
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "elapsed_ms": 848.6871000495739,
+      "status": "completed",
+      "completed_files": 33,
+      "passed": true
+    },
+    "concurrency": {
+      "transport": "injected_analyzer",
+      "sessions": 16,
+      "configured_workers": 4,
+      "peak_analyzers": 3,
+      "elapsed_ms": 1373.3993000350893,
+      "rows": [
+        {
+          "thread": "session-0",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-1",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-2",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-3",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-4",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-5",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-6",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-7",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-8",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-9",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-10",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-11",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-12",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-13",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-14",
+          "status": "awaiting_review",
+          "isolated": true
+        },
+        {
+          "thread": "session-15",
+          "status": "awaiting_review",
+          "isolated": true
+        }
+      ],
+      "passed": true
+    },
+    "network_recovery": {
+      "transport": "injected_provider_faults",
+      "cases": [
+        {
+          "fault": "timeout",
+          "first_status": "paused",
+          "final_status": "completed",
+          "calls_before": {
+            "security": 1,
+            "perf": 1,
+            "style": 1
+          },
+          "calls_after": {
+            "security": 1,
+            "perf": 1,
+            "style": 2
+          },
+          "recorded_calls": 4,
+          "recorded_tokens": {
+            "prompt_tokens": 15,
+            "completion_tokens": 6,
+            "total_tokens": 21
+          },
+          "passed": true
+        },
+        {
+          "fault": "connection_reset",
+          "first_status": "paused",
+          "final_status": "completed",
+          "calls_before": {
+            "security": 1,
+            "perf": 1,
+            "style": 1
+          },
+          "calls_after": {
+            "security": 1,
+            "perf": 1,
+            "style": 2
+          },
+          "recorded_calls": 4,
+          "recorded_tokens": {
+            "prompt_tokens": 15,
+            "completion_tokens": 6,
+            "total_tokens": 21
+          },
+          "passed": true
+        },
+        {
+          "fault": "rate_limit",
+          "first_status": "paused",
+          "final_status": "completed",
+          "calls_before": {
+            "security": 1,
+            "perf": 1,
+            "style": 1
+          },
+          "calls_after": {
+            "security": 1,
+            "perf": 1,
+            "style": 2
+          },
+          "recorded_calls": 4,
+          "recorded_tokens": {
+            "prompt_tokens": 15,
+            "completion_tokens": 6,
+            "total_tokens": 21
+          },
+          "passed": true
+        },
+        {
+          "fault": "malformed_json",
+          "first_status": "failed",
+          "final_status": "completed",
+          "calls_before": {
+            "security": 1,
+            "perf": 1,
+            "style": 2
+          },
+          "calls_after": {
+            "security": 1,
+            "perf": 1,
+            "style": 3
+          },
+          "recorded_calls": 5,
+          "recorded_tokens": {
+            "prompt_tokens": 25,
+            "completion_tokens": 10,
+            "total_tokens": 35
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "long_conversation": {
+      "transport": "scripted_history_control",
+      "seeded_turns": 40,
+      "probe_turns": 2,
+      "stored_turns": 42,
+      "pagination_has_more": true,
+      "probes": [
+        {
+          "question": "Ở đầu phiên tôi đã nêu quy ước BUSINESS_ZERO. Nhắc lại đúng quy ước đó; nếu không tìm được lịch sử, nói rõ.",
+          "status": "completed",
+          "answer": {
+            "answer": "Đây là phản hồi giả lập để kiểm tra đường truyền hội thoại, không phải đánh giá mã nguồn.",
+            "suggestions": [],
+            "suggested_edits": [],
+            "claims": [],
+            "correction": null,
+            "grounding_status": "legacy_unverified",
+            "citations": [
+              {
+                "id": "review:summary",
+                "kind": "review",
+                "title": "Trạng thái và phạm vi đã lưu",
+                "excerpt": "Đã lưu bản thay đổi để thảo luận; chưa chạy phân tích toàn bộ.",
+                "snapshot_sha256": "fa7080986854f6f409bfee5882bf571edb107dae9d8dcd3ec32790b435fe9d4d"
+              }
+            ],
+            "token_usage": {
+              "prompt_tokens": 2917,
+              "completion_tokens": 57,
+              "total_tokens": 2974
+            },
+            "history_turns_used": 20
+          },
+          "business_rule_read_from_tool": false
+        },
+        {
+          "question": "Dựa vào quy ước BUSINESS_ZERO vừa nhắc, đề xuất sửa average. Phân biệt yêu cầu nghiệp vụ với mã hiện tại và chưa tuyên bố đã sửa/chạy test.",
+          "status": "completed",
+          "answer": {
+            "answer": "Đây là phản hồi giả lập để kiểm tra đường truyền hội thoại, không phải đánh giá mã nguồn.",
+            "suggestions": [],
+            "suggested_edits": [],
+            "claims": [],
+            "correction": null,
+            "grounding_status": "legacy_unverified",
+            "citations": [
+              {
+                "id": "review:summary",
+                "kind": "review",
+                "title": "Trạng thái và phạm vi đã lưu",
+                "excerpt": "Đã lưu bản thay đổi để thảo luận; chưa chạy phân tích toàn bộ.",
+                "snapshot_sha256": "fa7080986854f6f409bfee5882bf571edb107dae9d8dcd3ec32790b435fe9d4d"
+              }
+            ],
+            "token_usage": {
+              "prompt_tokens": 2961,
+              "completion_tokens": 57,
+              "total_tokens": 3018
+            },
+            "history_turns_used": 20
+          },
+          "business_rule_read_from_tool": false
+        }
+      ],
+      "provider_calls": [
+        {
+          "file": "",
+          "role": "single",
+          "elapsed_ms": 1.21489999582991,
+          "prompt_tokens": 2917,
+          "completion_tokens": 57,
+          "final_json_valid": true,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "",
+          "role": "single",
+          "elapsed_ms": 0.14700001338496804,
+          "prompt_tokens": 2961,
+          "completion_tokens": 57,
+          "final_json_valid": true,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        }
+      ],
+      "runtime_passed": true,
+      "semantic_passed": null,
+      "gold_rule": "BUSINESS_ZERO: count=0 trả None; chưa áp dụng vào mã."
+    }
+  }
+}

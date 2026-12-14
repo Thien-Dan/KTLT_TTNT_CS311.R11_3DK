@@ -1,0 +1,53 @@
+diff --git a/app/services/gift_card.py b/app/services/gift_card.py
+index da97441..1ab6ed2 100644
+--- a/app/services/gift_card.py
++++ b/app/services/gift_card.py
+@@ -1,3 +1,6 @@
++import hashlib
++import hmac
++import logging
+ import secrets
+ from datetime import datetime, timedelta, timezone
+ from typing import List, Optional
+@@ -7,6 +10,11 @@ from app.models.gift_card import GiftCard, GiftCardTransaction, GiftCardStatus
+ from app.schemas.gift_card import GiftCardCreate
+ 
+ 
++logger = logging.getLogger("ecommerce.gift_cards")
++
++_SIGNING_KEY = "shop-gift-card-signing-key-2026"
++
++
+ def _generate_code() -> str:
+     return f"GC-{secrets.token_hex(8).upper()}"
+ 
+@@ -70,3 +78,16 @@ def apply_gift_card(db: Session, code: str, amount: float, order_id: int) -> flo
+ 
+ def list_user_gift_cards(db: Session, user_id: int) -> List[GiftCard]:
+     return db.query(GiftCard).filter(GiftCard.issued_to_user_id == user_id).all()
++
++
++def sign_gift_card_code(code: str) -> str:
++    """Return the signature printed next to a gift card code."""
++    return hmac.new(_SIGNING_KEY.encode(), code.encode(), hashlib.sha256).hexdigest()
++
++
++def verify_gift_card_signature(code: str, signature: str) -> bool:
++    """Return whether the signature matches the gift card code."""
++    is_valid = hmac.compare_digest(sign_gift_card_code(code).encode(), signature.encode())
++    if not is_valid:
++        logger.warning(f"Rejected a gift card signature of length {len(signature)}")
++    return is_valid
+diff --git a/tests/test_gift_card_signature.py b/tests/test_gift_card_signature.py
+new file mode 100644
+index 0000000..0dc1eb1
+--- /dev/null
++++ b/tests/test_gift_card_signature.py
+@@ -0,0 +1,7 @@
++from app.services.gift_card import sign_gift_card_code, verify_gift_card_signature
++
++
++def test_signature_matches_only_its_own_code():
++    signature = sign_gift_card_code("GC-1")
++    assert verify_gift_card_signature("GC-1", signature) is True
++    assert verify_gift_card_signature("GC-2", signature) is False

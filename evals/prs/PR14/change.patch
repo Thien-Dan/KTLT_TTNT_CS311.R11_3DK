@@ -1,0 +1,19 @@
+diff --git a/app/repositories/inventory_repository.py b/app/repositories/inventory_repository.py
+index 5ccbf8c..10ff175 100644
+--- a/app/repositories/inventory_repository.py
++++ b/app/repositories/inventory_repository.py
+@@ -24,5 +24,14 @@ class InventoryRepository(BaseRepository[Inventory]):
+             .all()
+         )
+ 
++    def set_low_stock_threshold(self, product_id: int, threshold: int) -> Optional[Inventory]:
++        """Update the threshold, or return None if the product has no inventory record."""
++        inventory = self.get_for_product(product_id)
++        if inventory is None:
++            return None
++        inventory.low_stock_threshold = threshold
++        self.db.commit()
++        return inventory
++
+     def total_units(self) -> int:
+         return int(self.db.query(func.sum(Inventory.quantity)).scalar() or 0)

@@ -1,0 +1,112 @@
+[
+  {
+    "rule_id": "PY:pickle-untrusted",
+    "title": "Unpickling untrusted data",
+    "url": "https://docs.python.org/3.11/library/pickle.html",
+    "standard": "Python 3.11 documentation",
+    "category": "security",
+    "severity": "critical",
+    "excerpt": "Unpickling attacker-controlled bytes can execute code. Only unpickle trusted, untampered data.",
+    "pattern_description": "An untrusted or tamperable payload reaches pickle.load or pickle.loads.",
+    "remediation": "Prefer a format such as JSON for untrusted input and validate its structure.",
+    "keywords": "pickle loads load deserialization untrusted payload",
+    "bad_example": "pickle.loads(request_body)",
+    "good_example": "json.loads(request_body)",
+    "applies_when": "An untrusted or tamperable payload reaches pickle.load or pickle.loads.",
+    "false_positive_notes": "Trusted internal serialization is not automatically a vulnerability; establish the trust boundary.",
+    "languages": [
+      "python"
+    ],
+    "source_version": "Python 3.11",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:subprocess-shell",
+    "title": "Shell command construction",
+    "url": "https://docs.python.org/3.11/library/subprocess.html#security-considerations",
+    "standard": "Python 3.11 documentation",
+    "category": "security",
+    "severity": "critical",
+    "excerpt": "Enabling a shell makes the application responsible for quoting shell metacharacters.",
+    "pattern_description": "User-controlled data can influence a shell command.",
+    "remediation": "Prefer an argument list and shell=False; separately validate program-specific arguments.",
+    "keywords": "subprocess shell command injection os system Popen",
+    "bad_example": "subprocess.run(user_command, shell=True)",
+    "good_example": "subprocess.run([\"tool\", \"--\", validated_argument], shell=False, check=True)",
+    "applies_when": "User-controlled data can influence a shell command.",
+    "false_positive_notes": "A constant trusted shell command may be intentional. shell=False does not prevent argument injection.",
+    "languages": [
+      "python"
+    ],
+    "source_version": "Python 3.11",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:tls-verification",
+    "title": "TLS certificate and hostname validation",
+    "url": "https://docs.python.org/3.11/library/ssl.html#security-considerations",
+    "standard": "Python 3.11 documentation",
+    "category": "security",
+    "severity": "warning",
+    "excerpt": "Peer certificate validation and hostname checks are needed for authenticated TLS connections.",
+    "pattern_description": "A client disables peer verification or hostname checks for a connection.",
+    "remediation": "Use a client context with certificate verification and hostname checking.",
+    "keywords": "tls ssl certificate hostname CERT_NONE verify false",
+    "bad_example": "context = ssl._create_unverified_context()",
+    "good_example": "context = ssl.create_default_context()",
+    "applies_when": "A client disables peer verification or hostname checks for a connection.",
+    "false_positive_notes": "Controlled tests may use local certificates; configure a test CA rather than assume every test is production.",
+    "languages": [
+      "python"
+    ],
+    "source_version": "Python 3.11",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:tempfile-race",
+    "title": "Insecure temporary filename generation",
+    "url": "https://docs.python.org/3.11/library/tempfile.html#tempfile.mktemp",
+    "standard": "Python 3.11 documentation",
+    "category": "security",
+    "severity": "warning",
+    "excerpt": "Generating a temporary name before creating its file leaves a race window.",
+    "pattern_description": "A generated name is later opened in a directory another actor can modify.",
+    "remediation": "Use NamedTemporaryFile, TemporaryFile or mkstemp and manage cleanup.",
+    "keywords": "tempfile mktemp temporary file race",
+    "bad_example": "path = tempfile.mktemp()",
+    "good_example": "with tempfile.TemporaryFile() as handle:\n    handle.write(payload)",
+    "applies_when": "A generated name is later opened in a directory another actor can modify.",
+    "false_positive_notes": "Consider directory access and lifecycle; do not flag mkstemp as mktemp.",
+    "languages": [
+      "python"
+    ],
+    "source_version": "Python 3.11",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:file-lifecycle",
+    "title": "Close file handles reliably",
+    "url": "https://docs.python.org/3.11/tutorial/inputoutput.html#reading-and-writing-files",
+    "standard": "Python 3.11 documentation",
+    "category": "logic",
+    "severity": "warning",
+    "excerpt": "A with statement closes a file even if the block raises an exception.",
+    "pattern_description": "An opened file can escape cleanup on an error path.",
+    "remediation": "Prefer a context manager or an explicit ownership and cleanup contract.",
+    "keywords": "open close file handle resource leak context manager",
+    "bad_example": "handle = open(path)\nconsume(handle.read())",
+    "good_example": "with open(path) as handle:\n    consume(handle.read())",
+    "applies_when": "An opened file can escape cleanup on an error path.",
+    "false_positive_notes": "Returning a file handle to a documented owner can be valid; inspect lifetime before reporting.",
+    "languages": [
+      "python"
+    ],
+    "source_version": "Python 3.11",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  }
+]

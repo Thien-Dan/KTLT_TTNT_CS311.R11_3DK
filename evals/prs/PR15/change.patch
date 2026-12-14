@@ -1,0 +1,31 @@
+diff --git a/app/services/order.py b/app/services/order.py
+index dc70d0d..1745990 100644
+--- a/app/services/order.py
++++ b/app/services/order.py
+@@ -289,3 +289,10 @@ def _notify_status_change(db: Session, order: Order):
+     if order.status in messages:
+         title, body = messages[order.status]
+         create_notification(db, order.user_id, order.status.value, title, body)
++
++
++def get_delivery_days(order: Order) -> Optional[int]:
++    """Return the full days from shipping to delivery, or None if either date is missing."""
++    if order.shipped_at is None:
++        return None
++    return (order.delivered_at - order.shipped_at).days
+diff --git a/tests/test_delivery_days.py b/tests/test_delivery_days.py
+new file mode 100644
+index 0000000..1409af7
+--- /dev/null
++++ b/tests/test_delivery_days.py
+@@ -0,0 +1,10 @@
++from datetime import datetime
++
++from app.models.order import Order
++from app.services.order import get_delivery_days
++
++
++def test_delivery_days():
++    order = Order(shipped_at=datetime(2026, 1, 1), delivered_at=datetime(2026, 1, 4))
++    assert get_delivery_days(order) == 3
++    assert get_delivery_days(Order()) is None

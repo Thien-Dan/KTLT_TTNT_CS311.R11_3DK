@@ -1,0 +1,49 @@
+diff --git a/app/services/analytics.py b/app/services/analytics.py
+index 069ed74..2fb40f5 100644
+--- a/app/services/analytics.py
++++ b/app/services/analytics.py
+@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
+ from sqlalchemy import func
+ from typing import Optional
+ from app.models.order import Order, OrderItem, OrderStatus, Payment
+-from app.models.product import Product
++from app.models.product import Category, Product
+ from app.models.user import User
+ from app.models.return_request import ReturnRequest, ReturnStatus
+ from app.models.review import Review
+@@ -78,3 +78,15 @@ def revenue_by_status(db: Session) -> list:
+         {"status": status.value, "count": count, "revenue": round(float(revenue or 0), 2)}
+         for status, count, revenue in rows
+     ]
++
++
++def category_average_prices(db: Session) -> list:
++    """Return the average price of active products in every category, or 0.0 if it has none."""
++    result = []
++    for category in db.query(Category).order_by(Category.name).all():
++        products = db.query(Product).filter(
++            Product.category_id == category.id, Product.is_active.is_(True)
++        ).all()
++        average = sum(product.price for product in products) / len(products)
++        result.append({"category": category.name, "average_price": round(average, 2)})
++    return result
+diff --git a/tests/test_category_prices.py b/tests/test_category_prices.py
+new file mode 100644
+index 0000000..7572dee
+--- /dev/null
++++ b/tests/test_category_prices.py
+@@ -0,0 +1,14 @@
++from app.models.product import Category, Product
++from app.services.analytics import category_average_prices
++
++
++def test_category_average_prices(db):
++    category = Category(name="Books")
++    db.add(category)
++    db.flush()
++    db.add_all([
++        Product(name="A", price=10.0, sku="BOOK-A", category_id=category.id),
++        Product(name="B", price=20.0, sku="BOOK-B", category_id=category.id),
++    ])
++    db.commit()
++    assert category_average_prices(db) == [{"category": "Books", "average_price": 15.0}]

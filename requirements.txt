@@ -1,0 +1,15 @@
+# Core LLM & Frameworks
+pydantic>=2.7.0
+litellm>=1.111.1
+mcp>=1.30,<2
+-r backend/requirements-backend.txt
+
+langgraph>=1.0.0
+langgraph-checkpoint-sqlite>=1.0.0
+
+# Logging & Terminal UI
+rich>=13.7.0
+python-dotenv>=1.0.0
+PyYAML>=6.0
+unidiff>=0.7.5
+markdown-it-py>=3.0

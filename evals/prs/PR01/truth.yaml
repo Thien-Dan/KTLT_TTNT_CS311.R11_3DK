@@ -1,0 +1,7 @@
+- id: PR01-B1
+  file: app/services/inventory.py
+  line: 57
+  line_range: [57, 57]
+  category: logic
+  severity: major
+  description: "Dùng <= nên từ chối cả khi tồn kho giảm đúng bằng lượng đã giữ chỗ, trái với docstring."

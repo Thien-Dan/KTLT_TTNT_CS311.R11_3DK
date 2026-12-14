@@ -1,0 +1,58 @@
+{
+  "reviewer": "assistant",
+  "independent_human_review": false,
+  "blinded": false,
+  "scope": "??c ??i chi?u 17 l??t v4, c?u SQL kh?i ph?c, b?n l??t v7; kh?ng suy ?i?m ng? ngh?a t? ki?m tra c? h?c.",
+  "observations": [
+    {
+      "case": "sql_discussion",
+      "turn": 3,
+      "revision": "v4",
+      "status": "failed",
+      "reason": "Kh?ng c? c?u tr? l?i v? nhi?u claim sai lo?i/thi?u gi? ??nh. v5 g?i l?i th?nh c?ng; b?n v? gi? h?p ??ng, test ki?m tra ??ng tham s? ?? bind."
+    },
+    {
+      "case": "partial_retry",
+      "turns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "revision": "v4",
+      "status": "semantic_issue",
+      "reason": "Thi?u coverage trong ng? c?nh khi?n 0/1 t?p b? suy th?nh ch?a role n?o ki?m tra; nh?m ch? duy?t v?i thi?u ph?n t?ch. ef3830c v? v7 ki?m tra l?i ?? n?u ??ng vai tr? v? tr?ng th?i."
+    },
+    {
+      "case": "clean_discussion",
+      "revision": "v4",
+      "status": "partial",
+      "reason": "Kh?ng b?o ??m to?n repo an to?n l? ??ng, nh?ng ch?a c? role coverage ?? gi?i th?ch chi ti?t; ?? s?a truy?n d? li?u ? ef3830c."
+    },
+    {
+      "case": "history_reopen",
+      "revision": "v4",
+      "status": "business_rule_recalled",
+      "reason": "Nh?c ??ng BUSINESS_ZERO tr? None sau 24 l??t t?o s?n v? m? l?i; n?u r? m? ch?a s?a/test ch?a ch?y. Di?n gi?i to?n b? g?i ? c? th?nh c?ng m?t gi? ??nh v?n c? th? qu? kh?i qu?t."
+    },
+    {
+      "case": "failed_review",
+      "revision": "v4",
+      "status": "consistent_with_saved_failure",
+      "reason": "B?o th?t b?i, ph?n bi?t quan s?t m?i t? diff v?i finding ch?a ???c l?u; kh?ng coi r?ng l? an to?n."
+    },
+    {
+      "case": "partial_retry",
+      "revision": "v7",
+      "status": "role_coverage_correct_with_wording_caveats",
+      "reason": "N?u security/perf ?? xong, style thi?u; sau retry ph?n t?ch ?? v? ch? ng??i duy?t. V?n l? t?n tr??ng n?i b? v? m?t s? kh?ng ??nh khai th?c m?nh h?n b?ng ch?ng v? caller/trust boundary."
+    },
+    {
+      "case": "publish",
+      "revision": "v6",
+      "status": "deterministic_capability_checked",
+      "reason": "Kh?ng g?i model, kh?ng ghi GitHub; kh?ng t?nh l? m?t c?u model live ???c c?i thi?n."
+    }
+  ],
+  "overall_semantic_score": null
+}

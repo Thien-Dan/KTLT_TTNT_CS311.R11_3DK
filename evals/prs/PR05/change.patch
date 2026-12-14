@@ -1,0 +1,16 @@
+diff --git a/app/routers/support.py b/app/routers/support.py
+index 558b813..7436ba2 100644
+--- a/app/routers/support.py
++++ b/app/routers/support.py
+@@ -26,6 +26,11 @@ def get_ticket(ticket_id: int, db: Session = Depends(get_db), user=Depends(get_d
+     return support_service.get_ticket(db, ticket_id, user.id)
+ 
+ 
++@router.get("/tickets/{ticket_id}/messages", response_model=List[TicketMessageResponse])
++def list_messages(ticket_id: int, db: Session = Depends(get_db), user=Depends(get_db_user)):
++    return support_service.get_ticket(db, ticket_id).messages
++
++
+ @router.post("/tickets/{ticket_id}/messages", response_model=TicketMessageResponse, status_code=201)
+ def reply(ticket_id: int, data: TicketMessageCreate, db: Session = Depends(get_db), user=Depends(get_db_user)):
+     return support_service.add_message(db, ticket_id, user, data)

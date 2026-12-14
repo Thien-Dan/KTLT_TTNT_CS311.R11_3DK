@@ -1,0 +1,7 @@
+- id: LARGE01-B1
+  file: app/services/inventory.py
+  line: 57
+  line_range: [56, 57]
+  category: logic
+  severity: major
+  description: "adjust_inventory có thêm tham số bắt buộc actor_id nhưng receive_purchase_order trong app/services/supplier.py chưa truyền, nên nhận hàng gây TypeError."

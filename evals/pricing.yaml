@@ -1,0 +1,5 @@
+# Giá USD cho 1 triệu token: giá giờ cao điểm, coi như không có cache, nên chi phí tính ra là mức cao nhất.
+# Nguồn: https://api-docs.deepseek.com/quick_start/pricing, xem ngày 30/11/2026. Giá có thể thay đổi.
+# deepseek-v4-flash là tên cũ. DeepSeek chạy DeepSeek-V4.1-Flash-1017 cho cả hai tên và tính cùng giá.
+deepseek-v4-flash: {input: 0.30, output: 1.20}
+deepseek-flash: {input: 0.30, output: 1.20}

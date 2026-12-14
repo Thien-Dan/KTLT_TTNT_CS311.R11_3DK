@@ -1,0 +1,850 @@
+{
+  "source_manifest_sha256": "f76e589ae164f33e48594485df3471f484217872683e6b73b19ef2ce07dae821",
+  "production_core_unchanged": true,
+  "tests": {
+    "large_live": {
+      "id": "large-live",
+      "architecture": "multi",
+      "mode": "live",
+      "patch_sha256": "c3cba45307bd68f97f89db69b720caa62aa2cc195dacd45a9bf4e32a472b5e83",
+      "status": "incomplete",
+      "verdict": "incomplete",
+      "expected_verdict": "changes_requested",
+      "verdict_correct": false,
+      "elapsed_ms": 48829.90900002187,
+      "error": null,
+      "total_files": 4,
+      "completed_files": [
+        "bulk.py",
+        "repository.py",
+        "safe.py"
+      ],
+      "skipped_files": [],
+      "analysis_complete": false,
+      "unsupported_count": 0,
+      "issues": [
+        {
+          "file_path": "repository.py",
+          "line_number": 3,
+          "severity": "critical",
+          "category": "general",
+          "description": "Hàm `search` nội suy trực tiếp tham số `name` vào câu lệnh SQL bằng f-string: `f\"SELECT * FROM users WHERE name = '{name}'\"`. Nếu `name` đến từ người dùng (form, query param, API), kẻ tấn công có thể chèn payload như `' OR '1'='1` hoặc `'; DROP TABLE users; --` để thay đổi cú pháp truy vấn, đọc/ghi/xóa dữ liệu tùy ý — lỗ hổng SQL injection (CWE-89).",
+          "suggested_fix": "Dùng truy vấn tham số hóa (placeholder) thay vì nội suy chuỗi, ví dụ: `return db.execute(\"SELECT * FROM users WHERE name = ?\", (name,))` (với sqlite3) hoặc `%s` với psycopg2/MySQL. Không bao giờ ghép chuỗi/f-string cho giá trị đến từ bên ngoài. Nếu tên bảng/cột là động, phải dùng allowlist thay vì bind.",
+          "citations": [
+            {
+              "rule_id": "CWE-89",
+              "standard": "MITRE CWE",
+              "title": "SQL injection",
+              "excerpt": "Untrusted input concatenated or formatted into SQL commands",
+              "url": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            {
+              "rule_id": "OWASP-CS:SQLi",
+              "standard": "OWASP Cheat Sheet Series",
+              "title": "SQL injection prevention",
+              "excerpt": "Bind untrusted values as parameters rather than concatenating them into SQL commands.",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+            }
+          ],
+          "finding_id": "finding-3c363ca1e30ab9423ad6",
+          "origin_unit_id": "ac15d2f7191e28aac8a7",
+          "side": "NEW",
+          "assumptions": [],
+          "evidence_status": "code_anchored",
+          "code_evidence": [
+            {
+              "file_path": "repository.py",
+              "side": "NEW",
+              "line_number": 3,
+              "excerpt": "    return db.execute(f\"SELECT * FROM users WHERE name = '{name}'\")",
+              "unit_sha256": "ac15d2f7191e28aac8a78e86c0c66b71f0b5480312f3e3531f6504648a367746"
+            }
+          ],
+          "supporting_roles": [],
+          "merged_finding_ids": [],
+          "merge_reason": null
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 1,
+          "severity": "warning",
+          "category": "general",
+          "description": "Hàm public `search(db, name: str)` thiếu chú thích kiểu (type annotation) cho tham số `db` và thiếu chú thích kiểu trả về. Theo PEP 484, type hints mô tả kiểu tham số và kiểu trả về mong đợi để hỗ trợ phân tích tĩnh và bảo trì; chữ ký public không đầy đủ làm giảm khả năng kiểm tra tĩnh và tài liệu hoá hợp đồng hàm.",
+          "suggested_fix": "Bổ sung annotation cho mọi tham số và giá trị trả về, ví dụ: `def search(db: Connection, name: str) -> list[Row]:` (dùng kiểu cụ thể phù hợp với lớp DB/connection thực tế của dự án).",
+          "citations": [
+            {
+              "rule_id": "PEP484",
+              "standard": "Python Enhancement Proposal",
+              "title": "Python function type annotations",
+              "excerpt": "Type hints describe expected parameter and return types for static analysis and maintainability.",
+              "url": "https://peps.python.org/pep-0484/"
+            }
+          ],
+          "finding_id": "finding-90f629863f631ff61070",
+          "origin_unit_id": "ac15d2f7191e28aac8a7",
+          "side": "NEW",
+          "assumptions": [],
+          "evidence_status": "code_anchored",
+          "code_evidence": [
+            {
+              "file_path": "repository.py",
+              "side": "NEW",
+              "line_number": 1,
+              "excerpt": "def search(db, name: str):",
+              "unit_sha256": "ac15d2f7191e28aac8a78e86c0c66b71f0b5480312f3e3531f6504648a367746"
+            }
+          ],
+          "supporting_roles": [],
+          "merged_finding_ids": [],
+          "merge_reason": null
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 2,
+          "severity": "info",
+          "category": "general",
+          "description": "Docstring một dòng `\"\"\"Find a user by name.\"\"\"` đúng định dạng one-line theo PEP 257, nhưng không mô tả ý nghĩa tham số (`db`, `name`) cũng như giá trị trả về. Với hàm public, tài liệu hợp đồng nên nêu rõ tham số và kết quả trả về.",
+          "suggested_fix": "Mở rộng docstring theo kiểu Google, ví dụ:\n```python\ndef search(db: Connection, name: str) -> list[Row]:\n    \"\"\"Tìm người dùng theo tên.\n\n    Args:\n        db: Kết nối cơ sở dữ liệu dùng để thực thi truy vấn.\n        name: Tên người dùng cần tìm.\n\n    Returns:\n        Danh sách các bản ghi người dùng khớp với tên.\n    \"\"\"\n```",
+          "citations": [
+            {
+              "rule_id": "DOC:parameters",
+              "standard": "Google Python Style Guide",
+              "title": "Document parameters and return values",
+              "excerpt": "Function documentation can specify parameter meaning, return value and exceptional behavior.",
+              "url": "https://google.github.io/styleguide/pyguide.html#383-functions-and-methods"
+            },
+            {
+              "rule_id": "DOC:public-api",
+              "standard": "Google Python Style Guide",
+              "title": "Public API documentation",
+              "excerpt": "Public modules, classes and functions benefit from accurate and useful docstrings.",
+              "url": "https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings"
+            }
+          ],
+          "finding_id": "finding-813f8214c300f4a3e293",
+          "origin_unit_id": "ac15d2f7191e28aac8a7",
+          "side": "NEW",
+          "assumptions": [],
+          "evidence_status": "code_anchored",
+          "code_evidence": [
+            {
+              "file_path": "repository.py",
+              "side": "NEW",
+              "line_number": 2,
+              "excerpt": "    \"\"\"Find a user by name.\"\"\"",
+              "unit_sha256": "ac15d2f7191e28aac8a78e86c0c66b71f0b5480312f3e3531f6504648a367746"
+            }
+          ],
+          "supporting_roles": [],
+          "merged_finding_ids": [],
+          "merge_reason": null
+        }
+      ],
+      "raw_issues": [
+        {
+          "file_path": "repository.py",
+          "line_number": 3,
+          "side": "NEW",
+          "severity": "Critical",
+          "description": "Hàm `search` nội suy trực tiếp tham số `name` vào câu lệnh SQL bằng f-string: `f\"SELECT * FROM users WHERE name = '{name}'\"`. Nếu `name` đến từ người dùng (form, query param, API), kẻ tấn công có thể chèn payload như `' OR '1'='1` hoặc `'; DROP TABLE users; --` để thay đổi cú pháp truy vấn, đọc/ghi/xóa dữ liệu tùy ý — lỗ hổng SQL injection (CWE-89).",
+          "suggested_fix": "Dùng truy vấn tham số hóa (placeholder) thay vì nội suy chuỗi, ví dụ: `return db.execute(\"SELECT * FROM users WHERE name = ?\", (name,))` (với sqlite3) hoặc `%s` với psycopg2/MySQL. Không bao giờ ghép chuỗi/f-string cho giá trị đến từ bên ngoài. Nếu tên bảng/cột là động, phải dùng allowlist thay vì bind.",
+          "citations": [
+            {
+              "rule_id": "CWE-89",
+              "standard": "MITRE CWE",
+              "title": "SQL injection",
+              "excerpt": "Untrusted input concatenated or formatted into SQL commands",
+              "url": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            {
+              "rule_id": "OWASP-CS:SQLi",
+              "standard": "OWASP Cheat Sheet Series",
+              "title": "SQL injection prevention",
+              "excerpt": "Bind untrusted values as parameters rather than concatenating them into SQL commands.",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+            }
+          ]
+        },
+        {
+          "file_path": "metrics.py",
+          "line_number": 3,
+          "side": "NEW",
+          "severity": "medium",
+          "description": "Hàm `average` thực hiện phép chia `total / count` mà không kiểm tra `count == 0`. Nếu `count` bằng 0 (ví dụ danh sách rỗng), Python sẽ ném `ZeroDivisionError`, làm gián đoạn luồng tính toán. Không có guard nào trong đoạn mã đã thay đổi để bảo vệ mẫu số.",
+          "suggested_fix": "Kiểm tra mẫu số trước khi chia, ví dụ: `if count == 0: raise ValueError(\"count must be non-zero\")` hoặc trả về giá trị mặc định theo hợp đồng (0.0) tùy ngữ nghĩa mong muốn; hoặc dùng `return total / count if count else 0.0`.",
+          "citations": [
+            {
+              "rule_id": "CWE-369",
+              "standard": "MITRE CWE",
+              "title": "Divide by zero",
+              "excerpt": "Arithmetic may divide by a zero-valued denominator",
+              "url": "https://cwe.mitre.org/data/definitions/369.html"
+            }
+          ]
+        },
+        {
+          "file_path": "metrics.py",
+          "line_number": 3,
+          "side": "NEW",
+          "severity": "medium",
+          "description": "Hàm `average(total, count)` thực hiện phép chia `total / count` mà không kiểm tra `count == 0`. Nếu `count` bằng 0 (ví dụ danh sách rỗng khi tính trung bình), Python sẽ ném `ZeroDivisionError` tại runtime, làm gián đoạn luồng xử lý thay vì trả về giá trị/ lỗi có kiểm soát. Điều kiện kích hoạt: caller truyền count=0; chưa thấy guard nào trong đoạn mã được cung cấp.",
+          "suggested_fix": "Kiểm tra mẫu số trước khi chia, ví dụ:\n```python\ndef average(total: float, count: int) -> float:\n    \"\"\"Return the arithmetic average.\"\"\"\n    if count == 0:\n        raise ValueError(\"count must be non-zero\")\n    return total / count\n```\nHoặc trả về 0.0/None tùy theo hợp đồng mong muốn của hàm, và bổ sung test cho trường hợp count=0.",
+          "citations": [
+            {
+              "rule_id": "CWE-369",
+              "standard": "MITRE CWE",
+              "title": "Divide by zero",
+              "excerpt": "Arithmetic may divide by a zero-valued denominator",
+              "url": "https://cwe.mitre.org/data/definitions/369.html"
+            }
+          ]
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 1,
+          "side": "NEW",
+          "severity": "Warning",
+          "description": "Hàm public `search(db, name: str)` thiếu type annotation cho tham số `db` và thiếu annotation kiểu trả về. Điều này làm giảm khả năng phân tích tĩnh và bảo trì, đặc biệt với tham số `db` (connection/cursor) không rõ kiểu. Theo chính sách team yêu cầu PEP 484 cho public signature, đây là vi phạm cần sửa.",
+          "suggested_fix": "Bổ sung annotation, ví dụ: `def search(db: Connection, name: str) -> list[tuple]:` (dùng `typing`/`collections.abc` phù hợp, PEP 585/604 cho kiểu generic hiện đại).",
+          "citations": [
+            {
+              "rule_id": "PEP484",
+              "standard": "Python Enhancement Proposal",
+              "title": "Python function type annotations",
+              "excerpt": "Type hints describe expected parameter and return types for static analysis and maintainability.",
+              "url": "https://peps.python.org/pep-0484/"
+            }
+          ],
+          "assumptions": "Giả định team có chính sách bắt buộc type hints cho public API; PEP 484 tự nó là tùy chọn nên không phải lỗi runtime."
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 2,
+          "side": "NEW",
+          "severity": "Info",
+          "description": "Docstring `\"\"\"Find a user by name.\"\"\"` đúng hình thức one-line (PEP257:OneLine) nhưng không mô tả tham số `db`, `name` cũng như giá trị trả về, nên hợp đồng của public API chưa được tài liệu hóa đầy đủ.",
+          "suggested_fix": "Mở rộng docstring theo Google style, ví dụ thêm mục Args (db: kết nối DB; name: tên người dùng cần tìm) và Returns (danh sách bản ghi khớp).",
+          "citations": [
+            {
+              "rule_id": "DOC:parameters",
+              "standard": "Google Python Style Guide",
+              "title": "Document parameters and return values",
+              "excerpt": "Function documentation can specify parameter meaning, return value and exceptional behavior.",
+              "url": "https://google.github.io/styleguide/pyguide.html#383-functions-and-methods"
+            },
+            {
+              "rule_id": "PEP257:OneLine",
+              "standard": "PEP 257",
+              "title": "One-line docstrings",
+              "excerpt": "One-line docstrings should fit on one line and use triple double quotes",
+              "url": "https://peps.python.org/pep-0257/#one-line-docstrings"
+            }
+          ]
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 1,
+          "side": "NEW",
+          "severity": "Warning",
+          "description": "Hàm public `search(db, name: str)` thiếu chú thích kiểu (type annotation) cho tham số `db` và thiếu chú thích kiểu trả về. Theo PEP 484, type hints mô tả kiểu tham số và kiểu trả về mong đợi để hỗ trợ phân tích tĩnh và bảo trì; chữ ký public không đầy đủ làm giảm khả năng kiểm tra tĩnh và tài liệu hoá hợp đồng hàm.",
+          "suggested_fix": "Bổ sung annotation cho mọi tham số và giá trị trả về, ví dụ: `def search(db: Connection, name: str) -> list[Row]:` (dùng kiểu cụ thể phù hợp với lớp DB/connection thực tế của dự án).",
+          "citations": [
+            {
+              "rule_id": "PEP484",
+              "standard": "Python Enhancement Proposal",
+              "title": "Python function type annotations",
+              "excerpt": "Type hints describe expected parameter and return types for static analysis and maintainability.",
+              "url": "https://peps.python.org/pep-0484/"
+            }
+          ]
+        },
+        {
+          "file_path": "repository.py",
+          "line_number": 2,
+          "side": "NEW",
+          "severity": "Info",
+          "description": "Docstring một dòng `\"\"\"Find a user by name.\"\"\"` đúng định dạng one-line theo PEP 257, nhưng không mô tả ý nghĩa tham số (`db`, `name`) cũng như giá trị trả về. Với hàm public, tài liệu hợp đồng nên nêu rõ tham số và kết quả trả về.",
+          "suggested_fix": "Mở rộng docstring theo kiểu Google, ví dụ:\n```python\ndef search(db: Connection, name: str) -> list[Row]:\n    \"\"\"Tìm người dùng theo tên.\n\n    Args:\n        db: Kết nối cơ sở dữ liệu dùng để thực thi truy vấn.\n        name: Tên người dùng cần tìm.\n\n    Returns:\n        Danh sách các bản ghi người dùng khớp với tên.\n    \"\"\"\n```",
+          "citations": [
+            {
+              "rule_id": "DOC:parameters",
+              "standard": "Google Python Style Guide",
+              "title": "Document parameters and return values",
+              "excerpt": "Function documentation can specify parameter meaning, return value and exceptional behavior.",
+              "url": "https://google.github.io/styleguide/pyguide.html#383-functions-and-methods"
+            },
+            {
+              "rule_id": "DOC:public-api",
+              "standard": "Google Python Style Guide",
+              "title": "Public API documentation",
+              "excerpt": "Public modules, classes and functions benefit from accurate and useful docstrings.",
+              "url": "https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings"
+            }
+          ]
+        }
+      ],
+      "scores": {
+        "predicted": 3,
+        "expected": 2,
+        "true_positive": 1,
+        "false_positive": 2,
+        "false_negative": 1,
+        "detection_precision": 0.3333333333333333,
+        "detection_recall": 0.5,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 5,
+        "citations_catalog_valid": 5,
+        "citations_retrieved": 5,
+        "citations_supported": 2,
+        "citation_precision": 0.4,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 3,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 0.3333333333333333,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-89",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "OWASP-CS:SQLi",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "PEP484",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "DOC:parameters",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "DOC:public-api",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          }
+        ]
+      },
+      "raw_scores": {
+        "predicted": 7,
+        "expected": 2,
+        "true_positive": 2,
+        "false_positive": 5,
+        "false_negative": 0,
+        "detection_precision": 0.2857142857142857,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 0.5,
+        "citations_returned": 10,
+        "citations_catalog_valid": 10,
+        "citations_retrieved": 8,
+        "citations_supported": 2,
+        "citation_precision": 0.2,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 7,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 0.14285714285714285,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-89",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "OWASP-CS:SQLi",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "CWE-369",
+            "catalog_valid": true,
+            "retrieved": false,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "CWE-369",
+            "catalog_valid": true,
+            "retrieved": false,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 3,
+            "rule_id": "PEP484",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 4,
+            "rule_id": "DOC:parameters",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 4,
+            "rule_id": "PEP257:OneLine",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 5,
+            "rule_id": "PEP484",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 6,
+            "rule_id": "DOC:parameters",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          },
+          {
+            "issue_index": 6,
+            "rule_id": "DOC:public-api",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          }
+        ]
+      },
+      "dedup": {
+        "before": 3,
+        "after": 3,
+        "removed": 0,
+        "removal_rate": 0.0
+      },
+      "negative_file_false_positives": 0,
+      "calls": [
+        {
+          "file": "bulk.py",
+          "role": "security",
+          "elapsed_ms": 4293.884000042453,
+          "prompt_tokens": 6971,
+          "completion_tokens": 329,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "security",
+          "elapsed_ms": 2247.399099986069,
+          "prompt_tokens": 4601,
+          "completion_tokens": 196,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "security",
+          "elapsed_ms": 2190.64599997364,
+          "prompt_tokens": 5302,
+          "completion_tokens": 222,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "security",
+          "elapsed_ms": 2695.739999995567,
+          "prompt_tokens": 5406,
+          "completion_tokens": 222,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "security",
+          "elapsed_ms": 4344.521999999415,
+          "prompt_tokens": 2578,
+          "completion_tokens": 615,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "security",
+          "elapsed_ms": 4436.832999985199,
+          "prompt_tokens": 2327,
+          "completion_tokens": 614,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "security",
+          "elapsed_ms": 3124.686600000132,
+          "prompt_tokens": 2323,
+          "completion_tokens": 378,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 3381.108300003689,
+          "prompt_tokens": 6896,
+          "completion_tokens": 159,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 1096.5338999521919,
+          "prompt_tokens": 7086,
+          "completion_tokens": 122,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 3217.781700019259,
+          "prompt_tokens": 7660,
+          "completion_tokens": 439,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 1850.6036000326276,
+          "prompt_tokens": 4526,
+          "completion_tokens": 165,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "perf",
+          "elapsed_ms": 2577.542299986817,
+          "prompt_tokens": 5196,
+          "completion_tokens": 314,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "perf",
+          "elapsed_ms": 2718.0019000079483,
+          "prompt_tokens": 2259,
+          "completion_tokens": 249,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "perf",
+          "elapsed_ms": 3663.3780999691226,
+          "prompt_tokens": 2887,
+          "completion_tokens": 564,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "perf",
+          "elapsed_ms": 1639.3562000012025,
+          "prompt_tokens": 2252,
+          "completion_tokens": 158,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "perf",
+          "elapsed_ms": 3789.14489998715,
+          "prompt_tokens": 2794,
+          "completion_tokens": 641,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "perf",
+          "elapsed_ms": 3192.8703999728896,
+          "prompt_tokens": 2898,
+          "completion_tokens": 456,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "perf",
+          "elapsed_ms": 2369.645200029481,
+          "prompt_tokens": 2248,
+          "completion_tokens": 293,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 3333.2465999992564,
+          "prompt_tokens": 6832,
+          "completion_tokens": 230,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 1251.2596999877132,
+          "prompt_tokens": 7094,
+          "completion_tokens": 124,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 2273.010900011286,
+          "prompt_tokens": 7679,
+          "completion_tokens": 244,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 3338.6007000226527,
+          "prompt_tokens": 8419,
+          "completion_tokens": 491,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 2047.8523999918252,
+          "prompt_tokens": 4462,
+          "completion_tokens": 202,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 2060.70329999784,
+          "prompt_tokens": 5142,
+          "completion_tokens": 200,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "bulk.py",
+          "role": "style",
+          "elapsed_ms": 5787.526500003878,
+          "prompt_tokens": 5689,
+          "completion_tokens": 741,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "style",
+          "elapsed_ms": 2983.5094999871217,
+          "prompt_tokens": 2322,
+          "completion_tokens": 251,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "style",
+          "elapsed_ms": 6078.87299999129,
+          "prompt_tokens": 2956,
+          "completion_tokens": 1132,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "repository.py",
+          "role": "style",
+          "elapsed_ms": 5737.669299996924,
+          "prompt_tokens": 3060,
+          "completion_tokens": 951,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "style",
+          "elapsed_ms": 2054.540699988138,
+          "prompt_tokens": 2188,
+          "completion_tokens": 245,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "metrics.py",
+          "role": "style",
+          "elapsed_ms": 4246.191000042018,
+          "prompt_tokens": 2793,
+          "completion_tokens": 662,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "style",
+          "elapsed_ms": 1609.6330999862403,
+          "prompt_tokens": 2184,
+          "completion_tokens": 217,
+          "final_json_valid": null,
+          "declared_complete": null,
+          "usage_known": true,
+          "error": null
+        },
+        {
+          "file": "safe.py",
+          "role": "style",
+          "elapsed_ms": 3294.3252000259236,
+          "prompt_tokens": 2775,
+          "completion_tokens": 500,
+          "final_json_valid": true,
+          "declared_complete": true,
+          "usage_known": true,
+          "error": null
+        }
+      ],
+      "tokens": {
+        "prompt": 139805,
+        "completion": 12326,
+        "unknown_usage_calls": 0
+      },
+      "retrieved_rule_ids": {
+        "bulk.py": [
+          "ARCH:COMPLEXITY",
+          "ARCH:SRP",
+          "GoogleStyle:3.16",
+          "PEP8:Naming"
+        ],
+        "repository.py": [
+          "CWE-772",
+          "CWE-775",
+          "CWE-89",
+          "DOC:parameters",
+          "DOC:public-api",
+          "DOC:raises",
+          "OWASP-CS:SQLi",
+          "PEP257:OneLine",
+          "PEP484",
+          "PERF:N+1",
+          "PY:context-manager",
+          "PY:file-lifecycle"
+        ],
+        "metrics.py": [
+          "DOC:parameters",
+          "DOC:public-api",
+          "DOC:raises",
+          "GoogleStyle:2.4",
+          "TEST:negative-path"
+        ],
+        "safe.py": [
+          "PEP257:OneLine",
+          "PEP484",
+          "PEP526",
+          "PEP585",
+          "PEP8:E501"
+        ]
+      },
+      "diff_bytes": 24388,
+      "gold_scope_note": "Only two primary defects annotated; unmatched valid advisory findings need adjudication."
+    }
+  },
+  "export_metadata": {
+    "original_sha256": "10b00bf3575cf69f32e347860072c2aa6a9794dee475a68ccb14a93957e914f2",
+    "original_location": "logs/phase3_eval/review-chat-large-v4/pressure.json",
+    "compaction": "Only repeated review_before snapshots and duplicate full_history answers become references/hashes. Questions, scored responses/checks, initial/final states and raw provider responses remain unchanged."
+  }
+}

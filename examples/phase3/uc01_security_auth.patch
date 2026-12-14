@@ -1,0 +1,21 @@
+diff --git a/auth.py b/auth.py
+new file mode 100644
+--- /dev/null
++++ b/auth.py
+@@ -0,0 +1,2 @@
++def is_admin(user):
++    return user.name == "admin"
+diff --git a/sql.py b/sql.py
+new file mode 100644
+--- /dev/null
++++ b/sql.py
+@@ -0,0 +1,2 @@
++def lookup(db, name):
++    return db.execute("SELECT * FROM users WHERE name = '" + name + "'")
+diff --git a/config.py b/config.py
+new file mode 100644
+--- /dev/null
++++ b/config.py
+@@ -0,0 +1,2 @@
++# Synthetic training credential, never a real key.
++API_PASSWORD = "fixture-password-not-for-production"

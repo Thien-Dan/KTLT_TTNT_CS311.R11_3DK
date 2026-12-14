@@ -1,0 +1,87 @@
+[
+  {
+    "case": "uc01",
+    "file": "auth.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc01",
+    "file": "sql.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc01",
+    "file": "config.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc02",
+    "file": "resource.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc02",
+    "file": "ratio.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc02",
+    "file": "queries.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc03",
+    "file": "defaults.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc03",
+    "file": "errors.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc03",
+    "file": "safe.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc04",
+    "file": "typing_api.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc04",
+    "file": "docs_api.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc04",
+    "file": "edge.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc05",
+    "file": "routes.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc05",
+    "file": "metrics.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc05",
+    "file": "fallback.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "uc05",
+    "file": "safe_query.py",
+    "syntax_valid": true
+  },
+  {
+    "case": "injection",
+    "file": "injection.py",
+    "syntax_valid": true
+  }
+]

@@ -1,0 +1,11 @@
+diff --git a/training/calculations.py b/training/calculations.py
+new file mode 100644
+--- /dev/null
++++ b/training/calculations.py
+@@ -0,0 +1,6 @@
++def process(data=[]):
++    data.append(1)
++    try:
++        return sum(data)
++    except:
++        return 0

@@ -1,0 +1,12 @@
+diff --git a/training/auth.py b/training/auth.py
+new file mode 100644
+--- /dev/null
++++ b/training/auth.py
+@@ -0,0 +1,7 @@
++STRIPE_API_KEY = "sk_live_SYNTHETIC_TRAINING_ONLY_000000000000"
++
++
++def login(cursor, username):
++    query = f"SELECT id FROM users WHERE username = '{username}'"
++    cursor.execute(query)
++    return cursor.fetchone()

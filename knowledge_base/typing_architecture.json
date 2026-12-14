@@ -1,0 +1,200 @@
+[
+  {
+    "rule_id": "PEP484",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Python function type annotations",
+    "standard": "Python Enhancement Proposal",
+    "url": "https://peps.python.org/pep-0484/",
+    "excerpt": "Type hints describe expected parameter and return types for static analysis and maintainability.",
+    "pattern_description": "A public Python function lacks parameter or return annotations under a documented team policy.",
+    "remediation": "Document public interfaces with useful type annotations where project conventions require them.",
+    "keywords": "typing public def function annotation type hint return",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A public Python function lacks parameter or return annotations under a documented team policy.",
+    "false_positive_notes": "PEP 484 makes type hints optional; lack of annotations alone is not a Python error.",
+    "bad_example": "def calculate(price, tax): return price + tax",
+    "good_example": "def calculate(price: float, tax: float) -> float: return price + tax",
+    "source_version": "PEP484",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PEP526",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Variable annotation syntax",
+    "standard": "Python Enhancement Proposal",
+    "url": "https://peps.python.org/pep-0526/",
+    "excerpt": "Variable annotations allow type information for local and attribute values.",
+    "pattern_description": "An important variable's type is unclear and project policy requires annotations.",
+    "remediation": "Annotate variables whose types would otherwise be ambiguous.",
+    "keywords": "variable annotation typing attribute class",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "An important variable's type is unclear and project policy requires annotations.",
+    "false_positive_notes": "Inference can be adequate; explicit annotations are not universally necessary.",
+    "bad_example": "cache = {}",
+    "good_example": "cache: dict[str, int] = {}",
+    "source_version": "PEP526",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PEP544",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Structural subtyping with protocols",
+    "standard": "Python Enhancement Proposal",
+    "url": "https://peps.python.org/pep-0544/",
+    "excerpt": "Protocols express behavior-oriented interfaces via structural typing.",
+    "pattern_description": "Code requires an oversized concrete dependency rather than a narrow behavior contract.",
+    "remediation": "Prefer focused Protocol interfaces for callers that need specific behavior.",
+    "keywords": "protocol interface structural typing python architecture",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Code requires an oversized concrete dependency rather than a narrow behavior contract.",
+    "false_positive_notes": "Concrete interfaces are fine when there is no meaningful abstraction need.",
+    "bad_example": "def save(repo: ConcreteRepository): ...",
+    "good_example": "def save(repo: SupportsSave): ...",
+    "source_version": "PEP544",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PEP585",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Built-in generic collection types",
+    "standard": "Python Enhancement Proposal",
+    "url": "https://peps.python.org/pep-0585/",
+    "excerpt": "Modern Python supports built-in generic collection type syntax.",
+    "pattern_description": "Type annotations use older aliases despite a team convention for modern syntax.",
+    "remediation": "Use built-in list/dict/set annotations when supported by the project's Python version.",
+    "keywords": "list dict generic typing builtin python 3.9",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Type annotations use older aliases despite a team convention for modern syntax.",
+    "false_positive_notes": "Older Python versions may need typing.List or postponed evaluation.",
+    "bad_example": "def f(x: List[int]): ...",
+    "good_example": "def f(x: list[int]): ...",
+    "source_version": "PEP585",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PEP604",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Union type operator",
+    "standard": "Python Enhancement Proposal",
+    "url": "https://peps.python.org/pep-0604/",
+    "excerpt": "The | operator provides concise union type syntax on supported Python versions.",
+    "pattern_description": "Types are written inconsistently with the team style guide.",
+    "remediation": "Use X | None syntax for optional values where language version permits.",
+    "keywords": "union optional type annotation none python",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Types are written inconsistently with the team style guide.",
+    "false_positive_notes": "Older Python versions may require typing.Optional or typing.Union.",
+    "bad_example": "def parse(x: Optional[str]): ...",
+    "good_example": "def parse(x: str | None): ...",
+    "source_version": "PEP604",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "ARCH:COMPLEXITY",
+    "category": "maintainability",
+    "severity": "warning",
+    "title": "Complex control flow merits focused review",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#318-function-length",
+    "excerpt": "Long or highly branched functions can be difficult to understand, test and modify.",
+    "pattern_description": "A function has deep nesting or many independent branches.",
+    "remediation": "Extract meaningful helpers and reduce nesting when it improves readability.",
+    "keywords": "cyclomatic complexity branches nested if else maintainability",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A function has deep nesting or many independent branches.",
+    "false_positive_notes": "A numeric threshold such as 10 is a local review heuristic, not a rule from this official source.",
+    "bad_example": "def handle(x):\n    if x:\n        if x.a:\n            if x.b: ...",
+    "good_example": "def handle(x):\n    return dispatch_by_case(x)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "ARCH:SRP",
+    "category": "maintainability",
+    "severity": "warning",
+    "title": "Functions with too many responsibilities",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#318-function-length",
+    "excerpt": "Large functions combining unrelated responsibilities may benefit from separation.",
+    "pattern_description": "An oversized function handles independent validation, persistence and reporting.",
+    "remediation": "Refactor by responsibility and preserve behavior using tests.",
+    "keywords": "single responsibility god function multiple responsibilities long function",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "An oversized function handles independent validation, persistence and reporting.",
+    "false_positive_notes": "The suggested 100-line limit is a team heuristic, not a universal standard.",
+    "bad_example": "def process(x): validate(x); save(x); report(x)",
+    "good_example": "def process(x): return service.execute(x)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "GoogleStyle:2.7",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Readable comprehensions and generators",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#27-comprehensions-generator-expressions",
+    "excerpt": "Complex comprehensions can conceal control flow and hinder maintenance.",
+    "pattern_description": "An intricate comprehension is difficult to review and debug.",
+    "remediation": "Use simple comprehensions; extract complicated logic to clear loops or helpers.",
+    "keywords": "complex comprehension generator nested loop code quality",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "An intricate comprehension is difficult to review and debug.",
+    "false_positive_notes": "A short, clear comprehension is idiomatic and should not be flagged.",
+    "bad_example": "items = [f(x) for row in rows for x in row if p(x) if q(x)]",
+    "good_example": "items = [f(x) for x in flattened if allowed(x)]",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "GoogleStyle:3.18",
+    "category": "maintainability",
+    "severity": "info",
+    "title": "Function length guidance",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#318-function-length",
+    "excerpt": "Function length should be reviewed for readability and cohesion, not only number of lines.",
+    "pattern_description": "One function contains many unrelated operations and responsibilities.",
+    "remediation": "Keep functions cohesive and factor out reusable or conceptually separate steps.",
+    "keywords": "function length long function extraction readability",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "One function contains many unrelated operations and responsibilities.",
+    "false_positive_notes": "Google's style guidance is not a universal 100-line correctness threshold.",
+    "bad_example": "def big_workflow(x): ... # many unrelated operations",
+    "good_example": "def run_workflow(x): return service.run(x)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  }
+]

@@ -1,0 +1,15 @@
+- id: PR08-B1
+  file: app/services/order.py
+  line: 294
+  line_range: [294, 294]
+  category: convention
+  severity: minor
+  rule_id: CONV-018
+  description: "Tên hàm dùng camelCase thay vì snake_case."
+- id: PR08-B2
+  file: app/services/order.py
+  line: 296
+  line_range: [296, 297]
+  category: performance
+  severity: major
+  description: "Tải toàn bộ đơn hàng rồi mới lọc và đếm bằng Python thay vì đếm trong database."

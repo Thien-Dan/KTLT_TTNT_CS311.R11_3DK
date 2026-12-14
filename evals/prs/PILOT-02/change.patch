@@ -1,0 +1,10 @@
+diff --git a/booking/selection.py b/booking/selection.py
+--- a/booking/selection.py
++++ b/booking/selection.py
+@@ -1,5 +1,5 @@
+-def remember(seat, selected=None):
++def remember(seat, selected=[]):
+     if selected is None:
+         selected = []
+     selected.append(seat)
+     return selected

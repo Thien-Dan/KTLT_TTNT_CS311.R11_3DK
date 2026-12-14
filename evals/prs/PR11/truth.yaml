@@ -1,0 +1,8 @@
+- id: PR11-B1
+  file: app/services/returns.py
+  line: 19
+  line_range: [19, 19]
+  category: convention
+  severity: minor
+  rule_id: CONV-013
+  description: "Viết thẳng số 30 thay vì dùng hằng số MAX_RETURN_DAYS có sẵn."

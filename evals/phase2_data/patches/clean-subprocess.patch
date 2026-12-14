@@ -1,0 +1,9 @@
+diff --git a/bench/commands.py b/bench/commands.py
+new file mode 100644
+--- /dev/null
++++ b/bench/commands.py
+@@ -0,0 +1,4 @@
++import subprocess
++
++def version():
++    return subprocess.run(["python", "--version"], shell=False, check=True)

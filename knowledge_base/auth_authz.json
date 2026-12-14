@@ -1,0 +1,200 @@
+[
+  {
+    "rule_id": "CWE-306",
+    "category": "security",
+    "severity": "critical",
+    "title": "Missing authentication for critical function",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/306.html",
+    "excerpt": "Critical operations are reachable before verifying the caller identity.",
+    "pattern_description": "No authentication check on a high-impact action.",
+    "remediation": "Require authentication at the entry point and re-check privileged actions.",
+    "keywords": "unauthenticated critical function api endpoint login",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "No authentication check on a high-impact action.",
+    "false_positive_notes": "Public endpoints intentionally designed to be anonymous are not automatically insecure.",
+    "bad_example": "def delete_account(request): return delete(request.user_id)",
+    "good_example": "def delete_account(request): require_login(request); return delete(request.user_id)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-384",
+    "category": "security",
+    "severity": "critical",
+    "title": "Session fixation",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/384.html",
+    "excerpt": "An attacker can make a victim authenticate using an attacker-controlled session identifier.",
+    "pattern_description": "An existing session identifier survives a change in authentication state.",
+    "remediation": "Rotate session identifiers upon authentication and privilege changes.",
+    "keywords": "session fixation session id login rotation",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "An existing session identifier survives a change in authentication state.",
+    "false_positive_notes": "The framework may rotate session identifiers transparently; verify its behavior.",
+    "bad_example": "session_id = request.cookies['sid']; log_in(user)",
+    "good_example": "log_in(user); session.regenerate_id()",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-863",
+    "category": "security",
+    "severity": "critical",
+    "title": "Incorrect authorization",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/863.html",
+    "excerpt": "A privilege check exists but is applied incorrectly for a protected action or object.",
+    "pattern_description": "A user may reach another user's protected resource despite checks.",
+    "remediation": "Enforce role and object permissions for each protected operation.",
+    "keywords": "authorization role permissions object access owner admin",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A user may reach another user's protected resource despite checks.",
+    "false_positive_notes": "The application may perform authorization in middleware or policy hooks.",
+    "bad_example": "if user: return get_invoice(invoice_id)",
+    "good_example": "if user.can_view(invoice_id): return get_invoice(invoice_id)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-307",
+    "category": "security",
+    "severity": "warning",
+    "title": "Improper restriction of excessive authentication attempts",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/307.html",
+    "excerpt": "Authentication endpoints lacking limits can permit repeated guesses.",
+    "pattern_description": "Repeated login attempts are accepted without an effective limit.",
+    "remediation": "Apply account-aware and origin-aware rate limits and monitoring.",
+    "keywords": "login brute force rate limiting authentication",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Repeated login attempts are accepted without an effective limit.",
+    "false_positive_notes": "A gateway may provide the required controls outside the handler.",
+    "bad_example": "def login(password): return check(password)",
+    "good_example": "def login(password): enforce_rate_limit(); return check(password)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-613",
+    "category": "security",
+    "severity": "warning",
+    "title": "Insufficient session expiration",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/613.html",
+    "excerpt": "Authentication sessions remain valid longer than the intended security policy.",
+    "pattern_description": "Session or token validity exceeds a defined policy.",
+    "remediation": "Enforce expiry, revocation and inactivity timeouts as appropriate.",
+    "keywords": "session expiry token idle timeout invalidate",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Session or token validity exceeds a defined policy.",
+    "false_positive_notes": "Long-lived service sessions may be acceptable under a documented threat model.",
+    "bad_example": "if token.signature_valid: accept()",
+    "good_example": "if token.signature_valid and token.not_expired: accept()",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-640",
+    "category": "security",
+    "severity": "critical",
+    "title": "Weak password recovery mechanism",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/640.html",
+    "excerpt": "Password recovery flows can allow account takeover when reset tokens lack suitable protection.",
+    "pattern_description": "A recovery token can be predicted, reused or is not invalidated.",
+    "remediation": "Use random, single-use, time-limited reset tokens and authenticate recovery requests.",
+    "keywords": "password reset token recovery expiry random",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A recovery token can be predicted, reused or is not invalidated.",
+    "false_positive_notes": "Framework recovery links may handle expiry and one-time use.",
+    "bad_example": "reset_token = str(user.id)",
+    "good_example": "reset_token = secure_random_token(); store_expiring_hash(reset_token)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "OWASP-CS:Authentication",
+    "category": "security",
+    "severity": "warning",
+    "title": "Authentication guidance",
+    "standard": "OWASP Cheat Sheet Series",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "excerpt": "Authentication procedures must validate identity and protect credentials.",
+    "pattern_description": "The identity of a caller or validity of credentials is assumed.",
+    "remediation": "Apply consistent session controls, password protection and abuse prevention.",
+    "keywords": "authentication login password session bypass admin role",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "The identity of a caller or validity of credentials is assumed.",
+    "false_positive_notes": "A role check alone is not evidence of bypass without understanding trust boundaries.",
+    "bad_example": "if role == 'admin': open_admin()",
+    "good_example": "if is_authenticated(user) and is_authorized(user,'admin'): open_admin()",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "OWASP-CS:Authorization",
+    "category": "security",
+    "severity": "critical",
+    "title": "Authorization guidance",
+    "standard": "OWASP Cheat Sheet Series",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "excerpt": "Authorization must be enforced on the server for each sensitive operation and object.",
+    "pattern_description": "An authenticated user invokes a protected action without an authorization decision.",
+    "remediation": "Deny by default; centralize checks and verify object-level permissions.",
+    "keywords": "authz owner admin access control idor api",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "An authenticated user invokes a protected action without an authorization decision.",
+    "false_positive_notes": "Authorization may be enforced in a shared middleware layer.",
+    "bad_example": "return invoices.get(request.invoice_id)",
+    "good_example": "require_owner(request.user, request.invoice_id); return invoices.get(request.invoice_id)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "OWASP-CS:JWT",
+    "category": "security",
+    "severity": "critical",
+    "title": "JSON Web Token validation",
+    "standard": "OWASP Cheat Sheet Series",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
+    "excerpt": "JWT acceptance requires appropriate signature, claim and algorithm validation.",
+    "pattern_description": "An untrusted JWT is accepted without complete required validation.",
+    "remediation": "Validate allowed algorithms, signature, issuer, audience and expiration claims.",
+    "keywords": "jwt algorithm none exp expiration claims decode verify",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "An untrusted JWT is accepted without complete required validation.",
+    "false_positive_notes": "Library decode calls may enforce expiration and allowlisted algorithms implicitly.",
+    "bad_example": "claims = jwt.decode(token, options={'verify_signature': False})",
+    "good_example": "claims = jwt.decode(token, key, algorithms=['HS256'], audience='service')",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  }
+]

@@ -1,0 +1,25 @@
+diff --git a/resource.py b/resource.py
+new file mode 100644
+--- /dev/null
++++ b/resource.py
+@@ -0,0 +1,3 @@
++def read_config(path):
++    handle = open(path)
++    return handle.read()
+diff --git a/ratio.py b/ratio.py
+new file mode 100644
+--- /dev/null
++++ b/ratio.py
+@@ -0,0 +1,2 @@
++def ratio(total, count):
++    return total / count
+diff --git a/queries.py b/queries.py
+new file mode 100644
+--- /dev/null
++++ b/queries.py
+@@ -0,0 +1,5 @@
++def names(db, ids):
++    result = []
++    for user_id in ids:
++        result.append(db.query("users").get(user_id).name)
++    return result

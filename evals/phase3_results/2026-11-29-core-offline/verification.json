@@ -1,0 +1,43 @@
+{
+    "mode":  "offline",
+    "production_model_quality_measured":  false,
+    "source_commit":  "40e8f2aae4a799cb2e95da3427792bff3adfd9e1",
+    "source_manifest_sha256":  "fa838376bad4e58b54889123064dd8bbf215f8a197705d10f3d2d45b8227c744",
+    "corpus_fingerprint":  "d62c31ed202c4fdf646e3c460a0ee89f7d1a45a0df113ea49a29a573d40105dd",
+    "dataset_fingerprint":  "9d07398e60eb78b14c56888c30d3c3ead1a6025484a3eb93d2cbc215d49d6ba3",
+    "source_run":  "20261129T155154Z-47110b",
+    "review":  {
+                   "single_completed":  5,
+                   "annotated_findings":  35,
+                   "scripted_findings":  14,
+                   "multi_completed":  5,
+                   "note":  "Transport fixtures cover 14 findings only; completion and fixture scores are infrastructure checks, not model quality.",
+                   "runs_per_architecture":  5
+               },
+    "conversation":  {
+                         "semantic_score":  null,
+                         "intent_total":  8,
+                         "turns":  23,
+                         "note":  "Intent routing exercises the real service; discussion answers are scripted placeholders.",
+                         "intent_passed":  8
+                     },
+    "validation":  {
+                       "ruff":  "passed",
+                       "frontend_build":  "passed",
+                       "frontend_e2e_passed":  24,
+                       "python_final":  {
+                                            "seconds":  84.96,
+                                            "command":  "python -m pytest tests -q",
+                                            "skipped":  4,
+                                            "passed":  359
+                                        },
+                       "frontend_format":  "passed",
+                       "rag_rules":  70
+                   },
+    "limitations":  [
+                        "No additional live benchmark was run.",
+                        "Call graphs are static and bounded; dynamic dispatch remains unresolved.",
+                        "Claim links and code anchors do not prove arbitrary semantic correctness.",
+                        "The final corpus-resume guard is validated separately from this committed offline run."
+                    ]
+}

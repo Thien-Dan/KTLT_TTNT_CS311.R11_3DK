@@ -1,0 +1,7 @@
+- id: PR16-B1
+  file: app/services/support.py
+  line: 87
+  line_range: [87, 96]
+  category: test
+  severity: minor
+  description: "Hàm mới không có test, kể cả nhánh báo lỗi 400."

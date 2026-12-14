@@ -1,0 +1,7 @@
+- id: PR15-B1
+  file: app/services/order.py
+  line: 298
+  line_range: [296, 298]
+  category: logic
+  severity: major
+  description: "Không kiểm tra delivered_at bằng None nên đơn đã gửi nhưng chưa giao gây TypeError."

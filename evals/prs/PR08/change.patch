@@ -1,0 +1,34 @@
+diff --git a/app/services/order.py b/app/services/order.py
+index dc70d0d..e824698 100644
+--- a/app/services/order.py
++++ b/app/services/order.py
+@@ -289,3 +289,9 @@ def _notify_status_change(db: Session, order: Order):
+     if order.status in messages:
+         title, body = messages[order.status]
+         create_notification(db, order.user_id, order.status.value, title, body)
++
++
++def countOrdersSince(db: Session, since: datetime) -> int:
++    """Return how many orders were created at or after `since`, a naive UTC time."""
++    orders = db.query(Order).all()
++    return len([order for order in orders if order.created_at >= since])
+diff --git a/tests/test_order_count.py b/tests/test_order_count.py
+new file mode 100644
+index 0000000..68b0524
+--- /dev/null
++++ b/tests/test_order_count.py
+@@ -0,0 +1,14 @@
++from datetime import datetime
++
++from app.models.order import Order
++from app.services.order import countOrdersSince
++
++
++def test_count_orders_since_includes_the_start_time(db, registered_user):
++    for day in (1, 2, 3):
++        db.add(Order(
++            user_id=registered_user["id"], total_amount=10.0, shipping_address="123 Main St",
++            created_at=datetime(2026, 1, day),
++        ))
++    db.commit()
++    assert countOrdersSince(db, datetime(2026, 1, 2)) == 2

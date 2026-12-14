@@ -1,0 +1,15 @@
+- id: PR06-B1
+  file: app/services/gift_card.py
+  line: 15
+  line_range: [15, 15]
+  category: security
+  severity: critical
+  description: "Khóa ký thẻ quà tặng được viết thẳng trong code thay vì đọc từ cấu hình."
+- id: PR06-B2
+  file: app/services/gift_card.py
+  line: 92
+  line_range: [92, 92]
+  category: convention
+  severity: minor
+  rule_id: CONV-003
+  description: "Dùng f-string trong lời gọi logger."

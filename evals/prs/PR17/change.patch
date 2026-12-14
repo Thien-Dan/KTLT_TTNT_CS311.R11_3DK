@@ -1,0 +1,29 @@
+diff --git a/app/cli/manage.py b/app/cli/manage.py
+index 3be3595..eb21ccf 100644
+--- a/app/cli/manage.py
++++ b/app/cli/manage.py
+@@ -34,9 +34,11 @@ def cmd_stats(_args):
+         from app.repositories.user_repository import UserRepository
+         from app.repositories.product_repository import ProductRepository
+         from app.repositories.order_repository import OrderRepository
++        from app.repositories.inventory_repository import InventoryRepository
+         print("Users:", UserRepository(db).count())
+         print("Products:", ProductRepository(db).count_active())
+         print("Unpaid orders:", OrderRepository(db).count_unpaid())
++        print("Units in stock:", InventoryRepository(db).total_units())
+     finally:
+         db.close()
+ 
+diff --git a/tests/test_cli_stats.py b/tests/test_cli_stats.py
+new file mode 100644
+index 0000000..36a2bf7
+--- /dev/null
++++ b/tests/test_cli_stats.py
+@@ -0,0 +1,7 @@
++from app.cli import manage
++
++
++def test_stats_shows_units_in_stock(db, monkeypatch, capsys):
++    monkeypatch.setattr(manage, "SessionLocal", lambda: db)
++    assert manage.main(["stats"]) == 0
++    assert "Units in stock: 0" in capsys.readouterr().out

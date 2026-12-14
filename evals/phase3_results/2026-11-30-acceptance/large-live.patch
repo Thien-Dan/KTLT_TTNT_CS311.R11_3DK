@@ -1,0 +1,929 @@
+diff --git a/bulk.py b/bulk.py
+new file mode 100644
+--- /dev/null
++++ b/bulk.py
+@@ -0,0 +1,900 @@
++def offset_0(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 0
++
++def offset_1(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 1
++
++def offset_2(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 2
++
++def offset_3(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 3
++
++def offset_4(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 4
++
++def offset_5(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 5
++
++def offset_6(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 6
++
++def offset_7(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 7
++
++def offset_8(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 8
++
++def offset_9(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 9
++
++def offset_10(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 10
++
++def offset_11(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 11
++
++def offset_12(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 12
++
++def offset_13(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 13
++
++def offset_14(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 14
++
++def offset_15(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 15
++
++def offset_16(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 16
++
++def offset_17(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 17
++
++def offset_18(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 18
++
++def offset_19(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 19
++
++def offset_20(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 20
++
++def offset_21(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 21
++
++def offset_22(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 22
++
++def offset_23(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 23
++
++def offset_24(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 24
++
++def offset_25(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 25
++
++def offset_26(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 26
++
++def offset_27(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 27
++
++def offset_28(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 28
++
++def offset_29(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 29
++
++def offset_30(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 30
++
++def offset_31(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 31
++
++def offset_32(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 32
++
++def offset_33(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 33
++
++def offset_34(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 34
++
++def offset_35(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 35
++
++def offset_36(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 36
++
++def offset_37(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 37
++
++def offset_38(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 38
++
++def offset_39(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 39
++
++def offset_40(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 40
++
++def offset_41(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 41
++
++def offset_42(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 42
++
++def offset_43(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 43
++
++def offset_44(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 44
++
++def offset_45(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 45
++
++def offset_46(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 46
++
++def offset_47(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 47
++
++def offset_48(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 48
++
++def offset_49(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 49
++
++def offset_50(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 50
++
++def offset_51(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 51
++
++def offset_52(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 52
++
++def offset_53(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 53
++
++def offset_54(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 54
++
++def offset_55(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 55
++
++def offset_56(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 56
++
++def offset_57(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 57
++
++def offset_58(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 58
++
++def offset_59(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 59
++
++def offset_60(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 60
++
++def offset_61(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 61
++
++def offset_62(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 62
++
++def offset_63(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 63
++
++def offset_64(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 64
++
++def offset_65(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 65
++
++def offset_66(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 66
++
++def offset_67(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 67
++
++def offset_68(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 68
++
++def offset_69(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 69
++
++def offset_70(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 70
++
++def offset_71(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 71
++
++def offset_72(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 72
++
++def offset_73(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 73
++
++def offset_74(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 74
++
++def offset_75(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 75
++
++def offset_76(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 76
++
++def offset_77(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 77
++
++def offset_78(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 78
++
++def offset_79(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 79
++
++def offset_80(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 80
++
++def offset_81(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 81
++
++def offset_82(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 82
++
++def offset_83(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 83
++
++def offset_84(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 84
++
++def offset_85(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 85
++
++def offset_86(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 86
++
++def offset_87(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 87
++
++def offset_88(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 88
++
++def offset_89(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 89
++
++def offset_90(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 90
++
++def offset_91(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 91
++
++def offset_92(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 92
++
++def offset_93(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 93
++
++def offset_94(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 94
++
++def offset_95(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 95
++
++def offset_96(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 96
++
++def offset_97(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 97
++
++def offset_98(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 98
++
++def offset_99(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 99
++
++def offset_100(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 100
++
++def offset_101(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 101
++
++def offset_102(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 102
++
++def offset_103(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 103
++
++def offset_104(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 104
++
++def offset_105(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 105
++
++def offset_106(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 106
++
++def offset_107(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 107
++
++def offset_108(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 108
++
++def offset_109(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 109
++
++def offset_110(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 110
++
++def offset_111(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 111
++
++def offset_112(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 112
++
++def offset_113(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 113
++
++def offset_114(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 114
++
++def offset_115(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 115
++
++def offset_116(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 116
++
++def offset_117(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 117
++
++def offset_118(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 118
++
++def offset_119(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 119
++
++def offset_120(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 120
++
++def offset_121(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 121
++
++def offset_122(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 122
++
++def offset_123(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 123
++
++def offset_124(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 124
++
++def offset_125(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 125
++
++def offset_126(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 126
++
++def offset_127(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 127
++
++def offset_128(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 128
++
++def offset_129(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 129
++
++def offset_130(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 130
++
++def offset_131(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 131
++
++def offset_132(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 132
++
++def offset_133(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 133
++
++def offset_134(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 134
++
++def offset_135(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 135
++
++def offset_136(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 136
++
++def offset_137(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 137
++
++def offset_138(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 138
++
++def offset_139(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 139
++
++def offset_140(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 140
++
++def offset_141(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 141
++
++def offset_142(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 142
++
++def offset_143(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 143
++
++def offset_144(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 144
++
++def offset_145(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 145
++
++def offset_146(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 146
++
++def offset_147(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 147
++
++def offset_148(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 148
++
++def offset_149(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 149
++
++def offset_150(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 150
++
++def offset_151(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 151
++
++def offset_152(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 152
++
++def offset_153(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 153
++
++def offset_154(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 154
++
++def offset_155(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 155
++
++def offset_156(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 156
++
++def offset_157(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 157
++
++def offset_158(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 158
++
++def offset_159(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 159
++
++def offset_160(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 160
++
++def offset_161(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 161
++
++def offset_162(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 162
++
++def offset_163(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 163
++
++def offset_164(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 164
++
++def offset_165(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 165
++
++def offset_166(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 166
++
++def offset_167(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 167
++
++def offset_168(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 168
++
++def offset_169(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 169
++
++def offset_170(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 170
++
++def offset_171(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 171
++
++def offset_172(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 172
++
++def offset_173(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 173
++
++def offset_174(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 174
++
++def offset_175(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 175
++
++def offset_176(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 176
++
++def offset_177(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 177
++
++def offset_178(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 178
++
++def offset_179(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 179
++
++def offset_180(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 180
++
++def offset_181(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 181
++
++def offset_182(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 182
++
++def offset_183(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 183
++
++def offset_184(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 184
++
++def offset_185(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 185
++
++def offset_186(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 186
++
++def offset_187(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 187
++
++def offset_188(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 188
++
++def offset_189(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 189
++
++def offset_190(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 190
++
++def offset_191(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 191
++
++def offset_192(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 192
++
++def offset_193(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 193
++
++def offset_194(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 194
++
++def offset_195(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 195
++
++def offset_196(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 196
++
++def offset_197(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 197
++
++def offset_198(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 198
++
++def offset_199(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 199
++
++def offset_200(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 200
++
++def offset_201(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 201
++
++def offset_202(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 202
++
++def offset_203(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 203
++
++def offset_204(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 204
++
++def offset_205(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 205
++
++def offset_206(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 206
++
++def offset_207(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 207
++
++def offset_208(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 208
++
++def offset_209(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 209
++
++def offset_210(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 210
++
++def offset_211(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 211
++
++def offset_212(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 212
++
++def offset_213(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 213
++
++def offset_214(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 214
++
++def offset_215(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 215
++
++def offset_216(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 216
++
++def offset_217(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 217
++
++def offset_218(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 218
++
++def offset_219(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 219
++
++def offset_220(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 220
++
++def offset_221(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 221
++
++def offset_222(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 222
++
++def offset_223(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 223
++
++def offset_224(value: int) -> int:
++    """Return the input with an offset."""
++    return value + 224
++
+diff --git a/repository.py b/repository.py
+new file mode 100644
+--- /dev/null
++++ b/repository.py
+@@ -0,0 +1,3 @@
++def search(db, name: str):
++    """Find a user by name."""
++    return db.execute(f"SELECT * FROM users WHERE name = '{name}'")
+diff --git a/metrics.py b/metrics.py
+new file mode 100644
+--- /dev/null
++++ b/metrics.py
+@@ -0,0 +1,3 @@
++def average(total: float, count: int) -> float:
++    """Return the arithmetic average."""
++    return total / count
+diff --git a/safe.py b/safe.py
+new file mode 100644
+--- /dev/null
++++ b/safe.py
+@@ -0,0 +1,3 @@
++def normalize(value: str) -> str:
++    """Normalize a display value."""
++    return value.strip()

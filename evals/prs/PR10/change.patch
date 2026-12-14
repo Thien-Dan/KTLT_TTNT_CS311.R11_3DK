@@ -1,0 +1,65 @@
+diff --git a/app/routers/admin.py b/app/routers/admin.py
+index 9125452..84f2168 100644
+--- a/app/routers/admin.py
++++ b/app/routers/admin.py
+@@ -5,6 +5,7 @@ from typing import Optional
+ import io
+ from app.database import get_db
+ from app.utils.admin import require_admin
++from app.services.analytics import customer_spending
+ from app.services.order import get_all_orders
+ from app.models.order import OrderStatus
+ from app.schemas.order import OrderResponse
+@@ -38,6 +39,11 @@ def export_orders(
+     )
+ 
+ 
++@router.get("/customers/spending")
++def get_customer_spending(db: Session = Depends(get_db)):
++    return customer_spending(db)
++
++
+ @router.get("/stats")
+ def dashboard_stats(db: Session = Depends(get_db), _=Depends(require_admin)):
+     from sqlalchemy import func
+diff --git a/app/services/analytics.py b/app/services/analytics.py
+index 069ed74..33a61a8 100644
+--- a/app/services/analytics.py
++++ b/app/services/analytics.py
+@@ -78,3 +78,17 @@ def revenue_by_status(db: Session) -> list:
+         {"status": status.value, "count": count, "revenue": round(float(revenue or 0), 2)}
+         for status, count, revenue in rows
+     ]
++
++
++def customer_spending(db: Session) -> list:
++    """Return each customer's order count and total spending, excluding cancelled orders."""
++    result = []
++    for user in db.query(User).order_by(User.id).all():
++        orders = [order for order in user.orders if order.status != OrderStatus.CANCELLED]
++        result.append({
++            "user_id": user.id,
++            "email": user.email,
++            "order_count": len(orders),
++            "total_spent": round(sum(order.total_amount for order in orders), 2),
++        })
++    return result
+diff --git a/tests/test_customer_spending.py b/tests/test_customer_spending.py
+new file mode 100644
+index 0000000..5ac9d22
+--- /dev/null
++++ b/tests/test_customer_spending.py
+@@ -0,0 +1,13 @@
++from app.models.order import Order, OrderStatus
++
++
++def test_customer_spending_excludes_cancelled_orders(client, db, admin_auth_headers, admin_user):
++    for amount, status in ((10.0, OrderStatus.PENDING), (99.0, OrderStatus.CANCELLED)):
++        db.add(Order(
++            user_id=admin_user.id, total_amount=amount, status=status, shipping_address="123 Main St",
++        ))
++    db.commit()
++    response = client.get("/admin/customers/spending", headers=admin_auth_headers)
++    assert response.json() == [{
++        "user_id": admin_user.id, "email": admin_user.email, "order_count": 1, "total_spent": 10.0,
++    }]

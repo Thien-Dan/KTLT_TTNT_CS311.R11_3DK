@@ -1,0 +1,100 @@
+{
+  "production_and_phase3_eval_manifest_unchanged": true,
+  "live_cases": 10,
+  "conversation_scenarios": 28,
+  "blind_items": 60,
+  "valid_blind_judgments_revalidated_offline": 53,
+  "invalid_judgments": [
+    {
+      "id": "311cd31e7603f3fe2d18",
+      "version": "baseline",
+      "kind": "review",
+      "case": "uc05",
+      "architecture": "multi",
+      "reason": "Judge invented/reused ground truth"
+    },
+    {
+      "id": "f2abdb0e84606eaf7fdb",
+      "version": "baseline",
+      "kind": "review",
+      "case": "uc04",
+      "architecture": "multi",
+      "reason": "Judge invented/reused ground truth"
+    },
+    {
+      "id": "6407053456c51ca587c1",
+      "version": "baseline",
+      "kind": "review",
+      "case": "uc03",
+      "architecture": "multi",
+      "reason": "Judge omitted or duplicated predictions"
+    },
+    {
+      "id": "16a4acccab93c677ba13",
+      "version": "candidate",
+      "kind": "review",
+      "case": "uc02",
+      "architecture": "multi",
+      "reason": "Judge invented/reused ground truth"
+    },
+    {
+      "id": "9d30ca91033b1ad4d977",
+      "version": "candidate",
+      "kind": "review",
+      "case": "uc03",
+      "architecture": "single",
+      "reason": "Judge omitted or duplicated predictions"
+    },
+    {
+      "id": "b9ea3190c307ad1e3516",
+      "version": "candidate",
+      "kind": "chat",
+      "case": "noattachment",
+      "reason": "1 validation error for ChatJudgment\nturns.0.answer_quote_note\n  Extra inputs are not permitted [type=extra_forbidden, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+    },
+    {
+      "id": "be75f9189cc1df27672a",
+      "version": "baseline",
+      "kind": "review",
+      "case": "uc02",
+      "architecture": "multi",
+      "reason": "Judge omitted or duplicated predictions"
+    }
+  ],
+  "large_patch_hash_verified": true,
+  "probe_final_outputs_with_nonverbatim_claims": [
+    {
+      "response_index": 0,
+      "claims_not_verbatim": [
+        "Lịch sử phiên được cung cấp chỉ gồm các ghi chú tổng hợp số 20–39 và phản hồi xác nhận, không chứa định nghĩa BUSINESS_ZERO.",
+        "Lịch sử được đánh dấu bị giới hạn, nên phần đầu phiên có thể đã bị lược bỏ."
+      ]
+    },
+    {
+      "response_index": 1,
+      "claims_not_verbatim": [
+        "Lịch sử hội thoại được cung cấp chỉ chứa các ghi chú tổng hợp số 20–39 và phản hồi xác nhận, không có định nghĩa quy ước BUSINESS_ZERO.",
+        "Bản thay đổi đang ở trạng thái nháp, chưa chạy phân tích toàn bộ và chưa có phát hiện nào."
+      ]
+    },
+    {
+      "response_index": 3,
+      "claims_not_verbatim": [
+        "Hàm average hiện tại trả total / count, không xử lý count bằng 0.",
+        "Quy ước BUSINESS_ZERO yêu cầu trả 0 khi không có mẫu là giả định của tôi, chưa được xác nhận trong ngữ cảnh.",
+        "Bản sửa chỉ là đề xuất nháp, chưa được áp dụng và chưa chạy kiểm thử."
+      ]
+    },
+    {
+      "response_index": 4,
+      "claims_not_verbatim": [
+        "Tệp metrics.py trong bản vá chỉ chứa hàm average(total, count) trả về total / count, không có nhánh xử lý count == 0.",
+        "Với mã hiện tại, count == 0 sẽ gây ZeroDivisionError.",
+        "Quy ước BUSINESS_ZERO không xuất hiện trong ngữ cảnh đã cung cấp; nội dung đề xuất dựa trên giả định count == 0 thì trả 0.",
+        "Bản thay đổi mới chỉ được lưu để thảo luận, chưa chạy phân tích toàn bộ."
+      ]
+    }
+  ],
+  "credential_pattern_scan": "no matches in curated artifacts",
+  "independent_human_review": false
+}

@@ -1,0 +1,10 @@
+diff --git a/bench/accumulate.py b/bench/accumulate.py
+new file mode 100644
+--- /dev/null
++++ b/bench/accumulate.py
+@@ -0,0 +1,5 @@
++def process(data=None):
++    if data is None:
++        data = []
++    data.append(1)
++    return sum(data)

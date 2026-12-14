@@ -1,0 +1,9 @@
+diff --git a/bench/files.py b/bench/files.py
+new file mode 100644
+--- /dev/null
++++ b/bench/files.py
+@@ -0,0 +1,4 @@
++import tempfile
++
++def allocate_file():
++    return tempfile.mktemp()

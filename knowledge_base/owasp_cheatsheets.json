@@ -1,0 +1,68 @@
+[
+  {
+    "rule_id": "OWASP-CS:SQLi",
+    "title": "SQL injection prevention",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "standard": "OWASP Cheat Sheet Series",
+    "category": "security",
+    "severity": "critical",
+    "excerpt": "Bind untrusted values as parameters rather than concatenating them into SQL commands.",
+    "pattern_description": "External input affects the syntax of an SQL statement.",
+    "remediation": "Use prepared statements; allowlist identifiers that cannot be bound as values.",
+    "keywords": "sql injection query cursor execute parameterized prepared statement",
+    "bad_example": "cursor.execute(\"SELECT * FROM users WHERE name = \" + name)",
+    "good_example": "cursor.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+    "applies_when": "External input affects the syntax of an SQL statement.",
+    "false_positive_notes": "Bound values in a constant query are safe for this concern. Review dynamic table names separately.",
+    "languages": [
+      "any"
+    ],
+    "source_version": "Living document; reviewed 2026-11-18",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "OWASP-CS:Secrets",
+    "title": "Secret lifecycle and exposure",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "standard": "OWASP Cheat Sheet Series",
+    "category": "security",
+    "severity": "critical",
+    "excerpt": "Manage secrets through controlled storage, limited access and rotation rather than exposing them in source.",
+    "pattern_description": "Usable credentials are embedded in source or disclosed to logs.",
+    "remediation": "Remove exposed credentials, rotate them and use managed secret configuration.",
+    "keywords": "secret credentials api key password token hardcoded rotation",
+    "bad_example": "API_KEY = \"SYNTHETIC_SECRET\"",
+    "good_example": "API_KEY = os.environ[\"SERVICE_API_KEY\"]",
+    "applies_when": "Usable credentials are embedded in source or disclosed to logs.",
+    "false_positive_notes": "Documented nonfunctional examples and public client identifiers require different treatment.",
+    "languages": [
+      "any"
+    ],
+    "source_version": "Living document; reviewed 2026-11-18",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "OWASP-CS:SSRF",
+    "title": "Constrain outbound request destinations",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "standard": "OWASP Cheat Sheet Series",
+    "category": "security",
+    "severity": "warning",
+    "excerpt": "Apply a destination policy to outbound requests influenced by users, including resolved addresses and redirects.",
+    "pattern_description": "User-controlled destinations can reach internal or otherwise forbidden services.",
+    "remediation": "Use an allowlist when the business flow permits; enforce network restrictions and validate every destination.",
+    "keywords": "ssrf requests httpx url destination redirect private network allowlist",
+    "bad_example": "requests.get(user_url)",
+    "good_example": "fetch_validated_destination(user_destination)",
+    "applies_when": "User-controlled destinations can reach internal or otherwise forbidden services.",
+    "false_positive_notes": "A variable holding a fixed trusted URL is not automatically SSRF. Hostname string checks alone may miss DNS or redirect bypasses.",
+    "languages": [
+      "any"
+    ],
+    "source_version": "Living document; reviewed 2026-11-18",
+    "reviewed_at": "2026-11-18",
+    "content_kind": "curated_summary"
+  }
+]

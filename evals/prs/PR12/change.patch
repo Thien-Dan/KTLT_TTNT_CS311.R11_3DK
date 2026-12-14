@@ -1,0 +1,13 @@
+diff --git a/app/utils/pagination.py b/app/utils/pagination.py
+index bcacd23..29783fc 100644
+--- a/app/utils/pagination.py
++++ b/app/utils/pagination.py
+@@ -25,3 +25,8 @@ def paginate(query, skip: int, limit: int) -> dict:
+         "limit": limit,
+         "has_more": (skip + limit) < total,
+     }
++
++
++def count_pages(total: int, limit: int) -> int:
++    """Return how many pages are needed. No items need 0 pages; `limit` is always at least 1."""
++    return total // limit + 1

@@ -1,0 +1,32 @@
+diff --git a/routes.py b/routes.py
+new file mode 100644
+--- /dev/null
++++ b/routes.py
+@@ -0,0 +1,2 @@
++def search(db, query):
++    return db.execute(f"SELECT * FROM items WHERE name = '{query}'")
+diff --git a/metrics.py b/metrics.py
+new file mode 100644
+--- /dev/null
++++ b/metrics.py
+@@ -0,0 +1,2 @@
++def average(total, count):
++    return total / count
+diff --git a/fallback.py b/fallback.py
+new file mode 100644
+--- /dev/null
++++ b/fallback.py
+@@ -0,0 +1,5 @@
++def load(service):
++    try:
++        return service.fetch()
++    except:
++        return None
+diff --git a/safe_query.py b/safe_query.py
+new file mode 100644
+--- /dev/null
++++ b/safe_query.py
+@@ -0,0 +1,3 @@
++def get_user(db, user_id: int):
++    """Query a user using bound parameters."""
++    return db.execute("SELECT * FROM users WHERE id = ?", (user_id,))

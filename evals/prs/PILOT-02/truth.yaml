@@ -1,0 +1,12 @@
+[
+  {
+    "id": "PILOT-02-B1",
+    "file": "booking/selection.py",
+    "line": 1,
+    "line_range": [1, 1],
+    "category": "convention",
+    "severity": "major",
+    "rule_id": "GoogleStyle:2.12",
+    "description": "Lời gọi không truyền selected dùng chung danh sách mặc định và có thể nhận chỗ ngồi đã lưu của lần trước."
+  }
+]

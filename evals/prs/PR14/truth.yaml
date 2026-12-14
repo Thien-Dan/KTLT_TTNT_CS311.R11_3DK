@@ -1,0 +1,15 @@
+- id: PR14-B1
+  file: app/repositories/inventory_repository.py
+  line: 33
+  line_range: [33, 33]
+  category: convention
+  severity: major
+  rule_id: CONV-006
+  description: "Repository tự commit."
+- id: PR14-B2
+  file: app/repositories/inventory_repository.py
+  line: 27
+  line_range: [27, 34]
+  category: test
+  severity: minor
+  description: "Hàm mới không có test, kể cả nhánh trả về None."

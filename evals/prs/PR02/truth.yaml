@@ -1,0 +1,7 @@
+- id: PR02-B1
+  file: app/services/product.py
+  line: 99
+  line_range: [99, 99]
+  category: logic
+  severity: major
+  description: "Inventory.is_low_stock là property (xem app/models/inventory.py), nên gọi is_low_stock() gây TypeError. Test không phát hiện vì dùng đối tượng giả có is_low_stock là hàm."

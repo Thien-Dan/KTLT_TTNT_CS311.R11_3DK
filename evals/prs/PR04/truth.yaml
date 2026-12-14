@@ -1,0 +1,15 @@
+- id: PR04-B1
+  file: app/services/order.py
+  line: 144
+  line_range: [144, 144]
+  category: security
+  severity: critical
+  description: "Ghép term do người dùng nhập vào câu SQL, gây SQL injection."
+- id: PR04-B2
+  file: app/services/order.py
+  line: 139
+  line_range: [139, 139]
+  category: convention
+  severity: minor
+  rule_id: CONV-017
+  description: "Hàm service công khai mới thiếu kiểu trả về."

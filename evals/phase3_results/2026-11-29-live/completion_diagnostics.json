@@ -1,0 +1,293 @@
+{
+  "method": "Parse complete/issue counts from this run final-output trace records; no provider calls. Empty issues alone do not imply complete.",
+  "finals": [
+    {
+      "case": "uc01-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc01-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc01-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc01-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc01-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc01-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc01-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc01-multi",
+      "role": "style",
+      "complete": false,
+      "issues": 2
+    },
+    {
+      "case": "uc01-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc02-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc02-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc02-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc02-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc02-multi",
+      "role": "security",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc02-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc02-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc02-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc02-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 3
+    },
+    {
+      "case": "uc03-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc03-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc03-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc03-multi",
+      "role": "security",
+      "complete": false,
+      "issues": 1
+    },
+    {
+      "case": "uc03-multi",
+      "role": "security",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc03-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 0
+    },
+    {
+      "case": "uc03-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc03-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc03-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 0
+    },
+    {
+      "case": "uc04-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc04-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 0
+    },
+    {
+      "case": "uc04-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc04-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 0
+    },
+    {
+      "case": "uc04-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 0
+    },
+    {
+      "case": "uc04-multi",
+      "role": "security",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc04-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc04-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc04-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc05-multi",
+      "role": "perf",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc05-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc05-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc05-multi",
+      "role": "perf",
+      "complete": true,
+      "issues": 0
+    },
+    {
+      "case": "uc05-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 1
+    },
+    {
+      "case": "uc05-multi",
+      "role": "security",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc05-multi",
+      "role": "security",
+      "complete": false,
+      "issues": 0
+    },
+    {
+      "case": "uc05-multi",
+      "role": "security",
+      "complete": true,
+      "issues": 0
+    },
+    {
+      "case": "uc05-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc05-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 3
+    },
+    {
+      "case": "uc05-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    },
+    {
+      "case": "uc05-multi",
+      "role": "style",
+      "complete": true,
+      "issues": 2
+    }
+  ]
+}

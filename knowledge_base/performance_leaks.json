@@ -1,0 +1,200 @@
+[
+  {
+    "rule_id": "CWE-775",
+    "category": "performance",
+    "severity": "warning",
+    "title": "Missing release of file descriptor or handle",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/775.html",
+    "excerpt": "Resources such as file handles remain open after their useful lifetime.",
+    "pattern_description": "A handle is acquired without a matching reliable release.",
+    "remediation": "Close handles deterministically using context managers or finally blocks.",
+    "keywords": "file resource socket descriptor close leak",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A handle is acquired without a matching reliable release.",
+    "false_positive_notes": "A framework or owning object may manage the handle lifecycle.",
+    "bad_example": "handle = open(path); contents = handle.read()",
+    "good_example": "with open(path) as handle: contents = handle.read()",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-772",
+    "category": "performance",
+    "severity": "warning",
+    "title": "Missing release of resource after effective lifetime",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/772.html",
+    "excerpt": "Allocated resources are not released after their useful lifetime.",
+    "pattern_description": "Acquired resources remain reachable or open after use.",
+    "remediation": "Free or close acquired resources in all successful and failing paths.",
+    "keywords": "resource leak close cleanup allocation",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Acquired resources remain reachable or open after use.",
+    "false_positive_notes": "Managed runtimes can release some resources automatically; confirm guarantees.",
+    "bad_example": "connection = connect(); query(connection)",
+    "good_example": "with connect() as connection: query(connection)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-404",
+    "category": "performance",
+    "severity": "warning",
+    "title": "Improper resource shutdown or release",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/404.html",
+    "excerpt": "Resource shutdown may be incomplete and affect later work.",
+    "pattern_description": "A resource is left in an invalid state because cleanup is conditional.",
+    "remediation": "Ensure cleanup executes on exceptions and on normal completion.",
+    "keywords": "resource shutdown close finally cleanup",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A resource is left in an invalid state because cleanup is conditional.",
+    "false_positive_notes": "Shared-resource ownership can legitimately require longer lifetimes.",
+    "bad_example": "socket = connect(); send(socket, payload)",
+    "good_example": "socket = connect(); try_send(socket, payload); socket.close()",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-789",
+    "category": "performance",
+    "severity": "critical",
+    "title": "Memory allocation with excessive size value",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/789.html",
+    "excerpt": "Untrusted size parameters can cause excessive allocation.",
+    "pattern_description": "Untrusted input controls an unbounded allocation size.",
+    "remediation": "Bound and validate allocation sizes before allocating buffers.",
+    "keywords": "memory allocation user input huge list bytes",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Untrusted input controls an unbounded allocation size.",
+    "false_positive_notes": "A validated upstream contract may bound the value safely.",
+    "bad_example": "buf = bytearray(request.size)",
+    "good_example": "size = min(validate_size(request.size), MAX_BYTES); buf = bytearray(size)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "CWE-770",
+    "category": "performance",
+    "severity": "warning",
+    "title": "Allocation of resources without limits or throttling",
+    "standard": "MITRE CWE",
+    "url": "https://cwe.mitre.org/data/definitions/770.html",
+    "excerpt": "Unbounded allocation or request handling can exhaust system resources.",
+    "pattern_description": "Input or repeated requests cause unbounded parallel tasks or memory.",
+    "remediation": "Use quotas, concurrency limits and input-size restrictions.",
+    "keywords": "resource exhaustion quota limit throttle concurrency",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Input or repeated requests cause unbounded parallel tasks or memory.",
+    "false_positive_notes": "Request limits may be enforced by deployment infrastructure.",
+    "bad_example": "tasks = [start(x) for x in requests]",
+    "good_example": "tasks = bounded_pool.map(start, requests)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PERF:N+1",
+    "category": "performance",
+    "severity": "warning",
+    "title": "Repeated database query inside an iteration",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.Cursor.executemany",
+    "excerpt": "Many similar database calls inside a loop may incur avoidable repeated round trips.",
+    "pattern_description": "A query executes for every item in a collection, potentially creating an N+1 pattern.",
+    "remediation": "Measure query count and consider batching or eager loading where supported.",
+    "keywords": "n plus 1 query for loop cursor execute database",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A query executes for every item in a collection, potentially creating an N+1 pattern.",
+    "false_positive_notes": "A loop may be intentionally bounded or database calls may already be batched/cached.",
+    "bad_example": "for item in items:\n    cursor.execute('SELECT name FROM t WHERE id = ?', (item.id,))",
+    "good_example": "cursor.executemany('INSERT INTO t VALUES (?)', rows)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:async-blocking",
+    "category": "performance",
+    "severity": "warning",
+    "title": "Blocking synchronous work in asynchronous functions",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/asyncio-dev.html#running-blocking-code",
+    "excerpt": "A blocking function executed on the event-loop thread prevents concurrent tasks from progressing.",
+    "pattern_description": "A blocking call such as time.sleep occurs inside async def.",
+    "remediation": "Use an asynchronous operation or run blocking work in a thread or process executor.",
+    "keywords": "async blocking sleep requests get time sleep event loop",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A blocking call such as time.sleep occurs inside async def.",
+    "false_positive_notes": "Short trusted operations may have negligible impact; confirm scheduler context.",
+    "bad_example": "async def poll():\n    time.sleep(2)",
+    "good_example": "async def poll():\n    await asyncio.sleep(2)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:async-timeout",
+    "category": "performance",
+    "severity": "warning",
+    "title": "Bound long-running asynchronous operations",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/asyncio-task.html#timeouts",
+    "excerpt": "Asynchronous operations that can stall indefinitely should be bounded when service policy requires.",
+    "pattern_description": "External asynchronous work can block service progress indefinitely.",
+    "remediation": "Apply asyncio.timeout or wait_for and handle cancellation.",
+    "keywords": "asyncio timeout wait for cancellation task",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "External asynchronous work can block service progress indefinitely.",
+    "false_positive_notes": "Long-running background tasks may intentionally have no fixed timeout.",
+    "bad_example": "await remote_operation()",
+    "good_example": "async with asyncio.timeout(3):\n    await remote_operation()",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:context-manager",
+    "category": "performance",
+    "severity": "info",
+    "title": "Use context managers for reliable cleanup",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/contextlib.html",
+    "excerpt": "Context managers centralize setup and guaranteed exit actions.",
+    "pattern_description": "Resource cleanup is skipped on exceptional control flow.",
+    "remediation": "Use with/async with or try/finally for resources with a clear lifetime.",
+    "keywords": "with context manager close socket file cleanup",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Resource cleanup is skipped on exceptional control flow.",
+    "false_positive_notes": "Not all resources support a context manager; explicit finally can be appropriate.",
+    "bad_example": "f = open(path); data = f.read()",
+    "good_example": "with open(path) as f: data = f.read()",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  }
+]

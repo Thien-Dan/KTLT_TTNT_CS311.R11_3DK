@@ -1,0 +1,34 @@
+diff --git a/app/services/subscription.py b/app/services/subscription.py
+index 68d865f..8ec1467 100644
+--- a/app/services/subscription.py
++++ b/app/services/subscription.py
+@@ -50,3 +50,17 @@ def create_price_rule(db: Session, data: dict) -> PriceRule:
+ 
+ def list_price_rules(db: Session) -> List[PriceRule]:
+     return db.query(PriceRule).filter(PriceRule.is_active == True).order_by(PriceRule.priority).all()
++
++
++def evaluate_price_formula(formula: str, price: float) -> float:
++    """Return the price after applying the formula from a request, such as `price * 0.9`."""
++    return round(float(eval(formula, {}, {"price": price})), 2)
++
++
++def preview_price_formula(db: Session, formula: str, product_ids: List[int]) -> dict:
++    """Return the new price of each product, keyed by product ID."""
++    prices = {}
++    for product_id in product_ids:
++        product = get_product(db, product_id)
++        prices[product_id] = evaluate_price_formula(formula, product.price)
++    return prices
+diff --git a/tests/test_price_formula.py b/tests/test_price_formula.py
+new file mode 100644
+index 0000000..dd20219
+--- /dev/null
++++ b/tests/test_price_formula.py
+@@ -0,0 +1,6 @@
++from app.services.subscription import preview_price_formula
++
++
++def test_preview_price_formula(db, product_and_inventory):
++    prices = preview_price_formula(db, "price * 0.5", [product_and_inventory])
++    assert prices == {product_and_inventory: 5.0}

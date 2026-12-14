@@ -1,0 +1,92 @@
+[
+  {
+    "id": "security",
+    "title": "Security review with citations and HITL",
+    "patch": "security.patch",
+    "thread_id": "pr-security-review",
+    "focus": "hard-coded credential patterns and SQL injection",
+    "expected": [
+      {
+        "file": "training/auth.py",
+        "rule": "CWE-798",
+        "severity": "critical",
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "training/auth.py",
+        "rule": "CWE-89",
+        "severity": "critical",
+        "lines": [
+          5,
+          6
+        ]
+      }
+    ],
+    "verdict": "changes_requested",
+    "pause_after_files": null
+  },
+  {
+    "id": "large-pr",
+    "title": "Large PR, compression and SQLite resume",
+    "patch": "large-pr.patch",
+    "thread_id": "pr-refactor-large",
+    "focus": "hard-coded credential patterns, mutable default arguments and bare except",
+    "expected": [
+      {
+        "file": "training/backend/module_1.py",
+        "rule": "CWE-798",
+        "severity": "critical",
+        "lines": [
+          3
+        ]
+      },
+      {
+        "file": "training/backend/module_5.py",
+        "rule": "GoogleStyle:2.12",
+        "severity": "warning",
+        "lines": [
+          6
+        ]
+      },
+      {
+        "file": "training/backend/module_6.py",
+        "rule": "PEP8:E722",
+        "severity": "warning",
+        "lines": [
+          118
+        ]
+      }
+    ],
+    "verdict": "changes_requested",
+    "pause_after_files": 4
+  },
+  {
+    "id": "style",
+    "title": "Python style review and human recommendation edit",
+    "patch": "style.patch",
+    "thread_id": "pr-style-review",
+    "focus": "mutable default arguments and bare except",
+    "expected": [
+      {
+        "file": "training/calculations.py",
+        "rule": "GoogleStyle:2.12",
+        "severity": "warning",
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "training/calculations.py",
+        "rule": "PEP8:E722",
+        "severity": "warning",
+        "lines": [
+          5
+        ]
+      }
+    ],
+    "verdict": "approved_with_comments",
+    "pause_after_files": null
+  }
+]

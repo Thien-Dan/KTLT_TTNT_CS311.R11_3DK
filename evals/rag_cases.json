@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "description": "Synthetic rule retrieval from raw changed code. Labels never enter retrieval queries. These are development cases, not held-out PRs.",
+  "cases": [
+    {"id": "logging-print", "file_path": "app/services/shipping.py", "code": "def record_shipment(shipment_id: int) -> None:\n    print(\"Shipment created\", shipment_id)", "expected_rules": ["CONV-001"]},
+    {"id": "logger-name", "file_path": "app/services/returns.py", "code": "import logging\nlogger = logging.getLogger(__name__)", "expected_rules": ["CONV-002"]},
+    {"id": "logger-format", "file_path": "app/services/returns.py", "code": "logger.warning(f\"Return rejected for {order_id}\")", "expected_rules": ["CONV-003"]},
+    {"id": "settings-env", "file_path": "app/services/returns.py", "code": "import os\nreturn_hours = int(os.getenv(\"RETURN_HOURS\", \"72\"))", "expected_rules": ["CONV-004"]},
+    {"id": "router-query", "file_path": "app/routers/suppliers.py", "code": "@router.get(\"/{supplier_id}\")\ndef get_supplier(supplier_id: int, db: Session = Depends(get_db)):\n    return db.query(Supplier).filter(Supplier.id == supplier_id).first()", "expected_rules": ["CONV-005"]},
+    {"id": "repository-commit", "file_path": "app/repositories/supplier.py", "code": "def add(self, supplier: Supplier) -> Supplier:\n    self.db.add(supplier)\n    self.db.commit()\n    return supplier", "expected_rules": ["CONV-006"]},
+    {"id": "repository-http", "file_path": "app/repositories/supplier.py", "code": "def get(self, supplier_id: int) -> Supplier:\n    supplier = self.db.query(Supplier).get(supplier_id)\n    if supplier is None:\n        raise HTTPException(status_code=404, detail=\"Supplier not found\")\n    return supplier", "expected_rules": ["CONV-007"]},
+    {"id": "schema-name", "file_path": "app/schemas/supplier.py", "code": "class NewSupplierInput(BaseModel):\n    name: str\n    address: str", "expected_rules": ["CONV-010"]},
+    {"id": "naive-time", "file_path": "app/services/shipping.py", "code": "order.shipped_at = datetime.now()", "expected_rules": ["CONV-012"]},
+    {"id": "business-threshold", "file_path": "app/domain/returns.py", "code": "def can_return(days: int) -> bool:\n    return days <= 30", "expected_rules": ["CONV-013"]},
+    {"id": "service-return", "file_path": "app/services/supplier.py", "code": "def list_suppliers(db: Session):\n    return db.query(Supplier).all()", "expected_rules": ["CONV-017"]},
+    {"id": "http-timeout", "file_path": "app/integrations/carrier.py", "code": "client = httpx.Client(timeout=None)", "expected_rules": ["CONV-022"]},
+    {"id": "typescript-any", "file_path": "ui/client.ts", "code": "const body: any = await response.json();", "expected_rules": ["CONV-024"]},
+    {"id": "outside-app", "file_path": "scripts/export.py", "code": "print(\"Export complete\")", "expected_rules": [], "excluded_rules": ["CONV-001"]},
+    {"id": "python-not-typescript", "file_path": "app/services/parse.py", "code": "def parse(body: Any) -> Any:\n    return body", "expected_rules": [], "excluded_rules": ["CONV-024"]},
+    {"id": "cli-exception", "file_path": "app/cli/report.py", "code": "def main() -> None:\n    print(\"Orders exported\")", "expected_rules": [], "exception_rule": "CONV-001"}
+  ]
+}

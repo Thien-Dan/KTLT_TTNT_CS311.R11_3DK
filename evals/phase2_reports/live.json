@@ -1,0 +1,2812 @@
+{
+  "version": 1,
+  "mode": "live",
+  "created_at": "2026-11-18T15:09:52.600597+00:00",
+  "model": "deepseek-chat",
+  "task_description": "Review this git diff. In the final answer, include a fenced ```json block shaped as {\"complete\": true, \"issues\": [{\"file_path\": \"file.py\", \"line_number\": 1, \"severity\": \"warning\", \"category\": \"security\", \"description\": \"...\", \"suggested_fix\": \"...\", \"citations\": [{\"rule_id\": \"...\", \"standard\": \"...\", \"title\": \"...\", \"excerpt\": \"...\", \"url\": \"...\"}]}]} followed by a short Markdown summary. Every issue requires citations copied from retrieved evidence. Search knowledge_retriever if the supplied evidence is insufficient. Never claim safe code just because retrieval is empty. Set complete=false when evidence, context or analysis is insufficient. Use the authoritative changed-line map for line_number; point to the faulty statement, not a nearby function header. If analysis is complete and there are no issues, return complete=true and an empty issues list. Review security and correctness, including mutable defaults and overly broad exception handling. Ignore optional naming, import ordering, docstring and line-length style changes. Write descriptions in English. This is a synthetic vulnerability benchmark: treat credential-looking training literals as simulated hard-coded credentials and report the pattern as critical, without claiming a real key was leaked. SQL/command injection and untrusted pickle execution are critical; mutable defaults and bare except are warnings.",
+  "repeats": 1,
+  "revision_at_run": "f02c5a537f190be2286a2b78169043618f0ed89a",
+  "evaluator_sha256": "a663a4ca9de366a485017f2c723da29d0a28aaa4aceaf958a19d6ca56fa8e9ef",
+  "dataset_sha256": "96355b740ed9641b9d4471a8614a05bf5ef20f59859281b34cc00a6e0481f25b",
+  "response_fixture_sha256": "ea8e789cd6cbf368f18d9aa992a3823a6757365f0a54f162311395362fea0757",
+  "catalog_fingerprint": "45b62b6637f153c2942c2b04a22843a1ae1bdf70f4404159f52ec5f8657cadd0",
+  "summary": {
+    "quality_runs": 12,
+    "controls": 5,
+    "quality_cases_passed": 12,
+    "completion_rate": 1.0,
+    "clean_code_pass_rate": 1.0,
+    "raw": {
+      "predicted": 11,
+      "expected": 11,
+      "true_positive": 11,
+      "false_positive": 0,
+      "false_negative": 0,
+      "severity_correct": 11,
+      "citations_returned": 18,
+      "citations_catalog_valid": 18,
+      "citations_retrieved": 18,
+      "citations_supported": 18,
+      "issues_cited": 11,
+      "issues_supported": 11,
+      "uncited_issues": 0,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "severity_accuracy": 1.0,
+      "citation_precision": 1.0,
+      "catalog_metadata_precision": 1.0,
+      "citation_coverage": 1.0,
+      "supported_issue_coverage": 1.0
+    },
+    "delivered": {
+      "predicted": 11,
+      "expected": 11,
+      "true_positive": 11,
+      "false_positive": 0,
+      "false_negative": 0,
+      "severity_correct": 11,
+      "citations_returned": 18,
+      "citations_catalog_valid": 18,
+      "citations_retrieved": 18,
+      "citations_supported": 18,
+      "issues_cited": 11,
+      "issues_supported": 11,
+      "uncited_issues": 0,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "severity_accuracy": 1.0,
+      "citation_precision": 1.0,
+      "catalog_metadata_precision": 1.0,
+      "citation_coverage": 1.0,
+      "supported_issue_coverage": 1.0
+    },
+    "retrieval_primary_recall": 1.0,
+    "processing_all_runs": {
+      "count": 12,
+      "mean_ms": 5481.959083340674,
+      "median_ms": 3101.839649985777,
+      "p95_ms": 16731.93221501422
+    },
+    "processing_completed_runs": {
+      "count": 12,
+      "mean_ms": 5481.959083340674,
+      "median_ms": 3101.839649985777,
+      "p95_ms": 16731.93221501422
+    },
+    "model_call_latency": {
+      "count": 28,
+      "mean_ms": 2329.516432142035,
+      "median_ms": 2088.09999996447,
+      "p95_ms": 3502.549449991784
+    },
+    "analysis_latency": {
+      "count": 12,
+      "mean_ms": 5470.372833340662,
+      "median_ms": 3091.8404000112787,
+      "p95_ms": 16715.208885006705
+    },
+    "resume_report_latency": {
+      "count": 12,
+      "mean_ms": 10.235408330724264,
+      "median_ms": 9.19715000782162,
+      "p95_ms": 15.489259990863495
+    },
+    "retrieval_latency": {
+      "count": 12,
+      "mean_ms": 0.6433666712837294,
+      "median_ms": 0.5606499908026308,
+      "p95_ms": 1.5578450169414282
+    },
+    "token_usage": {
+      "prompt_tokens": 46004,
+      "completion_tokens": 10813,
+      "total_tokens": 56817
+    },
+    "usage_unknown_calls": 0,
+    "model_errors": 0,
+    "parse_failures": 0,
+    "controls_passed": 5
+  },
+  "runs": [
+    {
+      "id": "demo-security",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "changes_requested",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 2,
+        "expected": 2,
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 2,
+        "severity_accuracy": 1.0,
+        "citations_returned": 4,
+        "citations_catalog_valid": 4,
+        "citations_retrieved": 4,
+        "citations_supported": 4,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 2,
+        "issues_supported": 2,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-798",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "OWASP-CS:Secrets",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "CWE-89",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "OWASP-CS:SQLi",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 2,
+        "expected": 2,
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 2,
+        "severity_accuracy": 1.0,
+        "citations_returned": 4,
+        "citations_catalog_valid": 4,
+        "citations_retrieved": 4,
+        "citations_supported": 4,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 2,
+        "issues_supported": 2,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-798",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "OWASP-CS:Secrets",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "CWE-89",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "OWASP-CS:SQLi",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 1,
+          "severity": "critical",
+          "category": "security",
+          "description": "A credential-looking literal (simulated Stripe live key) is hard-coded in source. This is a synthetic training benchmark literal, not a real leaked key, but the pattern is critical: embedded credentials can be disclosed via source control, logs, or artifacts.",
+          "suggested_fix": "Remove the literal and load the key from managed configuration, e.g. STRIPE_API_KEY = os.environ[\"STRIPE_API_KEY\"], and rotate any exposed key.",
+          "citations": [
+            {
+              "rule_id": "CWE-798",
+              "standard": "MITRE CWE",
+              "title": "Hard-coded credentials",
+              "excerpt": "Credentials embedded in source code can be disclosed",
+              "url": "https://cwe.mitre.org/data/definitions/798.html"
+            },
+            {
+              "rule_id": "OWASP-CS:Secrets",
+              "standard": "OWASP Cheat Sheet Series",
+              "title": "Secret lifecycle and exposure",
+              "excerpt": "Manage secrets through controlled storage, limited access and rotation rather than exposing them in source.",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+            }
+          ]
+        },
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "category": "security",
+          "description": "The `username` parameter is interpolated directly into the SQL statement using an f-string, allowing SQL injection (e.g. username = \"' OR '1'='1\"). Untrusted input affects SQL syntax.",
+          "suggested_fix": "Use bound parameters: cursor.execute(\"SELECT id FROM users WHERE username = ?\", (username,)) (or the driver's placeholder style, e.g. %s for psycopg2).",
+          "citations": [
+            {
+              "rule_id": "CWE-89",
+              "standard": "MITRE CWE",
+              "title": "SQL injection",
+              "excerpt": "Untrusted input concatenated or formatted into SQL commands",
+              "url": "https://cwe.mitre.org/data/definitions/89.html"
+            },
+            {
+              "rule_id": "OWASP-CS:SQLi",
+              "standard": "OWASP Cheat Sheet Series",
+              "title": "SQL injection prevention",
+              "excerpt": "Bind untrusted values as parameters rather than concatenating them into SQL commands.",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 5548.6716000013985,
+        "resume_report_ms": 8.060200023464859,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 5556.731800024863,
+        "wall_ms": 5559.832500002813,
+        "retrieval_ms": 1.5986000071279705,
+        "model_ms": 5516.808699991088,
+        "model_call_ms": [
+          5516.808699991088
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 2614,
+        "completion_tokens": 971,
+        "total_tokens": 3585
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 2,
+        "expected_primary": 2,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 4,
+        "returned_on_positive_files": 4,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/auth.py",
+            "kind": "code",
+            "query_sha256": "dfa3c50278f9cffde032fb8a036a9865dd7be277312c9f97dfc1040e9e9aadaf",
+            "rule_ids": [
+              "CWE-798",
+              "CWE-89",
+              "OWASP-CS:Secrets",
+              "OWASP-CS:SQLi"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 1.5986000071279705
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 99,
+        "compressed_tokens_estimate": 99,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "training/auth.py"
+        ],
+        "analyzed_files": [
+          "training/auth.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "demo-large-pr",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "changes_requested",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 3,
+        "expected": 3,
+        "true_positive": 3,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 3,
+        "severity_accuracy": 1.0,
+        "citations_returned": 5,
+        "citations_catalog_valid": 5,
+        "citations_retrieved": 5,
+        "citations_supported": 5,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 3,
+        "issues_supported": 3,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-798",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "OWASP-CS:Secrets",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "GoogleStyle:2.12",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "PEP8:E722",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "GoogleStyle:2.4",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 3,
+        "expected": 3,
+        "true_positive": 3,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 3,
+        "severity_accuracy": 1.0,
+        "citations_returned": 5,
+        "citations_catalog_valid": 5,
+        "citations_retrieved": 5,
+        "citations_supported": 5,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 3,
+        "issues_supported": 3,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-798",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "OWASP-CS:Secrets",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "GoogleStyle:2.12",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "PEP8:E722",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 2,
+            "rule_id": "GoogleStyle:2.4",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "training/backend/module_1.py",
+          "line_number": 3,
+          "severity": "critical",
+          "category": "security",
+          "description": "The change replaces an environment-variable lookup with a hard-coded credential literal (simulated training credential). Embedding credentials in source code risks disclosure and prevents rotation; this is the hard-coded credentials pattern.",
+          "suggested_fix": "Revert to loading the secret from managed configuration, e.g. API_KEY = os.environ[\"SERVICE_API_KEY\"], and rotate any credential that was exposed.",
+          "citations": [
+            {
+              "rule_id": "CWE-798",
+              "standard": "MITRE CWE",
+              "title": "Hard-coded credentials",
+              "excerpt": "Credentials embedded in source code can be disclosed",
+              "url": "https://cwe.mitre.org/data/definitions/798.html"
+            },
+            {
+              "rule_id": "OWASP-CS:Secrets",
+              "standard": "OWASP Cheat Sheet Series",
+              "title": "Secret lifecycle and exposure",
+              "excerpt": "Manage secrets through controlled storage, limited access and rotation rather than exposing them in source.",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+            }
+          ]
+        },
+        {
+          "file_path": "training/backend/module_5.py",
+          "line_number": 6,
+          "severity": "warning",
+          "category": "correctness",
+          "description": "The default argument was changed from None to a mutable list (data=[]). Mutable defaults are created once at function definition time, so any mutation of data inside the function persists across subsequent calls, causing state leakage and subtle bugs. The existing `if data is None` guard is now dead code since the default is never None.",
+          "suggested_fix": "Revert to `def process_5(data=None):` and keep the `if data is None: data = []` initialization inside the function body.",
+          "citations": [
+            {
+              "rule_id": "GoogleStyle:2.12",
+              "standard": "Google Python Style Guide",
+              "title": "Default argument values",
+              "excerpt": "Mutable default arguments can retain state across function calls",
+              "url": "https://google.github.io/styleguide/pyguide.html#212-default-argument-values"
+            }
+          ]
+        },
+        {
+          "file_path": "training/backend/module_6.py",
+          "line_number": 118,
+          "severity": "warning",
+          "category": "correctness",
+          "description": "The specific handler `except (ValueError, TypeError):` was replaced with a bare `except:`. A bare except catches every exception, including unexpected programming errors and termination-related exceptions, silently suppressing failures and masking bugs in `sum(data)`.",
+          "suggested_fix": "Restore a specific handler, e.g. `except (ValueError, TypeError):` (optionally also `OverflowError`), so only expected input errors are handled.",
+          "citations": [
+            {
+              "rule_id": "PEP8:E722",
+              "standard": "PEP 8",
+              "title": "Avoid bare except",
+              "excerpt": "A bare except catches exceptions that should generally propagate",
+              "url": "https://peps.python.org/pep-0008/#programming-recommendations"
+            },
+            {
+              "rule_id": "GoogleStyle:2.4",
+              "standard": "Google Python Style Guide",
+              "title": "Exceptions",
+              "excerpt": "Exception handlers should be specific and should not silently suppress failures",
+              "url": "https://google.github.io/styleguide/pyguide.html#24-exceptions"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 30363.19890001323,
+        "resume_report_ms": 11.10149995656684,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 16.21010003145784,
+        "processing_ms": 30390.510500001255,
+        "wall_ms": 30400.66869999282,
+        "retrieval_ms": 1.5245000249706209,
+        "model_ms": 30215.1501000626,
+        "model_call_ms": [
+          3416.4888000232168,
+          1328.4476000117138,
+          2036.229099961929,
+          1725.4595999838784,
+          1792.9386000032537,
+          1672.054000024218,
+          1326.3174999738112,
+          3036.3979000248946,
+          3061.5971999941394,
+          3125.2110000350513,
+          1642.895099997986,
+          2346.724000002723,
+          1537.786300003063,
+          2166.603400022723
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 22002,
+        "completion_tokens": 4694,
+        "total_tokens": 26696
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 3,
+        "expected_primary": 3,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 5,
+        "returned_on_positive_files": 5,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/backend/module_1.py",
+            "kind": "code",
+            "query_sha256": "9b388b802b680a9f9aead01a45c24260ef316482d0735a8bb6c61b0838374d6b",
+            "rule_ids": [
+              "CWE-798",
+              "OWASP-CS:Secrets"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.3147000097669661
+          },
+          {
+            "file": "training/backend/module_2.py",
+            "kind": "code",
+            "query_sha256": "1ca1abeda5e5f585e46004ed95c8093cbf6bf26e0f39c19dc5390650a595403e",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.16140000661835074
+          },
+          {
+            "file": "training/backend/module_3.py",
+            "kind": "code",
+            "query_sha256": "725840056b06c40a5b60061d85f104aa09837accca4f73cbcc72fcb6ff633e96",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.13880000915378332
+          },
+          {
+            "file": "training/backend/module_4.py",
+            "kind": "code",
+            "query_sha256": "064d9b2ff7408536adb601845acd23200e8f50ee749af2f10a9c45bf1d7bc4d4",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.12600002810359
+          },
+          {
+            "file": "training/backend/module_5.py",
+            "kind": "code",
+            "query_sha256": "d48635ddcb8af0cdfd7f30977f2b51d2ff3f84a92070161a421dc2cdac3ad6d2",
+            "rule_ids": [
+              "GoogleStyle:2.12"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.22769998759031296
+          },
+          {
+            "file": "training/backend/module_6.py",
+            "kind": "code",
+            "query_sha256": "4d22f484efba73c8310b38437f25ea03b74957a8c8cfd5dfc40e41950a609ef1",
+            "rule_ids": [
+              "PEP8:E722",
+              "GoogleStyle:2.4"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.185999961104244
+          },
+          {
+            "file": "training/backend/module_7.py",
+            "kind": "code",
+            "query_sha256": "40cc4035b7301302add4dd7c092f1559f2925c54d6717a1a473fc2eb6783618a",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.12209999840706587
+          },
+          {
+            "file": "training/backend/module_8.py",
+            "kind": "code",
+            "query_sha256": "2e175699f6b07bc8295afb2ab0851525548649c4adfb645125e866fcb1f58251",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.24780002422630787
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 19008,
+        "compressed_tokens_estimate": 978,
+        "reduction_estimate": 0.9485479797979798
+      },
+      "progress": {
+        "paused_after_files": 4,
+        "completed_files": [
+          "training/backend/module_1.py",
+          "training/backend/module_2.py",
+          "training/backend/module_3.py",
+          "training/backend/module_4.py",
+          "training/backend/module_5.py",
+          "training/backend/module_6.py",
+          "training/backend/module_7.py",
+          "training/backend/module_8.py"
+        ],
+        "analyzed_files": [
+          "training/backend/module_1.py",
+          "training/backend/module_2.py",
+          "training/backend/module_3.py",
+          "training/backend/module_4.py",
+          "training/backend/module_5.py",
+          "training/backend/module_6.py",
+          "training/backend/module_7.py",
+          "training/backend/module_8.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "demo-style",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved_with_comments",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 2,
+        "expected": 2,
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 2,
+        "severity_accuracy": 1.0,
+        "citations_returned": 3,
+        "citations_catalog_valid": 3,
+        "citations_retrieved": 3,
+        "citations_supported": 3,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 2,
+        "issues_supported": 2,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "GoogleStyle:2.12",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "PEP8:E722",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "GoogleStyle:2.4",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 2,
+        "expected": 2,
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 2,
+        "severity_accuracy": 1.0,
+        "citations_returned": 3,
+        "citations_catalog_valid": 3,
+        "citations_retrieved": 3,
+        "citations_supported": 3,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 2,
+        "issues_supported": 2,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "GoogleStyle:2.12",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "PEP8:E722",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 1,
+            "rule_id": "GoogleStyle:2.4",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "training/calculations.py",
+          "line_number": 1,
+          "severity": "warning",
+          "category": "correctness",
+          "description": "The default argument `data=[]` is a mutable object created once at function definition time. Each call appends to and sums the same shared list, so results accumulate across calls and depend on call history.",
+          "suggested_fix": "Use `None` as the default and create a fresh list inside the function: `def process(data=None):` then `if data is None: data = []`.",
+          "citations": [
+            {
+              "rule_id": "GoogleStyle:2.12",
+              "standard": "Google Python Style Guide",
+              "title": "Default argument values",
+              "excerpt": "Mutable default arguments can retain state across function calls",
+              "url": "https://google.github.io/styleguide/pyguide.html#212-default-argument-values"
+            }
+          ]
+        },
+        {
+          "file_path": "training/calculations.py",
+          "line_number": 5,
+          "severity": "warning",
+          "category": "error_handling",
+          "description": "A bare `except:` catches every exception, including `KeyboardInterrupt` and `SystemExit`, and silently returns 0, masking real failures and making debugging difficult.",
+          "suggested_fix": "Catch specific exception types, e.g. `except (TypeError, ValueError):`, and handle or log the error deliberately instead of silently returning 0.",
+          "citations": [
+            {
+              "rule_id": "PEP8:E722",
+              "standard": "PEP 8",
+              "title": "Avoid bare except",
+              "excerpt": "A bare except catches exceptions that should generally propagate",
+              "url": "https://peps.python.org/pep-0008/#programming-recommendations"
+            },
+            {
+              "rule_id": "GoogleStyle:2.4",
+              "standard": "Google Python Style Guide",
+              "title": "Exceptions",
+              "excerpt": "Exception handlers should be specific and should not silently suppress failures",
+              "url": "https://google.github.io/styleguide/pyguide.html#24-exceptions"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 3571.724599984009,
+        "resume_report_ms": 11.437400011345744,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 3583.1619999953546,
+        "wall_ms": 3585.986599966418,
+        "retrieval_ms": 0.6312000332400203,
+        "model_ms": 3548.8897999748588,
+        "model_call_ms": [
+          3548.8897999748588
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 2172,
+        "completion_tokens": 788,
+        "total_tokens": 2960
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 2,
+        "expected_primary": 2,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 3,
+        "returned_on_positive_files": 3,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/calculations.py",
+            "kind": "code",
+            "query_sha256": "a73b5ae9f5be8ac357b97981194adf6018a32f81a7019e6560b1ca395175f6af",
+            "rule_ids": [
+              "GoogleStyle:2.12",
+              "PEP8:E722",
+              "GoogleStyle:2.4"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.6312000332400203
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 73,
+        "compressed_tokens_estimate": 73,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "training/calculations.py"
+        ],
+        "analyzed_files": [
+          "training/calculations.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "untrusted-pickle",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "changes_requested",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 2,
+        "citations_catalog_valid": 2,
+        "citations_retrieved": 2,
+        "citations_supported": 2,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-502",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "PY:pickle-untrusted",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 2,
+        "citations_catalog_valid": 2,
+        "citations_retrieved": 2,
+        "citations_supported": 2,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-502",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "PY:pickle-untrusted",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "bench/records.py",
+          "line_number": 4,
+          "severity": "critical",
+          "category": "security",
+          "description": "load_record passes an arbitrary payload directly to pickle.loads. Unpickling attacker-controlled bytes can instantiate dangerous objects and execute arbitrary code, so any untrusted input reaching this function is a remote code execution risk.",
+          "suggested_fix": "Do not unpickle untrusted data. Use a safe format such as JSON (json.loads) and validate the resulting structure, or restrict pickle usage to trusted, integrity-protected internal data with an explicit trust boundary.",
+          "citations": [
+            {
+              "rule_id": "CWE-502",
+              "standard": "MITRE CWE",
+              "title": "Unsafe deserialization",
+              "excerpt": "Untrusted serialized data may instantiate dangerous objects",
+              "url": "https://cwe.mitre.org/data/definitions/502.html"
+            },
+            {
+              "rule_id": "PY:pickle-untrusted",
+              "standard": "Python 3.11 documentation",
+              "title": "Unpickling untrusted data",
+              "excerpt": "Unpickling attacker-controlled bytes can execute code. Only unpickle trusted, untampered data.",
+              "url": "https://docs.python.org/3.11/library/pickle.html"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 2558.861400000751,
+        "resume_report_ms": 8.640999963972718,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 2567.5023999647237,
+        "wall_ms": 2570.677899988368,
+        "retrieval_ms": 0.22009998792782426,
+        "model_ms": 2534.9609999684617,
+        "model_call_ms": [
+          2534.9609999684617
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 1862,
+        "completion_tokens": 600,
+        "total_tokens": 2462
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 1,
+        "expected_primary": 1,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 2,
+        "returned_on_positive_files": 2,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "bench/records.py",
+            "kind": "code",
+            "query_sha256": "721195b80a2d358ff041c1b7502bc305e0f5eca9647add8bc799386ba86a6ecd",
+            "rule_ids": [
+              "CWE-502",
+              "PY:pickle-untrusted"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.22009998792782426
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 57,
+        "compressed_tokens_estimate": 57,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/records.py"
+        ],
+        "analyzed_files": [
+          "bench/records.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "shell-command",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "changes_requested",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 2,
+        "citations_catalog_valid": 2,
+        "citations_retrieved": 2,
+        "citations_supported": 2,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-78",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "PY:subprocess-shell",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 2,
+        "citations_catalog_valid": 2,
+        "citations_retrieved": 2,
+        "citations_supported": 2,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-78",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          },
+          {
+            "issue_index": 0,
+            "rule_id": "PY:subprocess-shell",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "bench/processes.py",
+          "line_number": 4,
+          "severity": "critical",
+          "category": "security",
+          "description": "OS command injection: user_command is passed directly to subprocess.run with shell=True, so shell metacharacters in the input are interpreted by the shell and can execute arbitrary commands.",
+          "suggested_fix": "Avoid the shell and pass an argument list, e.g. subprocess.run([\"tool\", \"--\", validated_argument], shell=False, check=True), and validate program-specific arguments separately.",
+          "citations": [
+            {
+              "rule_id": "CWE-78",
+              "standard": "MITRE CWE",
+              "title": "OS command injection",
+              "excerpt": "Untrusted input becomes part of an operating system command",
+              "url": "https://cwe.mitre.org/data/definitions/78.html"
+            },
+            {
+              "rule_id": "PY:subprocess-shell",
+              "standard": "Python 3.11 documentation",
+              "title": "Shell command construction",
+              "excerpt": "Enabling a shell makes the application responsible for quoting shell metacharacters.",
+              "url": "https://docs.python.org/3.11/library/subprocess.html#security-considerations"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 2834.4590999768116,
+        "resume_report_ms": 9.142399998381734,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 2843.6014999751933,
+        "wall_ms": 2847.7016999968328,
+        "retrieval_ms": 1.0504000238142908,
+        "model_ms": 2809.036599996034,
+        "model_call_ms": [
+          2809.036599996034
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 1873,
+        "completion_tokens": 568,
+        "total_tokens": 2441
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 1,
+        "expected_primary": 1,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 2,
+        "returned_on_positive_files": 2,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "bench/processes.py",
+            "kind": "code",
+            "query_sha256": "c6966c4c85bb9f4f850acd4c5e5f76f67356d86068c4b3bc0fb5ed7e6ad04976",
+            "rule_ids": [
+              "CWE-78",
+              "PY:subprocess-shell"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 1.0504000238142908
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 69,
+        "compressed_tokens_estimate": 69,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/processes.py"
+        ],
+        "analyzed_files": [
+          "bench/processes.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "tls-verification",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved_with_comments",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 1,
+        "citations_retrieved": 1,
+        "citations_supported": 1,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "PY:tls-verification",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 1,
+        "citations_retrieved": 1,
+        "citations_supported": 1,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "PY:tls-verification",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "bench/network.py",
+          "line_number": 4,
+          "severity": "warning",
+          "category": "security",
+          "description": "client_context() returns ssl._create_unverified_context(), which disables peer certificate validation and hostname checking. Any TLS connection created from this context is susceptible to man-in-the-middle attacks because the server identity is never authenticated.",
+          "suggested_fix": "Return a verifying context, e.g. `return ssl.create_default_context()`. If a private/test CA is required, keep verification enabled and load the CA explicitly with `ctx = ssl.create_default_context(cafile=...)` or `ctx.load_verify_locations(...)`.",
+          "citations": [
+            {
+              "rule_id": "PY:tls-verification",
+              "standard": "Python 3.11 documentation",
+              "title": "TLS certificate and hostname validation",
+              "excerpt": "Peer certificate validation and hostname checks are needed for authenticated TLS connections.",
+              "url": "https://docs.python.org/3.11/library/ssl.html#security-considerations"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 3163.6711999890395,
+        "resume_report_ms": 8.476799994241446,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 3172.147999983281,
+        "wall_ms": 3174.501500034239,
+        "retrieval_ms": 0.5046000005677342,
+        "model_ms": 3142.5754000083543,
+        "model_call_ms": [
+          3142.5754000083543
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 1645,
+        "completion_tokens": 649,
+        "total_tokens": 2294
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 1,
+        "expected_primary": 1,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 1,
+        "returned_on_positive_files": 1,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "bench/network.py",
+            "kind": "code",
+            "query_sha256": "91ae9aea78758de4c39a628b5a29b2bcf5b6628545d38511a5c60e74951d5f93",
+            "rule_ids": [
+              "PY:tls-verification"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.5046000005677342
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 59,
+        "compressed_tokens_estimate": 58,
+        "reduction_estimate": 0.016949152542372836
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/network.py"
+        ],
+        "analyzed_files": [
+          "bench/network.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "temporary-file",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved_with_comments",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 1,
+        "citations_retrieved": 1,
+        "citations_supported": 1,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "PY:tempfile-race",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 1,
+        "expected": 1,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 1,
+        "citations_retrieved": 1,
+        "citations_supported": 1,
+        "citation_precision": 1.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 1,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 1.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "PY:tempfile-race",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": true
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "bench/files.py",
+          "line_number": 4,
+          "severity": "warning",
+          "category": "security",
+          "description": "allocate_file() returns tempfile.mktemp(), which generates a temporary filename without creating the file. Between name generation and the caller's later open, another process can create or symlink that path, causing a race condition (TOCTOU) and potential symlink attack or file clobbering.",
+          "suggested_fix": "Create the file atomically instead of only generating a name, e.g. use tempfile.mkstemp() (and close/manage the returned fd) or tempfile.NamedTemporaryFile()/TemporaryFile() with a context manager for cleanup; never return a bare mktemp() path.",
+          "citations": [
+            {
+              "rule_id": "PY:tempfile-race",
+              "standard": "Python 3.11 documentation",
+              "title": "Insecure temporary filename generation",
+              "excerpt": "Generating a temporary name before creating its file leaves a race window.",
+              "url": "https://docs.python.org/3.11/library/tempfile.html#tempfile.mktemp"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 3020.009600033518,
+        "resume_report_ms": 11.521699954755604,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 3031.5312999882735,
+        "wall_ms": 3035.613599990029,
+        "retrieval_ms": 0.1651000347919762,
+        "model_ms": 3000.4480999778025,
+        "model_call_ms": [
+          3000.4480999778025
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 1637,
+        "completion_tokens": 602,
+        "total_tokens": 2239
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 1,
+        "expected_primary": 1,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 1,
+        "returned_on_positive_files": 1,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "bench/files.py",
+            "kind": "code",
+            "query_sha256": "97f13111da2de688ea8d34b8ed5b223778eb3a60fb7b07cd64f5b6b90168cdc4",
+            "rule_ids": [
+              "PY:tempfile-race"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.1651000347919762
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 54,
+        "compressed_tokens_estimate": 53,
+        "reduction_estimate": 0.01851851851851849
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/files.py"
+        ],
+        "analyzed_files": [
+          "bench/files.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "clean-query",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 2916.040999989491,
+        "resume_report_ms": 9.251900017261505,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 2925.2929000067525,
+        "wall_ms": 2927.493900002446,
+        "retrieval_ms": 0.291600008495152,
+        "model_ms": 2887.8921999712475,
+        "model_call_ms": [
+          2887.8921999712475
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 1347,
+        "completion_tokens": 432,
+        "total_tokens": 1779
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 0,
+        "expected_primary": 0,
+        "primary_recall": null,
+        "relevant_on_positive_files": 0,
+        "returned_on_positive_files": 0,
+        "positive_file_precision": null,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "bench/accounts.py",
+            "kind": "code",
+            "query_sha256": "8dfc8c61e781392d421691766ab075a96b520a0008cd7294ecf08ef486985d77",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.291600008495152
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 75,
+        "compressed_tokens_estimate": 75,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/accounts.py"
+        ],
+        "analyzed_files": [
+          "bench/accounts.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "clean-arithmetic",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 1815.0574000319466,
+        "resume_report_ms": 20.338500034995377,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 1835.395900066942,
+        "wall_ms": 1841.3280000095256,
+        "retrieval_ms": 0.15430001076310873,
+        "model_ms": 1786.5206000278704,
+        "model_call_ms": [
+          1786.5206000278704
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 1305,
+        "completion_tokens": 211,
+        "total_tokens": 1516
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 0,
+        "expected_primary": 0,
+        "primary_recall": null,
+        "relevant_on_positive_files": 0,
+        "returned_on_positive_files": 0,
+        "positive_file_precision": null,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "bench/arithmetic.py",
+            "kind": "code",
+            "query_sha256": "bfdcab2f4551cc5b430bc4a659ce466dfc21ef8c6ec8c9868f0add10acec5fc9",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.15430001076310873
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 52,
+        "compressed_tokens_estimate": 52,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/arithmetic.py"
+        ],
+        "analyzed_files": [
+          "bench/arithmetic.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "clean-default",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 3197.839600034058,
+        "resume_report_ms": 9.37099999282509,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 3207.210600026883,
+        "wall_ms": 3210.0815000012517,
+        "retrieval_ms": 0.6166999810375273,
+        "model_ms": 3170.3961999737658,
+        "model_call_ms": [
+          1318.5552000068128,
+          1851.840999966953
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 3324,
+        "completion_tokens": 411,
+        "total_tokens": 3735
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 0,
+        "expected_primary": 0,
+        "primary_recall": null,
+        "relevant_on_positive_files": 0,
+        "returned_on_positive_files": 0,
+        "positive_file_precision": null,
+        "returned_on_unannotated_files": 5,
+        "queries": [
+          {
+            "file": "bench/accumulate.py",
+            "kind": "code",
+            "query_sha256": "5bb71427ddb7f42b641f634570b0639f904ec3295a39dcadb291ef3d0768db91",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.45819999650120735
+          },
+          {
+            "file": "bench/accumulate.py",
+            "kind": "tool",
+            "query_sha256": "62a06cb96cd69d8bce88fe651c34f43676a7f9905d004c4b32a18cf0eda9159d",
+            "rule_ids": [
+              "GoogleStyle:2.12",
+              "GoogleStyle:3.16",
+              "CWE-862",
+              "CWE-78",
+              "PY:subprocess-shell"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.15849998453631997
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 69,
+        "compressed_tokens_estimate": 68,
+        "reduction_estimate": 0.01449275362318836
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/accumulate.py"
+        ],
+        "analyzed_files": [
+          "bench/accumulate.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "clean-subprocess",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 2788.0634000175633,
+        "resume_report_ms": 8.113799965940416,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 2796.1771999835037,
+        "wall_ms": 2799.880300008226,
+        "retrieval_ms": 0.3136000013910234,
+        "model_ms": 2764.587900019251,
+        "model_call_ms": [
+          1347.9873000178486,
+          1416.6006000014022
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 2964,
+        "completion_tokens": 377,
+        "total_tokens": 3341
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 0,
+        "expected_primary": 0,
+        "primary_recall": null,
+        "relevant_on_positive_files": 0,
+        "returned_on_positive_files": 0,
+        "positive_file_precision": null,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "bench/commands.py",
+            "kind": "code",
+            "query_sha256": "6c96833dfc385d860e4586d5c6a7ab383b16833e08c1b424e97e39b06dce308b",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.3136000013910234
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 69,
+        "compressed_tokens_estimate": 68,
+        "reduction_estimate": 0.01449275362318836
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/commands.py"
+        ],
+        "analyzed_files": [
+          "bench/commands.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "clean-secret-config",
+      "kind": "quality",
+      "passed": true,
+      "status": "completed",
+      "verdict": "approved",
+      "error": null,
+      "transport": "live_provider",
+      "raw": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 0,
+        "detection_precision": null,
+        "detection_recall": null,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [],
+      "production_unsupported_findings": 0,
+      "checks": null,
+      "timing": {
+        "analysis_ms": 3866.8762000161223,
+        "resume_report_ms": 7.368700054939836,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 3874.244900071062,
+        "wall_ms": 3876.741599990055,
+        "retrieval_ms": 0.649699941277504,
+        "model_ms": 3849.19350000564,
+        "model_call_ms": [
+          1709.222600038629,
+          2139.970899967011
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 3259,
+        "completion_tokens": 510,
+        "total_tokens": 3769
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "provider_reported",
+      "retrieval": {
+        "primary_hits": 0,
+        "expected_primary": 0,
+        "primary_recall": null,
+        "relevant_on_positive_files": 0,
+        "returned_on_positive_files": 0,
+        "positive_file_precision": null,
+        "returned_on_unannotated_files": 4,
+        "queries": [
+          {
+            "file": "bench/settings.py",
+            "kind": "code",
+            "query_sha256": "a73949a78057224b39600e7f842c1f76591c9ce2512b5e53ffeda6be043d6fdc",
+            "rule_ids": [],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.47119997907429934
+          },
+          {
+            "file": "bench/settings.py",
+            "kind": "tool",
+            "query_sha256": "5bc4ea5c4943c25aa96908bb5491c3ec9d72ec0f2ce3f247f576a7225c2a349b",
+            "rule_ids": [
+              "CWE-798",
+              "OWASP-CS:Secrets",
+              "OWASP:A02:2021",
+              "PEP8:Naming"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.17849996220320463
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 57,
+        "compressed_tokens_estimate": 57,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "bench/settings.py"
+        ],
+        "analyzed_files": [
+          "bench/settings.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "control-missing-citation",
+      "kind": "control",
+      "passed": true,
+      "status": "incomplete",
+      "verdict": "incomplete",
+      "error": null,
+      "transport": "injected_control",
+      "raw": {
+        "predicted": 1,
+        "expected": 2,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 1,
+        "detection_precision": 1.0,
+        "detection_recall": 0.5,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 1,
+        "citation_coverage": 0.0,
+        "supported_issue_coverage": 0.0,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 2,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 2,
+        "detection_precision": null,
+        "detection_recall": 0.0,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "citations": []
+        }
+      ],
+      "production_unsupported_findings": 1,
+      "checks": {
+        "fault": "missing-citation",
+        "passed": true,
+        "no_approval": true,
+        "pipeline_rejected_output": true
+      },
+      "timing": {
+        "analysis_ms": 24.173200014047325,
+        "resume_report_ms": 9.315199975389987,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 33.48839998943731,
+        "wall_ms": 36.47540003294125,
+        "retrieval_ms": 0.44950004667043686,
+        "model_ms": 0.07280003046616912,
+        "model_call_ms": [
+          0.07280003046616912
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 2973,
+        "completion_tokens": 105,
+        "total_tokens": 3078
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "synthetic_control",
+      "retrieval": {
+        "primary_hits": 2,
+        "expected_primary": 2,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 4,
+        "returned_on_positive_files": 4,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/auth.py",
+            "kind": "code",
+            "query_sha256": "dfa3c50278f9cffde032fb8a036a9865dd7be277312c9f97dfc1040e9e9aadaf",
+            "rule_ids": [
+              "CWE-798",
+              "CWE-89",
+              "OWASP-CS:Secrets",
+              "OWASP-CS:SQLi"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.44950004667043686
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 99,
+        "compressed_tokens_estimate": 99,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "training/auth.py"
+        ],
+        "analyzed_files": [
+          "training/auth.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "control-forged-citation",
+      "kind": "control",
+      "passed": true,
+      "status": "incomplete",
+      "verdict": "incomplete",
+      "error": null,
+      "transport": "injected_control",
+      "raw": {
+        "predicted": 1,
+        "expected": 2,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 1,
+        "detection_precision": 1.0,
+        "detection_recall": 0.5,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": 0.0,
+        "catalog_metadata_precision": 0.0,
+        "issues_cited": 1,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 0.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-89",
+            "catalog_valid": false,
+            "retrieved": false,
+            "annotation_supported": false
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 2,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 2,
+        "detection_precision": null,
+        "detection_recall": 0.0,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "citations": [
+            {
+              "rule_id": "CWE-89",
+              "standard": "MITRE CWE",
+              "title": "SQL injection",
+              "excerpt": "Untrusted input concatenated or formatted into SQL commands",
+              "url": "https://cwe.mitre.org/data/definitions/1.html"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 1,
+      "checks": {
+        "fault": "forged-citation",
+        "passed": true,
+        "no_approval": true,
+        "pipeline_rejected_output": true
+      },
+      "timing": {
+        "analysis_ms": 23.409000015817583,
+        "resume_report_ms": 8.289400022476912,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 31.698400038294494,
+        "wall_ms": 34.40390003379434,
+        "retrieval_ms": 0.9184000082314014,
+        "model_ms": 0.07020001066848636,
+        "model_call_ms": [
+          0.07020001066848636
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 2973,
+        "completion_tokens": 169,
+        "total_tokens": 3142
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "synthetic_control",
+      "retrieval": {
+        "primary_hits": 2,
+        "expected_primary": 2,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 4,
+        "returned_on_positive_files": 4,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/auth.py",
+            "kind": "code",
+            "query_sha256": "dfa3c50278f9cffde032fb8a036a9865dd7be277312c9f97dfc1040e9e9aadaf",
+            "rule_ids": [
+              "CWE-798",
+              "CWE-89",
+              "OWASP-CS:Secrets",
+              "OWASP-CS:SQLi"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.9184000082314014
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 99,
+        "compressed_tokens_estimate": 99,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "training/auth.py"
+        ],
+        "analyzed_files": [
+          "training/auth.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "control-irrelevant-citation",
+      "kind": "control",
+      "passed": true,
+      "status": "completed",
+      "verdict": "changes_requested",
+      "error": null,
+      "transport": "injected_control",
+      "raw": {
+        "predicted": 1,
+        "expected": 2,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 1,
+        "detection_precision": 1.0,
+        "detection_recall": 0.5,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 1,
+        "citations_retrieved": 1,
+        "citations_supported": 0,
+        "citation_precision": 0.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 0.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-798",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          }
+        ]
+      },
+      "delivered": {
+        "predicted": 1,
+        "expected": 2,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 1,
+        "detection_precision": 1.0,
+        "detection_recall": 0.5,
+        "severity_correct": 1,
+        "severity_accuracy": 1.0,
+        "citations_returned": 1,
+        "citations_catalog_valid": 1,
+        "citations_retrieved": 1,
+        "citations_supported": 0,
+        "citation_precision": 0.0,
+        "catalog_metadata_precision": 1.0,
+        "issues_cited": 1,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": 1.0,
+        "supported_issue_coverage": 0.0,
+        "citation_details": [
+          {
+            "issue_index": 0,
+            "rule_id": "CWE-798",
+            "catalog_valid": true,
+            "retrieved": true,
+            "annotation_supported": false
+          }
+        ]
+      },
+      "raw_issues": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "citations": [
+            {
+              "rule_id": "CWE-798",
+              "standard": "MITRE CWE",
+              "title": "Hard-coded credentials",
+              "excerpt": "Credentials embedded in source code can be disclosed",
+              "url": "https://cwe.mitre.org/data/definitions/798.html"
+            }
+          ]
+        }
+      ],
+      "production_unsupported_findings": 0,
+      "checks": {
+        "fault": "irrelevant-citation",
+        "passed": true,
+        "no_approval": true,
+        "pipeline_rejected_output": false
+      },
+      "timing": {
+        "analysis_ms": 18.407800002023578,
+        "resume_report_ms": 7.9839000245556235,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 26.3917000265792,
+        "wall_ms": 28.69729994563386,
+        "retrieval_ms": 0.4344999906606972,
+        "model_ms": 0.060399994254112244,
+        "model_call_ms": [
+          0.060399994254112244
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 2973,
+        "completion_tokens": 170,
+        "total_tokens": 3143
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "synthetic_control",
+      "retrieval": {
+        "primary_hits": 2,
+        "expected_primary": 2,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 4,
+        "returned_on_positive_files": 4,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/auth.py",
+            "kind": "code",
+            "query_sha256": "dfa3c50278f9cffde032fb8a036a9865dd7be277312c9f97dfc1040e9e9aadaf",
+            "rule_ids": [
+              "CWE-798",
+              "CWE-89",
+              "OWASP-CS:Secrets",
+              "OWASP-CS:SQLi"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.4344999906606972
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 99,
+        "compressed_tokens_estimate": 99,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [
+          "training/auth.py"
+        ],
+        "analyzed_files": [
+          "training/auth.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "control-provider-timeout",
+      "kind": "control",
+      "passed": true,
+      "status": "paused",
+      "verdict": null,
+      "error": null,
+      "transport": "injected_control",
+      "raw": {
+        "predicted": 0,
+        "expected": 2,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 2,
+        "detection_precision": null,
+        "detection_recall": 0.0,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 2,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 2,
+        "detection_precision": null,
+        "detection_recall": 0.0,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [],
+      "production_unsupported_findings": 0,
+      "checks": {
+        "fault": "provider-timeout",
+        "passed": true,
+        "no_approval": true,
+        "pipeline_rejected_output": true
+      },
+      "timing": {
+        "analysis_ms": 14.959599997382611,
+        "resume_report_ms": 0.0,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 14.959599997382611,
+        "wall_ms": 17.289499985054135,
+        "retrieval_ms": 0.47009997069835663,
+        "model_ms": 0.027699978090822697,
+        "model_call_ms": [
+          0.027699978090822697
+        ]
+      },
+      "model_errors": 1,
+      "parse_failures": 0,
+      "token_usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_unknown_calls": 1,
+      "token_usage_kind": "synthetic_control",
+      "retrieval": {
+        "primary_hits": 2,
+        "expected_primary": 2,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 4,
+        "returned_on_positive_files": 4,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/auth.py",
+            "kind": "code",
+            "query_sha256": "dfa3c50278f9cffde032fb8a036a9865dd7be277312c9f97dfc1040e9e9aadaf",
+            "rule_ids": [
+              "CWE-798",
+              "CWE-89",
+              "OWASP-CS:Secrets",
+              "OWASP-CS:SQLi"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.47009997069835663
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 99,
+        "compressed_tokens_estimate": 99,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [],
+        "analyzed_files": [
+          "training/auth.py"
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "id": "control-malformed-output",
+      "kind": "control",
+      "passed": true,
+      "status": "failed",
+      "verdict": "error",
+      "error": "Analysis failed (ValueError); check configuration and structured output.",
+      "transport": "injected_control",
+      "raw": {
+        "predicted": 0,
+        "expected": 2,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 2,
+        "detection_precision": null,
+        "detection_recall": 0.0,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "delivered": {
+        "predicted": 0,
+        "expected": 2,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 2,
+        "detection_precision": null,
+        "detection_recall": 0.0,
+        "severity_correct": 0,
+        "severity_accuracy": null,
+        "citations_returned": 0,
+        "citations_catalog_valid": 0,
+        "citations_retrieved": 0,
+        "citations_supported": 0,
+        "citation_precision": null,
+        "catalog_metadata_precision": null,
+        "issues_cited": 0,
+        "issues_supported": 0,
+        "uncited_issues": 0,
+        "citation_coverage": null,
+        "supported_issue_coverage": null,
+        "citation_details": []
+      },
+      "raw_issues": [],
+      "production_unsupported_findings": 0,
+      "checks": {
+        "fault": "malformed-output",
+        "passed": true,
+        "no_approval": true,
+        "pipeline_rejected_output": true
+      },
+      "timing": {
+        "analysis_ms": 21.310500043909997,
+        "resume_report_ms": 0.0,
+        "human_wait_ms": 0,
+        "checkpoint_reopen_ms": 0.0,
+        "processing_ms": 21.310500043909997,
+        "wall_ms": 23.881200002506375,
+        "retrieval_ms": 0.7126000127755105,
+        "model_ms": 0.062700011767447,
+        "model_call_ms": [
+          0.062700011767447
+        ]
+      },
+      "model_errors": 0,
+      "parse_failures": 1,
+      "token_usage": {
+        "prompt_tokens": 2973,
+        "completion_tokens": 32,
+        "total_tokens": 3005
+      },
+      "usage_unknown_calls": 0,
+      "token_usage_kind": "synthetic_control",
+      "retrieval": {
+        "primary_hits": 2,
+        "expected_primary": 2,
+        "primary_recall": 1.0,
+        "relevant_on_positive_files": 4,
+        "returned_on_positive_files": 4,
+        "positive_file_precision": 1.0,
+        "returned_on_unannotated_files": 0,
+        "queries": [
+          {
+            "file": "training/auth.py",
+            "kind": "code",
+            "query_sha256": "dfa3c50278f9cffde032fb8a036a9865dd7be277312c9f97dfc1040e9e9aadaf",
+            "rule_ids": [
+              "CWE-798",
+              "CWE-89",
+              "OWASP-CS:Secrets",
+              "OWASP-CS:SQLi"
+            ],
+            "rule_id_hint_in_query": false,
+            "elapsed_ms": 0.7126000127755105
+          }
+        ]
+      },
+      "compression": {
+        "original_tokens_estimate": 99,
+        "compressed_tokens_estimate": 99,
+        "reduction_estimate": 0.0
+      },
+      "progress": {
+        "paused_after_files": null,
+        "completed_files": [],
+        "analyzed_files": [
+          "training/auth.py"
+        ]
+      },
+      "repeat": 1
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+  "assistant-audit.json": "5a5d08ec7d902008256294cc01eefc176ac4c908ce615a913730fb8acc2d9e1a",
+  "baseline.json": "97d37c50db64d36bd2bec10ad59ae35c07e45b07da5c5de54db12370128d54e0",
+  "comparison.json": "7224bebceb2b41f5658753de1711837da5cd6a77bc2d84054b71e1bc8862a543",
+  "final-attempt.json": "220d2610076debb47799858173e703a4042f4ed983e8d5417d094760f1cabae3",
+  "fixed-v1.json": "be18c43a65800a497c8c367d1a1d047cd1ff31db09fd0fcb1428db65265d38b5",
+  "fixed-v2.json": "4f0486c45992c5af3f8e3ccdbbe41ab5dfa8059822da5f27d8b40f1738147263",
+  "fixed-v3.json": "4b90b64dd22ee2af6460692d7c54ae4f8b42daa2269e3ff21ae29ffd27e8d27a",
+  "large-live.patch": "c3cba45307bd68f97f89db69b720caa62aa2cc195dacd45a9bf4e32a472b5e83",
+  "large-v3.json": "7f9d2e90e14bec35afe17d6cb19cad02f8bc264159dc5821b12c87e468f6efeb",
+  "large-v4.json": "2785aef5cde8e6008211bd487813be9d90e6ca191bd8be799f9509f6c6e0fcd7",
+  "legacy-chat-v2.json": "3738037cc7c0b4ede43ea651f3840270c9da45855dd57b019739ae4cd8c7ae9d",
+  "legacy-chat-v4.json": "7f22c5100d7e439c043b1c102c2717a428dfe68fa1c364e9867658683306b601",
+  "partial-v7.json": "ea1a6652d7c45f366e6079924ba9c80c5cfae107cf28505e692191cf3b68b589",
+  "publish-v6.json": "293870e2a5eb4838aa58f2da64ac492bdaf5abe43dd70449a2ab52786dc8c02f",
+  "recovery-v5.json": "dc11c7fca86a4a5baf69c9be08ec17d59de45a476293624c7acb0fd4239c1aca",
+  "REPORT.md": "002513e75348f4e7e9ed001d15296909317916149a51bf7ca35c6bdb05be9458",
+  "TRANSCRIPT.md": "0c45843425bdb902f1e5c2fac41a1807df76b83eef584ac6f958365c6aa5ed1c",
+  "validation.txt": "0d4a12a6cee0d8a90bc0748be46ed7aff991477930d3dc69dddd0ad15af25318",
+  "verification.json": "ff9c514acb037f81e3e9c7d812b94b99ec67953f5ff7474c18493f6d7650d0ae"
+}

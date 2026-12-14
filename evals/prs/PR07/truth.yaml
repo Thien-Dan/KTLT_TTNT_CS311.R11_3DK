@@ -1,0 +1,14 @@
+- id: PR07-B1
+  file: app/services/analytics.py
+  line: 87
+  line_range: [86, 88]
+  category: performance
+  severity: major
+  description: "Truy vấn sản phẩm riêng cho từng danh mục (N+1)."
+- id: PR07-B2
+  file: app/services/analytics.py
+  line: 90
+  line_range: [90, 90]
+  category: logic
+  severity: major
+  description: "Chia cho 0 khi danh mục không có sản phẩm đang bán, trong khi docstring yêu cầu trả về 0.0."

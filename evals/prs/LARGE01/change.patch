@@ -1,0 +1,437 @@
+diff --git a/app/routers/addresses.py b/app/routers/addresses.py
+index 9b364d0..0d80e46 100644
+--- a/app/routers/addresses.py
++++ b/app/routers/addresses.py
+@@ -1,3 +1,5 @@
++"""API endpoints: addresses."""
++
+ from fastapi import APIRouter, Depends, HTTPException
+ from sqlalchemy.orm import Session
+ from typing import List
+diff --git a/app/routers/admin.py b/app/routers/admin.py
+index 9125452..eb93bdc 100644
+--- a/app/routers/admin.py
++++ b/app/routers/admin.py
+@@ -1,3 +1,5 @@
++"""API endpoints: admin."""
++
+ from fastapi import APIRouter, Depends, Query
+ from fastapi.responses import StreamingResponse
+ from sqlalchemy.orm import Session
+diff --git a/app/routers/analytics.py b/app/routers/analytics.py
+index 35e323f..e16982d 100644
+--- a/app/routers/analytics.py
++++ b/app/routers/analytics.py
+@@ -1,3 +1,5 @@
++"""API endpoints: analytics."""
++
+ from fastapi import APIRouter, Depends, Query
+ from sqlalchemy.orm import Session
+ from typing import List, Optional
+diff --git a/app/routers/api_keys.py b/app/routers/api_keys.py
+index 5f0d23f..4080760 100644
+--- a/app/routers/api_keys.py
++++ b/app/routers/api_keys.py
+@@ -1,3 +1,5 @@
++"""API endpoints: api keys."""
++
+ from fastapi import APIRouter, Depends
+ from sqlalchemy.orm import Session
+ from typing import List
+diff --git a/app/routers/auth.py b/app/routers/auth.py
+index b1834c6..a9adcce 100644
+--- a/app/routers/auth.py
++++ b/app/routers/auth.py
+@@ -1,3 +1,5 @@
++"""API endpoints: auth."""
++
+ from fastapi import APIRouter, Depends, HTTPException, status
+ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+ from pydantic import BaseModel, Field, field_validator
+diff --git a/app/routers/billing.py b/app/routers/billing.py
+index 26bbf79..75cfccd 100644
+--- a/app/routers/billing.py
++++ b/app/routers/billing.py
+@@ -1,3 +1,5 @@
++"""API endpoints: billing."""
++
+ from fastapi import APIRouter, Depends
+ from sqlalchemy.orm import Session
+ from typing import List
+diff --git a/app/routers/inventory.py b/app/routers/inventory.py
+index 4ff03d7..c2ac077 100644
+--- a/app/routers/inventory.py
++++ b/app/routers/inventory.py
+@@ -1,3 +1,5 @@
++"""API endpoints: inventory."""
++
+ from fastapi import APIRouter, Depends
+ from sqlalchemy.orm import Session
+ from typing import List
+@@ -52,6 +54,6 @@ def adjust_inventory(
+     product_id: int,
+     data: InventoryAdjust,
+     db: Session = Depends(get_db),
+-    _=Depends(require_admin),
++    admin=Depends(require_admin),
+ ):
+-    return inv_service.adjust_inventory(db, product_id, data)
++    return inv_service.adjust_inventory(db, product_id, data, admin.id)
+diff --git a/app/services/analytics.py b/app/services/analytics.py
+index 069ed74..54cd73e 100644
+--- a/app/services/analytics.py
++++ b/app/services/analytics.py
+@@ -1,3 +1,5 @@
++"""Business logic: analytics."""
++
+ from datetime import datetime, timedelta
+ from sqlalchemy.orm import Session
+ from sqlalchemy import func
+diff --git a/app/services/api_key.py b/app/services/api_key.py
+index 56fc2ec..3f75fe1 100644
+--- a/app/services/api_key.py
++++ b/app/services/api_key.py
+@@ -1,3 +1,5 @@
++"""Business logic: api key."""
++
+ import hashlib
+ import secrets
+ from datetime import datetime, timedelta, timezone
+diff --git a/app/services/audit.py b/app/services/audit.py
+index 830c8e0..7e50908 100644
+--- a/app/services/audit.py
++++ b/app/services/audit.py
+@@ -1,3 +1,5 @@
++"""Business logic: audit."""
++
+ import json
+ from sqlalchemy.orm import Session
+ from typing import Optional, List
+diff --git a/app/services/auth.py b/app/services/auth.py
+index e68c2e8..006ba09 100644
+--- a/app/services/auth.py
++++ b/app/services/auth.py
+@@ -1,3 +1,5 @@
++"""Business logic: auth."""
++
+ from datetime import datetime, timedelta, timezone
+ from typing import Optional
+ from jose import JWTError, jwt
+diff --git a/app/services/brand.py b/app/services/brand.py
+index e172ec5..1a50bd6 100644
+--- a/app/services/brand.py
++++ b/app/services/brand.py
+@@ -1,3 +1,5 @@
++"""Business logic: brand."""
++
+ import re
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+diff --git a/app/services/bulk_import.py b/app/services/bulk_import.py
+index e8038df..5c14cbc 100644
+--- a/app/services/bulk_import.py
++++ b/app/services/bulk_import.py
+@@ -1,3 +1,5 @@
++"""Business logic: bulk import."""
++
+ import csv
+ import io
+ from typing import List
+diff --git a/app/services/bundle.py b/app/services/bundle.py
+index a49f8d9..16de603 100644
+--- a/app/services/bundle.py
++++ b/app/services/bundle.py
+@@ -1,3 +1,5 @@
++"""Business logic: bundle."""
++
+ import re
+ from typing import List
+ from sqlalchemy.orm import Session
+diff --git a/app/services/cart.py b/app/services/cart.py
+index 0699462..93c53dd 100644
+--- a/app/services/cart.py
++++ b/app/services/cart.py
+@@ -1,3 +1,5 @@
++"""Business logic: cart."""
++
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+ from datetime import datetime, timedelta
+diff --git a/app/services/catalog_extended.py b/app/services/catalog_extended.py
+index 75b9649..1efe68b 100644
+--- a/app/services/catalog_extended.py
++++ b/app/services/catalog_extended.py
+@@ -1,3 +1,5 @@
++"""Business logic: catalog extended."""
++
+ import re
+ from typing import List, Optional
+ from sqlalchemy.orm import Session
+diff --git a/app/services/commerce_engine.py b/app/services/commerce_engine.py
+index 21dcf6f..7d46889 100644
+--- a/app/services/commerce_engine.py
++++ b/app/services/commerce_engine.py
+@@ -1,3 +1,5 @@
++"""Business logic: commerce engine."""
++
+ from sqlalchemy.orm import Session
+ from app.domain.pricing.engine import PricingEngine
+ from app.domain.promotions.engine import PromotionEngine
+diff --git a/app/services/discount.py b/app/services/discount.py
+index f6ad3d1..974ca9a 100644
+--- a/app/services/discount.py
++++ b/app/services/discount.py
+@@ -1,3 +1,5 @@
++"""Business logic: discount."""
++
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+ from app.models.discount import Discount
+diff --git a/app/services/email.py b/app/services/email.py
+index 8bb8a8b..4203ccd 100644
+--- a/app/services/email.py
++++ b/app/services/email.py
+@@ -1,3 +1,5 @@
++"""Business logic: email."""
++
+ import logging
+ from typing import Optional
+ from app.config import get_settings
+diff --git a/app/services/faq.py b/app/services/faq.py
+index c4799f6..ae9d41d 100644
+--- a/app/services/faq.py
++++ b/app/services/faq.py
+@@ -1,3 +1,5 @@
++"""Business logic: faq."""
++
+ import re
+ from typing import List, Optional
+ from sqlalchemy.orm import Session
+diff --git a/app/services/fulfillment.py b/app/services/fulfillment.py
+index b0a0dc3..8b793b1 100644
+--- a/app/services/fulfillment.py
++++ b/app/services/fulfillment.py
+@@ -1,3 +1,5 @@
++"""Business logic: fulfillment."""
++
+ from typing import List
+ from sqlalchemy.orm import Session
+ from app.domain.fulfillment.engine import FulfillmentEngine
+diff --git a/app/services/gift_card.py b/app/services/gift_card.py
+index da97441..ce95ff1 100644
+--- a/app/services/gift_card.py
++++ b/app/services/gift_card.py
+@@ -1,3 +1,5 @@
++"""Business logic: gift card."""
++
+ import secrets
+ from datetime import datetime, timedelta, timezone
+ from typing import List, Optional
+diff --git a/app/services/inventory.py b/app/services/inventory.py
+index 7ef86ae..d9ce59c 100644
+--- a/app/services/inventory.py
++++ b/app/services/inventory.py
+@@ -1,9 +1,14 @@
++"""Business logic: inventory."""
++
++import logging
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+ from app.models.inventory import Inventory, InventoryLog
+ from app.schemas.inventory import InventoryCreate, InventoryUpdate, InventoryAdjust
+ from typing import List
+ 
++logger = logging.getLogger("ecommerce.inventory")
++
+ 
+ def get_inventory(db: Session, product_id: int) -> Inventory:
+     inv = db.query(Inventory).filter(Inventory.product_id == product_id).first()
+@@ -48,7 +53,9 @@ def update_inventory(db: Session, product_id: int, data: InventoryUpdate) -> Inv
+     return inv
+ 
+ 
+-def adjust_inventory(db: Session, product_id: int, data: InventoryAdjust) -> Inventory:
++def adjust_inventory(
++    db: Session, product_id: int, data: InventoryAdjust, actor_id: int
++) -> Inventory:
+     inv = get_inventory(db, product_id)
+     new_quantity = inv.quantity + data.change
+     if new_quantity < 0:
+@@ -56,6 +63,7 @@ def adjust_inventory(db: Session, product_id: int, data: InventoryAdjust) -> Inv
+     inv.quantity = new_quantity
+     db.add(InventoryLog(product_id=product_id, change=data.change, reason=data.reason))
+     db.commit()
++    logger.info("Stock of product %s changed by user %s", product_id, actor_id)
+     db.refresh(inv)
+     return inv
+ 
+diff --git a/app/services/invoice.py b/app/services/invoice.py
+index 311acb1..40636bd 100644
+--- a/app/services/invoice.py
++++ b/app/services/invoice.py
+@@ -1,3 +1,5 @@
++"""Business logic: invoice."""
++
+ import uuid
+ from typing import List
+ from sqlalchemy.orm import Session
+diff --git a/app/services/loyalty.py b/app/services/loyalty.py
+index 06aeaf0..fe4dbbe 100644
+--- a/app/services/loyalty.py
++++ b/app/services/loyalty.py
+@@ -1,3 +1,5 @@
++"""Business logic: loyalty."""
++
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+ from typing import List
+diff --git a/app/services/notification.py b/app/services/notification.py
+index 9c76b04..889bce4 100644
+--- a/app/services/notification.py
++++ b/app/services/notification.py
+@@ -1,3 +1,5 @@
++"""Business logic: notification."""
++
+ from sqlalchemy.orm import Session
+ from app.models.notification import Notification
+ from typing import List
+diff --git a/app/services/order.py b/app/services/order.py
+index dc70d0d..b1ca242 100644
+--- a/app/services/order.py
++++ b/app/services/order.py
+@@ -1,3 +1,5 @@
++"""Business logic: order."""
++
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+ from datetime import datetime, timezone
+diff --git a/app/services/order_activity.py b/app/services/order_activity.py
+index 4c58360..8deb272 100644
+--- a/app/services/order_activity.py
++++ b/app/services/order_activity.py
+@@ -1,3 +1,5 @@
++"""Business logic: order activity."""
++
+ import json
+ from typing import List, Optional
+ from sqlalchemy.orm import Session
+diff --git a/app/services/payment_method.py b/app/services/payment_method.py
+index fbdee28..6483577 100644
+--- a/app/services/payment_method.py
++++ b/app/services/payment_method.py
+@@ -1,3 +1,5 @@
++"""Business logic: payment method."""
++
+ from typing import List
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+diff --git a/app/services/product.py b/app/services/product.py
+index 30792a8..2ebc318 100644
+--- a/app/services/product.py
++++ b/app/services/product.py
+@@ -1,3 +1,5 @@
++"""Business logic: product."""
++
+ from sqlalchemy.orm import Session
+ from sqlalchemy import or_, asc, desc
+ from fastapi import HTTPException
+diff --git a/app/services/returns.py b/app/services/returns.py
+index 1b99c4d..9a022bb 100644
+--- a/app/services/returns.py
++++ b/app/services/returns.py
+@@ -1,3 +1,5 @@
++"""Business logic: returns."""
++
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+ from datetime import datetime, timezone
+diff --git a/app/services/search.py b/app/services/search.py
+index 682b2ba..9a7d518 100644
+--- a/app/services/search.py
++++ b/app/services/search.py
+@@ -1,3 +1,5 @@
++"""Business logic: search."""
++
+ import re
+ from sqlalchemy.orm import Session
+ from sqlalchemy import or_, func
+diff --git a/app/services/shipping_zone.py b/app/services/shipping_zone.py
+index 1bb7602..b535027 100644
+--- a/app/services/shipping_zone.py
++++ b/app/services/shipping_zone.py
+@@ -1,3 +1,5 @@
++"""Business logic: shipping zone."""
++
+ from typing import List, Optional
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+diff --git a/app/services/subscription.py b/app/services/subscription.py
+index 68d865f..4993bca 100644
+--- a/app/services/subscription.py
++++ b/app/services/subscription.py
+@@ -1,3 +1,5 @@
++"""Business logic: subscription."""
++
+ from datetime import datetime, timedelta
+ from typing import List
+ from sqlalchemy.orm import Session
+diff --git a/app/services/supplier.py b/app/services/supplier.py
+index aea11e2..8bb3423 100644
+--- a/app/services/supplier.py
++++ b/app/services/supplier.py
+@@ -1,3 +1,5 @@
++"""Business logic: supplier."""
++
+ import uuid
+ from datetime import datetime, timezone
+ from typing import List, Optional
+diff --git a/app/services/support.py b/app/services/support.py
+index 030c89e..c10de64 100644
+--- a/app/services/support.py
++++ b/app/services/support.py
+@@ -1,3 +1,5 @@
++"""Business logic: support."""
++
+ from datetime import datetime, timezone
+ from typing import List, Optional
+ from sqlalchemy.orm import Session
+diff --git a/app/services/tax.py b/app/services/tax.py
+index 86f6855..d22a8eb 100644
+--- a/app/services/tax.py
++++ b/app/services/tax.py
+@@ -1,3 +1,5 @@
++"""Business logic: tax."""
++
+ from sqlalchemy.orm import Session
+ from typing import List, Optional
+ from app.models.tax_rate import TaxRate
+diff --git a/app/services/variant.py b/app/services/variant.py
+index 29c3ef6..217c9c0 100644
+--- a/app/services/variant.py
++++ b/app/services/variant.py
+@@ -1,3 +1,5 @@
++"""Business logic: variant."""
++
+ from typing import List
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+diff --git a/app/services/warehouse.py b/app/services/warehouse.py
+index cd5cf0f..b7b2879 100644
+--- a/app/services/warehouse.py
++++ b/app/services/warehouse.py
+@@ -1,3 +1,5 @@
++"""Business logic: warehouse."""
++
+ from typing import List
+ from sqlalchemy.orm import Session
+ from fastapi import HTTPException
+diff --git a/app/services/webhook.py b/app/services/webhook.py
+index 4aded14..46c4761 100644
+--- a/app/services/webhook.py
++++ b/app/services/webhook.py
+@@ -1,3 +1,5 @@
++"""Business logic: webhook."""
++
+ import hashlib
+ import hmac
+ import json

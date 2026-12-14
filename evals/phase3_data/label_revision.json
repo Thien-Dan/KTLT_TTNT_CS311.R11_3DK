@@ -1,0 +1,134 @@
+{
+  "revision": 2,
+  "method": "Systematic AST label audit after first live outputs. No provider rerun, no patch/prompt change. Preserve original scores and rescore immutable predictions.",
+  "added": [
+    {
+      "case": "uc01",
+      "file": "auth.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc01",
+      "file": "auth.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc01",
+      "file": "sql.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc01",
+      "file": "sql.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc02",
+      "file": "resource.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc02",
+      "file": "resource.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc02",
+      "file": "ratio.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc02",
+      "file": "ratio.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc02",
+      "file": "queries.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc02",
+      "file": "queries.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc03",
+      "file": "defaults.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc03",
+      "file": "defaults.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc03",
+      "file": "errors.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc03",
+      "file": "errors.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc05",
+      "file": "routes.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc05",
+      "file": "routes.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc05",
+      "file": "metrics.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc05",
+      "file": "metrics.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc05",
+      "file": "fallback.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc05",
+      "file": "fallback.py",
+      "rule": "DOC:public-api",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    },
+    {
+      "case": "uc05",
+      "file": "safe_query.py",
+      "rule": "PEP484",
+      "reason": "Systematic AST audit: missing public signature annotations/docstring under unchanged benchmark task."
+    }
+  ],
+  "remaining_limitation": "Other semantic equivalents or valid findings outside the finite annotation set require manual adjudication. safe_query.py is SQL-negative only, not globally clean.",
+  "conversation_revision": "Compare turn 0 asks only about safe_query.py; require routes.py only on turn 1. No question change or provider rerun."
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "rule_id": "PY:dict-default-contract",
+    "category": "logic",
+    "severity": "warning",
+    "title": "Dictionary defaults must preserve the data contract",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/stdtypes.html#dict.get",
+    "excerpt": "dict.get uses its default for absent keys; an existing None value is returned unchanged.",
+    "pattern_description": "A default changes missing-key failure into a successful-looking value.",
+    "remediation": "Validate required fields and distinguish missing, None and legitimate zero values according to the caller contract.",
+    "keywords": "dictionary get fallback default missing None id score result contract validation",
+    "languages": ["python"],
+    "applies_when": "Changed fallback logic can violate an evidenced identifier, score or output-shape requirement.",
+    "false_positive_notes": "A fallback can be intentional. Read producer schema and consumers; do not invent uniqueness, non-null or score-range requirements.",
+    "bad_example": "record = {'id': None}\nidentifier = record.get('id', 0)  # Still None",
+    "good_example": "if 'id' not in record or record['id'] is None:\n    raise ValueError('Missing required identifier')",
+    "source_version": "Python 3.11",
+    "reviewed_at": "2026-11-30",
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "PY:dict-unpack-precedence",
+    "category": "logic",
+    "severity": "warning",
+    "title": "Dictionary unpacking must preserve intended key precedence",
+    "standard": "Python 3.11 language reference",
+    "url": "https://docs.python.org/3.11/reference/expressions.html#dictionary-displays",
+    "excerpt": "Dictionary display entries are processed in order; later unpacked mapping values replace earlier duplicate keys.",
+    "pattern_description": "An unpacked mapping follows explicitly computed output fields.",
+    "remediation": "Choose key precedence deliberately and validate mapping shape before unpacking.",
+    "keywords": "dictionary unpack mapping duplicate key overwrite id score entity precedence output contract",
+    "languages": ["python"],
+    "applies_when": "A changed merge or fallback allows evidenced duplicate keys to overwrite required computed fields, or an evidenced non-mapping value reaches unpacking.",
+    "false_positive_notes": "Unpacking is not inherently defective. Check allowed keys, intentional overrides, producer guarantees, and whether the same behavior already existed before the diff.",
+    "bad_example": "payload = {'score': 99}\nresult = {'score': 0.5, **payload}  # score becomes 99",
+    "good_example": "result = {**payload, 'score': computed_score}  # When computed_score must take precedence",
+    "source_version": "Python 3.11",
+    "reviewed_at": "2026-11-30",
+    "content_kind": "curated_summary"
+  }
+]

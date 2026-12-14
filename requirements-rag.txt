@@ -1,0 +1,3 @@
+# Optional multilingual dense retrieval; pre-cache weights before enabling RAG_ENABLE_SEMANTIC.
+-r requirements.txt
+sentence-transformers>=3.0.0

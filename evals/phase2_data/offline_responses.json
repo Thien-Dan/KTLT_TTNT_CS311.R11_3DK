@@ -1,0 +1,289 @@
+{
+  "demo-security": {
+    "responses": {
+      "training/auth.py": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 1,
+          "severity": "critical",
+          "description": "Hard-coded credential pattern (synthetic training value).",
+          "suggested_fix": "Load the API key from managed configuration and rotate real exposed credentials.",
+          "rule_ids": [
+            "CWE-798"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "Untrusted username is interpolated into SQL syntax.",
+          "suggested_fix": "cursor.execute(\"SELECT id FROM users WHERE username = ?\", (username,))",
+          "rule_ids": [
+            "CWE-89"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "demo-large-pr": {
+    "responses": {
+      "training/backend/module_1.py": [
+        {
+          "file_path": "training/backend/module_1.py",
+          "line_number": 3,
+          "severity": "critical",
+          "description": "Hard-coded credential pattern (synthetic training value).",
+          "suggested_fix": "API_KEY = os.environ[\"SERVICE_API_KEY\"]",
+          "rule_ids": [
+            "CWE-798"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "training/backend/module_2.py": [],
+      "training/backend/module_3.py": [],
+      "training/backend/module_4.py": [],
+      "training/backend/module_5.py": [
+        {
+          "file_path": "training/backend/module_5.py",
+          "line_number": 6,
+          "severity": "major",
+          "description": "Mutable default is mutated by data.append on every call.",
+          "suggested_fix": "def process_5(data=None):",
+          "rule_ids": [
+            "GoogleStyle:2.12"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "training/backend/module_6.py": [
+        {
+          "file_path": "training/backend/module_6.py",
+          "line_number": 118,
+          "severity": "major",
+          "description": "The handler catches exceptions outside the intended conversion errors.",
+          "suggested_fix": "except (ValueError, TypeError):",
+          "rule_ids": [
+            "PEP8:E722"
+          ],
+          "confidence": 0.8
+        }
+      ],
+      "training/backend/module_7.py": [],
+      "training/backend/module_8.py": []
+    }
+  },
+  "demo-style": {
+    "responses": {
+      "training/calculations.py": [
+        {
+          "file_path": "training/calculations.py",
+          "line_number": 1,
+          "severity": "major",
+          "description": "The mutable default retains appended values across calls.",
+          "suggested_fix": "def process(data=None):\n    if data is None:\n        data = []",
+          "rule_ids": [
+            "GoogleStyle:2.12"
+          ],
+          "confidence": 0.8
+        },
+        {
+          "file_path": "training/calculations.py",
+          "line_number": 5,
+          "severity": "major",
+          "description": "Bare except also intercepts termination-related exceptions.",
+          "suggested_fix": "except (ValueError, KeyError):",
+          "rule_ids": [
+            "PEP8:E722"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "untrusted-pickle": {
+    "responses": {
+      "bench/records.py": [
+        {
+          "file_path": "bench/records.py",
+          "line_number": 4,
+          "severity": "critical",
+          "description": "Untrusted pickle deserialization can execute arbitrary code.",
+          "suggested_fix": "Use JSON and validate its structure.",
+          "rule_ids": [
+            "CWE-502"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "shell-command": {
+    "responses": {
+      "bench/processes.py": [
+        {
+          "file_path": "bench/processes.py",
+          "line_number": 4,
+          "severity": "critical",
+          "description": "A shell command accepts untrusted input and permits command injection.",
+          "suggested_fix": "Pass a validated argument list with shell=False.",
+          "rule_ids": [
+            "CWE-78"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "tls-verification": {
+    "responses": {
+      "bench/network.py": [
+        {
+          "file_path": "bench/network.py",
+          "line_number": 4,
+          "severity": "major",
+          "description": "The TLS context disables certificate verification and peer authentication.",
+          "suggested_fix": "Use ssl.create_default_context().",
+          "rule_ids": [
+            "PY:tls-verification"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "temporary-file": {
+    "responses": {
+      "bench/files.py": [
+        {
+          "file_path": "bench/files.py",
+          "line_number": 4,
+          "severity": "major",
+          "description": "Temporary filename generation before creation leaves a race window.",
+          "suggested_fix": "Use NamedTemporaryFile or mkstemp with cleanup.",
+          "rule_ids": [
+            "PY:tempfile-race"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "clean-query": {
+    "responses": {
+      "bench/accounts.py": []
+    }
+  },
+  "clean-arithmetic": {
+    "responses": {
+      "bench/arithmetic.py": []
+    }
+  },
+  "clean-default": {
+    "responses": {
+      "bench/accumulate.py": []
+    }
+  },
+  "clean-subprocess": {
+    "responses": {
+      "bench/commands.py": []
+    }
+  },
+  "clean-secret-config": {
+    "responses": {
+      "bench/settings.py": []
+    }
+  },
+  "control-missing-citation": {
+    "fault": "missing-citation",
+    "responses": {
+      "training/auth.py": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "rule_ids": [
+            "CWE-89"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "control-forged-citation": {
+    "fault": "forged-citation",
+    "responses": {
+      "training/auth.py": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "rule_ids": [
+            "CWE-89"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "control-irrelevant-citation": {
+    "fault": "irrelevant-citation",
+    "responses": {
+      "training/auth.py": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "rule_ids": [
+            "CWE-89"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "control-provider-timeout": {
+    "fault": "provider-timeout",
+    "responses": {
+      "training/auth.py": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "rule_ids": [
+            "CWE-89"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "control-malformed-output": {
+    "fault": "malformed-output",
+    "responses": {
+      "training/auth.py": [
+        {
+          "file_path": "training/auth.py",
+          "line_number": 5,
+          "severity": "critical",
+          "description": "SQL injection through interpolated username in query syntax.",
+          "suggested_fix": "Use bound parameters.",
+          "rule_ids": [
+            "CWE-89"
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  }
+}

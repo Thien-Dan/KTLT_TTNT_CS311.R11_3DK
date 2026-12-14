@@ -1,0 +1,20 @@
+diff --git a/app/services/support.py b/app/services/support.py
+index 030c89e..648aab6 100644
+--- a/app/services/support.py
++++ b/app/services/support.py
+@@ -82,3 +82,15 @@ def update_ticket_status(
+     db.commit()
+     db.refresh(ticket)
+     return ticket
++
++
++def reopen_ticket(db: Session, ticket_id: int, user_id: int) -> SupportTicket:
++    """Reopen the user's own ticket after it was resolved or closed."""
++    ticket = get_ticket(db, ticket_id, user_id)
++    if ticket.status not in (TicketStatus.RESOLVED, TicketStatus.CLOSED):
++        raise HTTPException(status_code=400, detail="Only resolved or closed tickets can be reopened")
++    ticket.status = TicketStatus.OPEN
++    ticket.resolved_at = None
++    db.commit()
++    db.refresh(ticket)
++    return ticket

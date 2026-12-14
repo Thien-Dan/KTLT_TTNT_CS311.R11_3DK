@@ -1,0 +1,117 @@
+{
+  "full_e2e_runs": {
+    "baseline": {
+      "cases": 5,
+      "turns": 17,
+      "answered": 4,
+      "mechanical_passed_cases": 0,
+      "flow_passed_cases": 0,
+      "semantic_score": null
+    },
+    "fixed-v1": {
+      "cases": 5,
+      "turns": 17,
+      "answered": 12,
+      "mechanical_passed_cases": 2,
+      "flow_passed_cases": 2,
+      "semantic_score": null
+    },
+    "fixed-v2": {
+      "cases": 5,
+      "turns": 17,
+      "answered": 17,
+      "mechanical_passed_cases": 5,
+      "flow_passed_cases": 5,
+      "semantic_score": null
+    },
+    "fixed-v3": {
+      "cases": 5,
+      "turns": 17,
+      "answered": 16,
+      "mechanical_passed_cases": 4,
+      "flow_passed_cases": 4,
+      "semantic_score": null
+    },
+    "final-attempt": {
+      "cases": 5,
+      "turns": 17,
+      "answered": 16,
+      "mechanical_passed_cases": 4,
+      "flow_passed_cases": 4,
+      "semantic_score": null
+    }
+  },
+  "targeted_partial_v7": {
+    "cases": 1,
+    "turns": 4,
+    "answered": 4,
+    "mechanical_passed_cases": 1,
+    "flow_passed_cases": 1,
+    "semantic_score": null
+  },
+  "legacy_chat": {
+    "legacy-chat-v2": {
+      "scenarios": 28,
+      "turns": 23,
+      "intent_passed": 8,
+      "intent_total": 8,
+      "response_success": 23,
+      "mechanical_all_passed": 23,
+      "semantic_score": null,
+      "semantic_status": "pending_human_review"
+    },
+    "legacy-chat-v4": {
+      "scenarios": 28,
+      "turns": 23,
+      "intent_passed": 8,
+      "intent_total": 8,
+      "response_success": 22,
+      "mechanical_all_passed": 22,
+      "semantic_score": null,
+      "semantic_status": "pending_human_review"
+    },
+    "publish-v6": {
+      "scenarios": 1,
+      "turns": 1,
+      "intent_passed": 0,
+      "intent_total": 0,
+      "response_success": 1,
+      "mechanical_all_passed": 1,
+      "semantic_score": null,
+      "semantic_status": "pending_human_review"
+    }
+  },
+  "recovery_v5": {
+    "chat_answered": [
+      true
+    ],
+    "legacy_publish_answered": false,
+    "large_status": "completed",
+    "large_completed_files": 4,
+    "new_provider_calls": {
+      "security": 0,
+      "perf": 2,
+      "style": 0
+    },
+    "primary_rules_delivered": [
+      "CWE-369",
+      "CWE-89"
+    ]
+  },
+  "large_initial_attempts": {
+    "large-v3": {
+      "status": "incomplete",
+      "completed_files": 3,
+      "primary_matches": 2,
+      "primary_expected": 2
+    },
+    "large-v4": {
+      "status": "incomplete",
+      "completed_files": 3,
+      "primary_matches": 1,
+      "primary_expected": 2
+    }
+  },
+  "recovery_does_not_replace_initial_scores": true,
+  "semantic_score": null
+}

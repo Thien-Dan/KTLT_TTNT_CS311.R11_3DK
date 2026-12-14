@@ -1,0 +1,178 @@
+[
+  {
+    "rule_id": "TEST:boundary",
+    "category": "testing",
+    "severity": "warning",
+    "title": "Boundary-case tests",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/unittest.html",
+    "excerpt": "Tests should exercise relevant boundary inputs and expected behavior.",
+    "pattern_description": "Code changes introduce boundary-sensitive behavior without matching checks.",
+    "remediation": "Add tests for empty, None, lower/upper bounds and malformed inputs when applicable.",
+    "keywords": "boundary edge case empty none negative zero overflow assert",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Code changes introduce boundary-sensitive behavior without matching checks.",
+    "false_positive_notes": "Not every function accepts None or negative numbers; test valid domain boundaries.",
+    "bad_example": "assert divide(5, 2) == 2.5",
+    "good_example": "assert divide(5, 2) == 2.5\nwith pytest.raises(ZeroDivisionError): divide(1, 0)",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "TEST:negative-path",
+    "category": "testing",
+    "severity": "warning",
+    "title": "Testing exceptional behavior",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/unittest.html#unittest.TestCase.assertRaises",
+    "excerpt": "Test suites can verify expected exceptions and failure cases.",
+    "pattern_description": "A new error path has no test even though it affects callers.",
+    "remediation": "Add focused tests for exception types, invalid input and explicit error behavior.",
+    "keywords": "testing negative path exception assert raises invalid input",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A new error path has no test even though it affects callers.",
+    "false_positive_notes": "Absence of tests cannot be established from a diff without inspecting the test suite.",
+    "bad_example": "def test_ok(): assert parse('1') == 1",
+    "good_example": "def test_invalid():\n    with pytest.raises(ValueError): parse('bad')",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "TEST:branch-regression",
+    "category": "testing",
+    "severity": "warning",
+    "title": "New control-flow branches need regression coverage",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/unittest.html",
+    "excerpt": "A new conditional branch can introduce behavior not exercised by existing tests.",
+    "pattern_description": "A newly introduced condition has no coverage in known tests.",
+    "remediation": "Add representative tests for both sides of a decision when practical.",
+    "keywords": "branch coverage if else regression testing new condition",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A newly introduced condition has no coverage in known tests.",
+    "false_positive_notes": "Code-only diffs do not prove missing tests; inspect repository test files and coverage data.",
+    "bad_example": "if feature_flag: use_new()",
+    "good_example": "assert run(flag=True) == expected_new\nassert run(flag=False) == expected_old",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "TEST:mock-isolation",
+    "category": "testing",
+    "severity": "info",
+    "title": "Isolate external dependencies in tests",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/unittest.mock.html",
+    "excerpt": "Mocks replace real dependencies so tests remain deterministic and focused.",
+    "pattern_description": "Tests depend on unpredictable network or external system state.",
+    "remediation": "Use dependency injection or unittest.mock for network/time/database boundaries.",
+    "keywords": "mock stub patch deterministic network dependency testing",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Tests depend on unpredictable network or external system state.",
+    "false_positive_notes": "Some integration tests intentionally exercise real dependencies.",
+    "bad_example": "def test_fetch(): assert requests.get(url).ok",
+    "good_example": "def test_fetch(mock_client): assert fetch(client=mock_client) == expected",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "TEST:subtests",
+    "category": "testing",
+    "severity": "info",
+    "title": "Parameterized variants via subtests",
+    "standard": "Python 3.11 documentation",
+    "url": "https://docs.python.org/3.11/library/unittest.html#distinguishing-test-iterations-using-subtests",
+    "excerpt": "Subtests help report multiple related scenarios independently.",
+    "pattern_description": "Repeated variants are difficult to diagnose when grouped under one assertion.",
+    "remediation": "Exercise multiple valid input variants and label failures clearly.",
+    "keywords": "subtest parameterized cases variations boundary",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "Repeated variants are difficult to diagnose when grouped under one assertion.",
+    "false_positive_notes": "Independent test functions or pytest parametrization may be equally suitable.",
+    "bad_example": "for x in cases: assert parse(x)",
+    "good_example": "for x in cases:\n    with self.subTest(value=x): self.assertTrue(parse(x))",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "DOC:public-api",
+    "category": "documentation",
+    "severity": "info",
+    "title": "Public API documentation",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings",
+    "excerpt": "Public modules, classes and functions benefit from accurate and useful docstrings.",
+    "pattern_description": "A public callable has no documented contract despite team documentation requirements.",
+    "remediation": "Document the purpose, behavior and major constraints of public interfaces.",
+    "keywords": "docstring public api function class documentation",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A public callable has no documented contract despite team documentation requirements.",
+    "false_positive_notes": "Obvious internal helpers may not need full docstrings.",
+    "bad_example": "def read_item(key): ...",
+    "good_example": "def read_item(key):\n    '''Return the item identified by key.'''",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "DOC:parameters",
+    "category": "documentation",
+    "severity": "info",
+    "title": "Document parameters and return values",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#383-functions-and-methods",
+    "excerpt": "Function documentation can specify parameter meaning, return value and exceptional behavior.",
+    "pattern_description": "A nontrivial function's arguments or return semantics are undocumented.",
+    "remediation": "Add Args, Returns or Raises sections when meaningful.",
+    "keywords": "docstring args returns parameters documentation google style",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A nontrivial function's arguments or return semantics are undocumented.",
+    "false_positive_notes": "Short self-explanatory functions may be adequately documented by type hints and summary.",
+    "bad_example": "def parse(s: str) -> int:\n    '''Parse.'''",
+    "good_example": "def parse(s: str) -> int:\n    '''Parse a number.\n\n    Args:\n        s: Decimal text.\n\n    Returns:\n        Parsed integer.\n    '''",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  },
+  {
+    "rule_id": "DOC:raises",
+    "category": "documentation",
+    "severity": "info",
+    "title": "Document significant raised exceptions",
+    "standard": "Google Python Style Guide",
+    "url": "https://google.github.io/styleguide/pyguide.html#383-functions-and-methods",
+    "excerpt": "Public APIs should explain exceptional behavior callers must handle.",
+    "pattern_description": "A documented public API hides intentionally raised errors that affect callers.",
+    "remediation": "Document meaningful Raises clauses when functions deliberately raise exceptions.",
+    "keywords": "raises exceptions docstrings documented errors",
+    "languages": [
+      "python"
+    ],
+    "applies_when": "A documented public API hides intentionally raised errors that affect callers.",
+    "false_positive_notes": "Ordinary implementation exceptions may not require an exhaustive list.",
+    "bad_example": "def parse(s): raise ValueError(s)",
+    "good_example": "def parse(s):\n    '''Parse text.\n\n    Raises:\n        ValueError: Invalid decimal text.\n    '''",
+    "source_version": "Curated guideline (source linked)",
+    "reviewed_at": null,
+    "content_kind": "curated_summary"
+  }
+]

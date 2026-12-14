@@ -1,0 +1,237 @@
+{
+  "checked_on": "2026-11-18",
+  "scope": "Observed runs on three controlled synthetic fixtures; not a model accuracy benchmark.",
+  "offline_tests": {
+    "passed": 138,
+    "skipped": 4
+  },
+  "live_ui_tests": {
+    "passed": 3,
+    "deselected": 3
+  },
+  "lint": "passed",
+  "live_cli": [
+    {
+      "case": "security",
+      "status": "completed",
+      "passed": true,
+      "verdict": "changes_requested",
+      "analysis_calls": {
+        "training/auth.py": 1
+      },
+      "findings": [
+        {
+          "file": "training/auth.py",
+          "line": 1,
+          "severity": "critical",
+          "rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/auth.py",
+          "line": 5,
+          "severity": "critical",
+          "rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi"
+          ],
+          "review_status": "accepted"
+        }
+      ]
+    },
+    {
+      "case": "large-pr",
+      "status": "completed",
+      "passed": true,
+      "verdict": "changes_requested",
+      "analysis_calls": {
+        "training/backend/module_1.py": 1,
+        "training/backend/module_2.py": 1,
+        "training/backend/module_3.py": 1,
+        "training/backend/module_4.py": 1,
+        "training/backend/module_5.py": 1,
+        "training/backend/module_6.py": 1,
+        "training/backend/module_7.py": 1,
+        "training/backend/module_8.py": 1
+      },
+      "findings": [
+        {
+          "file": "training/backend/module_1.py",
+          "line": 3,
+          "severity": "critical",
+          "rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/backend/module_5.py",
+          "line": 6,
+          "severity": "warning",
+          "rules": [
+            "GoogleStyle:2.12"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/backend/module_6.py",
+          "line": 118,
+          "severity": "warning",
+          "rules": [
+            "PEP8:E722",
+            "GoogleStyle:2.4"
+          ],
+          "review_status": "accepted"
+        }
+      ],
+      "paused_after_files": 4,
+      "statistics": {
+        "files": 8,
+        "diff_lines": 1011,
+        "original_tokens_estimate": 19008,
+        "compressed_tokens_estimate": 978,
+        "compression_reduction_estimate": 0.9485479797979798
+      }
+    },
+    {
+      "case": "style",
+      "status": "completed",
+      "passed": true,
+      "verdict": "approved_with_comments",
+      "analysis_calls": {
+        "training/calculations.py": 1
+      },
+      "findings": [
+        {
+          "file": "training/calculations.py",
+          "line": 1,
+          "severity": "warning",
+          "rules": [
+            "GoogleStyle:2.12"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/calculations.py",
+          "line": 5,
+          "severity": "warning",
+          "rules": [
+            "PEP8:E722",
+            "GoogleStyle:2.4"
+          ],
+          "review_status": "edited"
+        }
+      ]
+    }
+  ],
+  "live_ui": [
+    {
+      "case": "security",
+      "mode": "live",
+      "channel": "streamlit_apptest",
+      "status": "completed",
+      "verdict": "changes_requested",
+      "completed_files": [
+        "training/auth.py"
+      ],
+      "findings": [
+        {
+          "file": "training/auth.py",
+          "line": 1,
+          "rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/auth.py",
+          "line": 5,
+          "rules": [
+            "CWE-89",
+            "OWASP-CS:SQLi"
+          ],
+          "review_status": "accepted"
+        }
+      ]
+    },
+    {
+      "case": "large-pr",
+      "mode": "live",
+      "channel": "streamlit_apptest",
+      "status": "completed",
+      "verdict": "changes_requested",
+      "completed_files": [
+        "training/backend/module_1.py",
+        "training/backend/module_2.py",
+        "training/backend/module_3.py",
+        "training/backend/module_4.py",
+        "training/backend/module_5.py",
+        "training/backend/module_6.py",
+        "training/backend/module_7.py",
+        "training/backend/module_8.py"
+      ],
+      "findings": [
+        {
+          "file": "training/backend/module_1.py",
+          "line": 3,
+          "rules": [
+            "CWE-798",
+            "OWASP-CS:Secrets"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/backend/module_5.py",
+          "line": 6,
+          "rules": [
+            "GoogleStyle:2.12"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/backend/module_6.py",
+          "line": 118,
+          "rules": [
+            "PEP8:E722",
+            "GoogleStyle:2.4"
+          ],
+          "review_status": "accepted"
+        }
+      ]
+    },
+    {
+      "case": "style",
+      "mode": "live",
+      "channel": "streamlit_apptest",
+      "status": "completed",
+      "verdict": "approved_with_comments",
+      "completed_files": [
+        "training/calculations.py"
+      ],
+      "findings": [
+        {
+          "file": "training/calculations.py",
+          "line": 1,
+          "rules": [
+            "GoogleStyle:2.12"
+          ],
+          "review_status": "accepted"
+        },
+        {
+          "file": "training/calculations.py",
+          "line": 5,
+          "rules": [
+            "PEP8:E722",
+            "GoogleStyle:2.4"
+          ],
+          "review_status": "edited"
+        }
+      ]
+    }
+  ]
+}

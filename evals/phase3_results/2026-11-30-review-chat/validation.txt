@@ -1,0 +1,4 @@
+Python 3.12: 380 passed, 4 skipped.
+Ruff: passed.
+RAG: 70 rules valid; fingerprint d62c31ed202c4fdf646e3c460a0ee89f7d1a45a0df113ea49a29a573d40105dd.
+Frontend format/build passed in this session; frontend unchanged after that check.

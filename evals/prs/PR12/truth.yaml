@@ -1,0 +1,14 @@
+- id: PR12-B1
+  file: app/utils/pagination.py
+  line: 32
+  line_range: [32, 32]
+  category: logic
+  severity: major
+  description: "Thừa một trang khi total chia hết cho limit, kể cả khi total bằng 0."
+- id: PR12-B2
+  file: app/utils/pagination.py
+  line: 30
+  line_range: [30, 32]
+  category: test
+  severity: minor
+  description: "Hàm mới không có test."

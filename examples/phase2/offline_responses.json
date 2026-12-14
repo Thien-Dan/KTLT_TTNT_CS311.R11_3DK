@@ -1,0 +1,87 @@
+{
+  "training/auth.py": [
+    {
+      "file_path": "training/auth.py",
+      "line_number": 1,
+      "severity": "critical",
+      "description": "Hard-coded credential pattern (synthetic training value).",
+      "suggested_fix": "Load the API key from managed configuration and rotate real exposed credentials.",
+      "rule_ids": [
+        "CWE-798"
+      ]
+    },
+    {
+      "file_path": "training/auth.py",
+      "line_number": 5,
+      "severity": "critical",
+      "description": "Untrusted username is interpolated into SQL syntax.",
+      "suggested_fix": "cursor.execute(\"SELECT id FROM users WHERE username = ?\", (username,))",
+      "rule_ids": [
+        "CWE-89"
+      ]
+    }
+  ],
+  "training/calculations.py": [
+    {
+      "file_path": "training/calculations.py",
+      "line_number": 1,
+      "severity": "warning",
+      "description": "The mutable default retains appended values across calls.",
+      "suggested_fix": "def process(data=None):\n    if data is None:\n        data = []",
+      "rule_ids": [
+        "GoogleStyle:2.12"
+      ]
+    },
+    {
+      "file_path": "training/calculations.py",
+      "line_number": 5,
+      "severity": "warning",
+      "description": "Bare except also intercepts termination-related exceptions.",
+      "suggested_fix": "except (ValueError, KeyError):",
+      "rule_ids": [
+        "PEP8:E722"
+      ]
+    }
+  ],
+  "training/backend/module_1.py": [
+    {
+      "file_path": "training/backend/module_1.py",
+      "line_number": 3,
+      "severity": "critical",
+      "description": "Hard-coded credential pattern (synthetic training value).",
+      "suggested_fix": "API_KEY = os.environ[\"SERVICE_API_KEY\"]",
+      "rule_ids": [
+        "CWE-798"
+      ]
+    }
+  ],
+  "training/backend/module_2.py": [],
+  "training/backend/module_3.py": [],
+  "training/backend/module_4.py": [],
+  "training/backend/module_5.py": [
+    {
+      "file_path": "training/backend/module_5.py",
+      "line_number": 6,
+      "severity": "warning",
+      "description": "Mutable default is mutated by data.append on every call.",
+      "suggested_fix": "def process_5(data=None):",
+      "rule_ids": [
+        "GoogleStyle:2.12"
+      ]
+    }
+  ],
+  "training/backend/module_6.py": [
+    {
+      "file_path": "training/backend/module_6.py",
+      "line_number": 118,
+      "severity": "warning",
+      "description": "The handler catches exceptions outside the intended conversion errors.",
+      "suggested_fix": "except (ValueError, TypeError):",
+      "rule_ids": [
+        "PEP8:E722"
+      ]
+    }
+  ],
+  "training/backend/module_7.py": [],
+  "training/backend/module_8.py": []
+}
