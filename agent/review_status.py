@@ -5,7 +5,7 @@ from agent.presentation_vi import skip_reason_vi
 from agent.redaction import redact
 from agent.state import TokenUsage
 
-ROLE_LABELS = {'scan': 'Kiểm tra ban đầu', 'security': 'Bảo mật', 'perf': 'Hiệu năng và logic', 'style': 'Chất lượng'}
+ROLE_LABELS = {'scan': 'Kiểm tra ban đầu', 'security': 'Bảo mật', 'perf': 'Hiệu năng và logic', 'style': 'Chất lượng', 'test': 'Kiểm thử'}
 
 
 def status_answer(snapshot, review):

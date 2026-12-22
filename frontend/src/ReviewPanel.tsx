@@ -34,6 +34,7 @@ import {
   reportVi,
   reviewFacts,
   reviewStatusNames,
+  safeReference,
   severityNames,
   canonicalSeverity,
   summaryVi,
@@ -72,32 +73,6 @@ const severityOrder = ['critical', 'major', 'minor', 'nit'];
 function focusDecision(form: HTMLFormElement | null) {
   form?.focus({ preventScroll: true });
   form?.scrollIntoView({ block: 'start', behavior: 'instant' });
-}
-function safeReference(url: string) {
-  try {
-    const parsed = new URL(url);
-    const project =
-      parsed.hostname === 'github.com' &&
-      parsed.pathname.startsWith('/se373agenticengineering/nhom-52/blob/main/knowledge/') &&
-      parsed.pathname.endsWith('.md');
-    return (
-      parsed.protocol === 'https:' &&
-      !parsed.username &&
-      !parsed.password &&
-      (project ||
-        [
-          'cwe.mitre.org',
-          'owasp.org',
-          'cheatsheetseries.owasp.org',
-          'peps.python.org',
-          'docs.python.org',
-          'google.github.io',
-          'www.typescriptlang.org',
-        ].includes(parsed.hostname))
-    );
-  } catch {
-    return false;
-  }
 }
 function References({ items }: { items: Citation[] }) {
   return (
@@ -296,17 +271,24 @@ export default function ReviewPanel({
   }, [draftEdit, editable, originalView.issues]);
   const { total, done: completed } = reviewFacts(view);
   function update(index: number, change: Partial<Draft>) {
-    setDrafts((prev) => ({
-      ...prev,
-      [index]: {
-        ...(prev[index] || {
-          choice: 'accept',
-          description: view.issues[index].description,
-          suggested_fix: view.issues[index].suggested_fix,
-        }),
-        ...change,
-      },
-    }));
+    setDrafts((prev) => {
+      if (change.choice === 'accept') {
+        const next = { ...prev };
+        next[index] = { choice: 'accept' };
+        return next;
+      }
+      return {
+        ...prev,
+        [index]: {
+          ...(prev[index] || {
+            choice: 'accept',
+            description: view.issues[index].description,
+            suggested_fix: view.issues[index].suggested_fix,
+          }),
+          ...change,
+        },
+      };
+    });
   }
   async function action(name: string) {
     setBusy(true);
@@ -683,7 +665,7 @@ export default function ReviewPanel({
                     ))}
                   </details>
                 )}
-                {editable ? (
+                {editable && issue.review_status !== 'dismissed' ? (
                   <div
                     className="finding-decisions"
                     aria-label={`Quyết định cho phát hiện ${index + 1}`}
@@ -969,7 +951,11 @@ export default function ReviewPanel({
           )}
           <div className="timeline-grid">
             {roles.map((role) => {
-              const items = events.filter((e) => e.agent_role === role.id && e.event === 'step');
+              const items = events.filter(
+                (e) =>
+                  e.agent_role === role.id &&
+                  (e.event === 'step' || e.event === 'node' || e.event === 'arbitration'),
+              );
               return (
                 <section className="agent-lane" key={role.id}>
                   <div className={`lane-icon ${role.id}`}>
@@ -1066,11 +1052,14 @@ export default function ReviewPanel({
                     remarkPlugins={[remarkGfm]}
                     skipHtml
                     components={{
-                      a: ({ children, href }) => (
-                        <a href={href} target="_blank" rel="noreferrer">
-                          {children}
-                        </a>
-                      ),
+                      a: ({ children, href }) =>
+                        safeReference(href) ? (
+                          <a href={href} target="_blank" rel="noreferrer">
+                            {children}
+                          </a>
+                        ) : (
+                          <span>{children}</span>
+                        ),
                       img: ({ alt }) => <span>{alt}</span>,
                     }}
                   >

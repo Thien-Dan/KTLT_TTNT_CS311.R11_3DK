@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param(
-    [ValidateRange(1024, 65535)][int]$Port = 8035,
-    [string]$CheckpointDbPath = 'logs/phase2_demo/chat-preview.db',
-    [string]$AgentLogDir = 'logs/phase2_demo/chat-preview'
+    [ValidateRange(1024, 65535)][int]$Port = 8000,
+    [string]$CheckpointDbPath = 'logs/checkpoints.db',
+    [string]$AgentLogDir = 'logs'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,7 +21,11 @@ if ($listener) {
     return
 }
 
-$uvPath = (Get-Command uv -CommandType Application -ErrorAction Stop).Source
+$venvPython = Join-Path $projectRoot '.venv/Scripts/python.exe'
+$useVenv = Test-Path -LiteralPath $venvPython
+if (-not $useVenv) {
+    $uvPath = (Get-Command uv -CommandType Application -ErrorAction Stop).Source
+}
 $logRoot = Join-Path $projectRoot 'logs/dev-server'
 New-Item -ItemType Directory -Path $logRoot -Force | Out-Null
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
@@ -38,10 +42,16 @@ try {
         $previousValues[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
         [Environment]::SetEnvironmentVariable($name, $environmentValues[$name], 'Process')
     }
-    $arguments = @('run', '--no-project', '--python', '3.12', '--with-requirements', 'requirements.txt',
-        'python', '-m', 'uvicorn', 'backend.main:app', '--host', '127.0.0.1', '--port', "$Port", '--no-access-log')
+    if ($useVenv) {
+        $executable = $venvPython
+        $arguments = @('-m', 'uvicorn', 'backend.main:app', '--host', '127.0.0.1', '--port', "$Port", '--no-access-log')
+    } else {
+        $executable = $uvPath
+        $arguments = @('run', '--no-project', '--with-requirements', 'requirements.txt',
+            'python', '-m', 'uvicorn', 'backend.main:app', '--host', '127.0.0.1', '--port', "$Port", '--no-access-log')
+    }
     # Server logs go directly to files, not to the terminal pipe.
-    $server = Start-Process -FilePath $uvPath -ArgumentList $arguments -WorkingDirectory $projectRoot `
+    $server = Start-Process -FilePath $executable -ArgumentList $arguments -WorkingDirectory $projectRoot `
         -WindowStyle Hidden -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath -PassThru
 } finally {
     foreach ($name in $previousValues.Keys) {

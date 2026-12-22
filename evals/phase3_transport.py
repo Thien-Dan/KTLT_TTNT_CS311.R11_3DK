@@ -34,8 +34,12 @@ class ObservedTransport:
         rules = self.known_rules.setdefault(self.current_file, {})
         def collect(item):
             if isinstance(item, dict):
-                if item.get("rule_id") and all(k in item for k in ("url", "standard", "title", "excerpt")):
-                    rules[item["rule_id"]] = item
+                rid = item.get("rule_id")
+                if rid:
+                    if all(k in item for k in ("url", "standard", "title", "excerpt")):
+                        rules[rid] = item
+                    elif rid in self.catalog:
+                        rules[rid] = self.catalog[rid]
                 for value in item.values():
                     collect(value)
             elif isinstance(item, list):
@@ -98,7 +102,11 @@ class ObservedTransport:
                         except ValueError:
                             obj = {}
                     final_json_valid = isinstance(obj, dict) and bool(obj)
-                    declared_complete = obj.get("complete") if isinstance(obj, dict) else None
+                    if isinstance(obj, dict):
+                        if "complete" in obj:
+                            declared_complete = obj.get("complete")
+                        elif "coverage_status" in obj:
+                            declared_complete = obj.get("coverage_status") == "full"
                     if not self.chat and isinstance(obj, dict) and isinstance(obj.get("issues"), list):
                         self.raw_issues.extend(obj["issues"])
             return response, usage

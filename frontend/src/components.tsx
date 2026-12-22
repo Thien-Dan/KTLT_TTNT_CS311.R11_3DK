@@ -336,11 +336,13 @@ type MCPConfirmAction =
 function MCPConfirmDialog({
   action,
   busy,
+  error,
   onCancel,
   onConfirm,
 }: {
   action: MCPConfirmAction;
   busy: boolean;
+  error?: string;
   onCancel: () => void;
   onConfirm: (scope?: 'read' | 'read_write') => void;
 }) {
@@ -470,6 +472,8 @@ function MCPConfirmDialog({
             </p>
           </div>
         )}
+
+        {error && <Alert>{error}</Alert>}
 
         <div className="mcp-confirm-actions">
           <button type="button" className="button secondary" disabled={busy} onClick={onCancel}>
@@ -796,7 +800,11 @@ function MCPPermissionsManager({
         <MCPConfirmDialog
           action={confirmAction}
           busy={busy}
-          onCancel={() => setConfirmAction(null)}
+          error={error}
+          onCancel={() => {
+            setError('');
+            setConfirmAction(null);
+          }}
           onConfirm={(scope) => void applyConfirmedAction(scope)}
         />
       )}
@@ -955,7 +963,7 @@ export function MCPPanel({
 
           {tab === 'permissions' ? (
             <div className="mcp-permissions-tab">
-              {!connected && allowedRepos.length > 0 && (
+              {allowedRepos.length > 0 && (
                 <section className="mcp-policy-card" aria-label="Kho mã đã cấp phép MCP">
                   <div className="mcp-policy-head">
                     <h3>Kho mã đang trong allowlist ({allowedRepos.length})</h3>
@@ -1201,7 +1209,11 @@ export function MCPPanel({
         <MCPConfirmDialog
           action={confirmAction}
           busy={policyBusy}
-          onCancel={() => setConfirmAction(null)}
+          error={error}
+          onCancel={() => {
+            setError('');
+            setConfirmAction(null);
+          }}
           onConfirm={(scope) => void applyConfirmedAction(scope)}
         />
       )}

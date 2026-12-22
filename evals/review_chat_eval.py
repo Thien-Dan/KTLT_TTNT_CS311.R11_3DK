@@ -95,6 +95,7 @@ def run_case(case, mode, directory, config):
     transports = {r: ProbeTransport(cfg, mode, role=r) for r in counts}
     chat = ProbeTransport(cfg, mode, chat=True)
     rule = KnowledgeRetrieverTool().lookup("CWE-89")
+    zero_div_rule = KnowledgeRetrieverTool().lookup("CWE-369")
 
     def engine(role):
         def invoke(messages):
@@ -117,6 +118,28 @@ def run_case(case, mode, directory, config):
                             "citations": [
                                 {
                                     k: rule[k]
+                                    for k in (
+                                        "rule_id",
+                                        "standard",
+                                        "title",
+                                        "excerpt",
+                                        "url",
+                                    )
+                                }
+                            ],
+                        }
+                    ]
+                elif case["fixture"] == "metrics" and role == "perf" and zero_div_rule:
+                    issues = [
+                        {'category': 'other', 'confidence': 0.85,
+                            "file_path": path,
+                            "line_number": 3,
+                            "severity": "major",
+                            "description": "Phép chia total / count có thể gây ZeroDivisionError khi count bằng 0.",
+                            "suggested_fix": "Kiểm tra count == 0 trước khi chia.",
+                            "citations": [
+                                {
+                                    k: zero_div_rule[k]
                                     for k in (
                                         "rule_id",
                                         "standard",

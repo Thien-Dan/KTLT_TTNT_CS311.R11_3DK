@@ -83,15 +83,16 @@ class SnapshotSource:
         sha = self.target.get('head_sha', '')
         pinned = bool(self.client and re.fullmatch(r'[a-fA-F0-9]{40,64}', sha) and hasattr(self.client, 'get_tree'))
         if pinned:
-            if self.tree is None:
-                tree = self.client.get_tree(self.target['owner'], self.target['repo'], sha)
-                if inspect.isawaitable(tree):
-                    tree = asyncio.run(tree)
-                rows = tree.get('tree', [])
-                self.tree = {'paths': [r['path'] for r in rows[:5000] if r.get('type') == 'blob' and not _private_patch(r['path'])],
-                             'truncated': bool(tree.get('truncated')) or len(rows) > 5000}
-            paths = self.tree['paths']
-            truncated = self.tree['truncated']
+            with self._source_lock:
+                if self.tree is None:
+                    tree = self.client.get_tree(self.target['owner'], self.target['repo'], sha)
+                    if inspect.isawaitable(tree):
+                        tree = asyncio.run(tree)
+                    rows = tree.get('tree', [])
+                    self.tree = {'paths': [r['path'] for r in rows[:5000] if r.get('type') == 'blob' and not _private_patch(r['path'])],
+                                 'truncated': bool(tree.get('truncated')) or len(rows) > 5000}
+                paths = self.tree['paths']
+                truncated = self.tree['truncated']
         else:
             paths, truncated = list(self.index.blocks), True
         paths = sorted(path for path in paths if path.startswith(prefix))

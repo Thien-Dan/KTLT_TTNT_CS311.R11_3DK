@@ -248,6 +248,7 @@ export default function App() {
   }, [thread, refreshEpoch, refreshSessions, workspaceReady]);
   useEffect(() => {
     if (!thread || !workspaceReady || !view || view.status === 'draft') {
+      cursor.current = { thread: '', value: '' };
       setEvents([]);
       return;
     }
@@ -284,6 +285,8 @@ export default function App() {
     clearReview();
   }
   function clearReview() {
+    cursor.current = { thread: '', value: '' };
+    setEvents([]);
     setThread(null);
     setView(null);
 
@@ -446,6 +449,7 @@ export default function App() {
       pendingSend.current = job;
       await api.message(id, value, job.request, mode);
       pendingSend.current = null;
+      setMode('auto');
       setText('');
       setChatEpoch((v) => v + 1);
       setRefreshEpoch((v) => v + 1);
@@ -463,6 +467,9 @@ export default function App() {
   }
   function openThread(id: string) {
     if (busy) return;
+    cursor.current = { thread: '', value: '' };
+    setEvents([]);
+    setMode('auto');
     setThread(id);
     setView(null);
     setText('');
@@ -625,8 +632,8 @@ export default function App() {
           <div className="sidebar-tip sidebar-label">
             <Sparkles size={17} />
             <div>
-              <strong>Ba góc nhìn. Một quyết định.</strong>
-              <p>Bảo mật, Hiệu năng và Chất lượng mã cùng kiểm tra thay đổi của bạn.</p>
+              <strong>Bốn góc nhìn. Một quyết định.</strong>
+              <p>Bảo mật, Hiệu năng, Chất lượng mã và Kiểm thử cùng kiểm tra thay đổi của bạn.</p>
             </div>
           </div>
           <button
@@ -795,6 +802,10 @@ export default function App() {
                   <span>
                     <Code2 size={14} />
                     Chất lượng mã
+                  </span>
+                  <span>
+                    <Sparkles size={14} />
+                    Kiểm thử
                   </span>
                 </div>
                 <div className="welcome-actions">
@@ -1141,7 +1152,7 @@ export default function App() {
                 {
                   icon: GitBranch,
                   title: 'Kiểm tra bản thay đổi',
-                  text: 'Chọn thay đổi để đính kèm, rồi nhập câu hỏi của bạn. Gửi yêu cầu Review hoặc chọn Phân tích toàn bộ khi muốn chạy ba trợ lý.',
+                  text: 'Chọn thay đổi để đính kèm, rồi nhập câu hỏi của bạn. Gửi yêu cầu Review hoặc chọn Phân tích toàn bộ khi muốn chạy bốn trợ lý chuyên môn.',
                 },
                 {
                   icon: GitPullRequest,

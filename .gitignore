@@ -22,6 +22,9 @@ htmlcov/
 # Runtime logs & databases
 logs/
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
 *.sqlite
 *.sqlite3
 *.sqlite3-wal

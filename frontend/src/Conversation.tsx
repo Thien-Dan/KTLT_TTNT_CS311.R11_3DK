@@ -6,7 +6,7 @@ import { api } from './api';
 import type { ChatSnapshot, ChatTurn, Conversation, FindingEdit, Preview } from './api';
 import type { ReactNode } from 'react';
 import { Spinner } from './components';
-import { needsVietnamese } from './presentation';
+import { needsVietnamese, safeReference } from './presentation';
 
 export const activeTurn = (turn: ChatTurn) => ['queued', 'running'].includes(turn.status);
 
@@ -63,12 +63,23 @@ export function useConversation(
       clearTimeout(timer);
     };
   }, [thread, epoch]);
+  const loadingOlder = useRef(false);
   async function older() {
-    if (!thread || !history?.turns.length) return;
-    const data = await api.conversation(thread, undefined, history.turns[0].id);
-    setHistory((old) =>
-      old ? { ...old, turns: [...data.turns, ...old.turns], has_more: data.has_more } : data,
-    );
+    if (!thread || !history?.turns.length || loadingOlder.current) return;
+    const requestedThread = thread;
+    loadingOlder.current = true;
+    try {
+      const data = await api.conversation(requestedThread, undefined, history.turns[0].id);
+      if (requestedThread !== thread) return;
+      setHistory((old) => {
+        if (!old || old.snapshot.thread_id !== requestedThread) return old;
+        const existing = new Set(old.turns.map((t) => t.id));
+        const prepended = data.turns.filter((t) => !existing.has(t.id));
+        return { ...old, turns: [...prepended, ...old.turns], has_more: data.has_more };
+      });
+    } finally {
+      loadingOlder.current = false;
+    }
   }
   return { history, loading, older };
 }
@@ -211,15 +222,11 @@ export default function ConversationMessages({
                           ) : (
                             <p>{source.excerpt}</p>
                           )}
-                          {source.kind === 'standard' &&
-                            source.url &&
-                            /^https:\/\/(cwe\.mitre\.org|owasp\.org|cheatsheetseries\.owasp\.org|peps\.python\.org|docs\.python\.org|google\.github\.io)\//.test(
-                              source.url,
-                            ) && (
-                              <a href={source.url} target="_blank" rel="noreferrer">
-                                Đọc tiêu chuẩn gốc ↗
-                              </a>
-                            )}
+                          {source.kind === 'standard' && safeReference(source.url) && (
+                            <a href={source.url} target="_blank" rel="noreferrer">
+                              Đọc tiêu chuẩn gốc ↗
+                            </a>
+                          )}
                         </details>
                       ))}
                     </div>
@@ -241,7 +248,7 @@ export default function ConversationMessages({
                             <p>{edit.description}</p>
                             <pre>{edit.suggested_fix}</pre>
                             <button
-                              className="secondary-button"
+                              className="button secondary"
                               disabled={!editable || applied.includes(key)}
                               onClick={() => {
                                 apply(edit);

@@ -397,12 +397,13 @@ class ReActAnalyzer:
                                goal: str = 'all', pages: int = 1):
             """Pinned search. Request pages=6 for exhaustive work. Hits accumulate across pages. Check search_complete."""
             key = (redact(query).casefold(), redact(prefix))
-            search = open_searches.setdefault(key, {'query': key[0], 'prefix': key[1], 'next_offset': None, 'goal': goal})
-            if goal != 'example':
-                search['goal'] = goal
+            result = None
             for _ in range(pages):
                 budget.check()
                 result = source.review_search(query, prefix, offset, limit, goal)
+                search = open_searches.setdefault(key, {'query': key[0], 'prefix': key[1], 'next_offset': None, 'goal': goal})
+                if goal != 'example':
+                    search['goal'] = goal
                 logger.log_node('source_progress', 'end', unit_id=unit_id(state['diff']), details={
                     'goal': goal, 'offset': result['offset'], 'next': result['next_offset'],
                     'files': len(result['searched_files']), 'hits': len(result['pages']),
@@ -411,10 +412,11 @@ class ReActAnalyzer:
                 if (offset is None or result.get('replayed') or result['matches_omitted']
                         or (goal == 'example' and result['pages'])):
                     break
-            if result['search_complete']:
-                open_searches.pop(key)
-            else:
-                open_searches[key]['next_offset'] = result['next_offset']
+            if result is not None:
+                if result['search_complete']:
+                    open_searches.pop(key, None)
+                else:
+                    open_searches[key]['next_offset'] = result['next_offset']
             return source_result(result)
 
         dispatcher.register(name="git_diff_extractor", func=read_diff)
@@ -1250,7 +1252,8 @@ def build_review_graph(
         path = state['files'][index]['file_path']
         old_unit = next((u for u in state.get('file_coverage', {}).get(path, {}).get('units', [])
                          if u['unit_id'] == uid), {})
-        scan_coverage = {role: data for role, data in old_unit.get('roles', {}).items() if role == 'scan'}
+        old_roles = dict(old_unit.get('roles', {}))
+        scan_coverage = {role: data for role, data in old_roles.items() if role == 'scan'}
         local_state['_previous_unit_cost'] = old_unit
         local_state['_planned_questions'] = state.get('impact_plan', {}).get('work_by_unit', {}).get(uid, [])
         if state.get('reconciling'):
@@ -1272,12 +1275,13 @@ def build_review_graph(
         try:
             result = analyzer(local_state)
         except AnalysisFailure as exc:
+            preserved_roles = dict(old_roles)
             usage = TokenUsage.model_validate(state.get("token_usage", {}))
             usage.add(exc.token_usage.prompt_tokens, exc.token_usage.completion_tokens)
             if exc.code == 'review_budget_exceeded':
                 update = record_unit(state, path=state['files'][index]['file_path'], diff=state['file_diffs'][index],
                     complete=False, missing_context=[*old_unit.get('missing_context', []), str(exc)],
-                    execution='completed' if scan_coverage else 'failed', roles=scan_coverage,
+                    execution='completed' if preserved_roles else 'failed', roles=preserved_roles,
                     token_usage=exc.token_usage.model_dump(), model_calls=getattr(exc, 'model_calls', 0),
                     processing_ms=getattr(exc, 'processing_ms', 0))
                 update.update(token_usage=usage.model_dump(),
@@ -1288,11 +1292,12 @@ def build_review_graph(
                 'prompt_budget_exceeded','invalid_review_output','analysis_guardrail','specialist_failed','scan_protocol_failed'
             }:
                 if exc.code == 'scan_protocol_failed':
-                    scan_coverage = {'scan': {'execution_status': 'failed', 'coverage_status': 'partial',
-                                             'error_code': exc.code, 'checked_scope': [], 'missing_context': [str(exc)]}}
+                    preserved_roles['scan'] = {'execution_status': 'failed', 'coverage_status': 'partial',
+                                               'error_code': exc.code, 'checked_scope': [], 'missing_context': [str(exc)]}
                 return {**record_unit(state, path=state['files'][index]['file_path'], diff=state['file_diffs'][index],
                                      complete=False, missing_context=[*old_unit.get('missing_context', []), str(exc)],
-                                     execution='completed' if scan_coverage else 'failed', roles=scan_coverage,
+                                     execution='completed' if (preserved_roles and any(r.get('execution_status') == 'completed' for r in preserved_roles.values())) else 'failed',
+                                     roles=preserved_roles,
                                      token_usage=exc.token_usage.model_dump(), model_calls=getattr(exc, 'model_calls', 0),
                                      processing_ms=getattr(exc, 'processing_ms', (time.monotonic()-started)*1000)),
                         'status':'skipped','analysis_complete':False,'file_index':index+1,'token_usage':usage.model_dump(),
@@ -1302,7 +1307,9 @@ def build_review_graph(
                         'reason':f'Phân tích tệp chưa hoàn tất: {exc}', 'unit_id': unit_id(state['file_diffs'][index])}]}
             return {"status": "failed", "analysis_complete": False, "token_usage": usage.model_dump(),
                     **record_unit(state, path=state['files'][index]['file_path'], diff=state['file_diffs'][index],
-                        complete=False, missing_context=[str(exc)], execution='failed', token_usage=exc.token_usage.model_dump(),
+                        complete=False, missing_context=[str(exc)],
+                        execution='completed' if preserved_roles else 'failed', roles=preserved_roles,
+                        token_usage=exc.token_usage.model_dump(),
                         model_calls=getattr(exc, 'model_calls', 0), processing_ms=getattr(exc, 'processing_ms', (time.monotonic()-started)*1000)),
                     'model_call_count': state.get('model_call_count', 0) + getattr(exc, 'model_calls', 0),
                     'analysis_runtime_ms': state.get('analysis_runtime_ms', 0) + getattr(exc, 'processing_ms', (time.monotonic()-started)*1000),
@@ -1314,13 +1321,20 @@ def build_review_graph(
             # file: fail once instead of multiplying calls across the commit.
             spent = getattr(exc, 'token_usage', TokenUsage())
             usage = TokenUsage.model_validate(state.get('token_usage', {}))
+            usage.add(previous_usage.get('prompt_tokens', 0), previous_usage.get('completion_tokens', 0))
             if isinstance(spent, TokenUsage):
                 usage.add(spent.prompt_tokens, spent.completion_tokens)
+            restored_calls = state.get('model_call_count', 0) + old_unit.get('model_calls', 0) + getattr(exc, 'model_calls', 0)
+            restored_ms = state.get('analysis_runtime_ms', 0) + old_unit.get('processing_ms', 0) + getattr(exc, 'processing_ms', (time.monotonic()-started)*1000)
             return {"status": "failed", "analysis_complete": False,
                     'token_usage': usage.model_dump(),
-                    'model_call_count': state.get('model_call_count', 0) + getattr(exc, 'model_calls', 0),
+                    'model_call_count': restored_calls,
+                    'analysis_runtime_ms': restored_ms,
                     **record_unit(state, path=state['files'][index]['file_path'], diff=state['file_diffs'][index],
-                        complete=False, missing_context=['Phân tích bị dừng do lỗi cấu hình hoặc thực thi.'], execution='failed'),
+                        complete=False, missing_context=['Phân tích bị dừng do lỗi cấu hình hoặc thực thi.'],
+                        execution='completed' if old_roles else 'failed', roles=old_roles,
+                        token_usage=previous_usage, model_calls=old_unit.get('model_calls', 0),
+                        processing_ms=old_unit.get('processing_ms', 0)),
                     "error": f"Analysis failed ({type(exc).__name__}); check configuration and structured output."}
         issues = sorted((_normalize_issue(i) for i in result.issues),
                         key=lambda i: SEVERITY_ORDER.get(i.severity, 3))
@@ -1651,8 +1665,6 @@ def checked_human_issues(state, decision, analyzer):
         issue = ReviewIssue.model_validate(item)
         if issue.confidence is None:
             raise ValueError('Phát hiện được duyệt cần confidence trong khoảng 0–1.')
-        if issue.confidence is None:
-            raise ValueError('Phát hiện được duyệt cần confidence trong khoảng 0–1.')
         if decision.issues is not None:
             patch = snapshots.get(issue.file_path)
             anchored, _ = anchor_finding(issue, patch or '', issue.file_path)
@@ -1730,7 +1742,8 @@ def render_report(state: ReviewGraphState, verdict: str) -> str:
         for n, issue in enumerate(issues[:MAX_INLINE_FINDINGS], 1):
             cells = [str(n), issue.get("file_path") or "-", str(issue.get("line_number") or "-"),
                      SEVERITIES.get(issue.get("severity"), 'Tham khảo'),
-                     str(issue.get('confidence')) if issue.get('confidence') is not None else 'Chưa có', 'Nhận xét mã nguồn',
+                     str(issue.get('confidence')) if issue.get('confidence') is not None else 'Chưa có',
+                     issue.get("category") or 'Nhận xét mã nguồn',
                      issue.get("description", ""), issue.get("suggested_fix") or "-",
                      REVIEW_STATUSES.get(issue.get("review_status", 'proposed'), 'Đề xuất')]
             lines.append("| " + " | ".join(_cell(c) for c in cells) + " |")
@@ -1797,7 +1810,7 @@ class ReviewWorkflow:
         self.checkpointer = checkpointer if checkpointer is not None else get_sqlite_checkpointer()
         self.graph = build_review_graph(analyzer=self.analyzer, compressor=compressor, retriever=engine,
                                         checkpointer=self.checkpointer, repo_root=repo_root, publisher=publisher,
-                                        pause_requested=self._pause_requested, trace_dir=config.log_dir if config else None,
+                                        pause_requested=self._pause_requested, trace_dir=self.config.log_dir,
                                         config=self.config, github_client=github_client)
 
     def _pause_requested(self, state):

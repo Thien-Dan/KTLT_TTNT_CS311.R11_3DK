@@ -49,10 +49,13 @@ def write_json(path, data):
 
 def source_manifest():
     paths = []
-    for folder in ("agent", "app", "rag", "tools", "mcp", "github_integration", "pr_tools", "backend"):
+    for folder in ("agent", "app", "rag", "tools", "github_integration", "pr_tools", "backend"):
         paths.extend((ROOT / folder).rglob("*.py"))
+    if (ROOT / "skills").exists():
+        paths.extend((ROOT / "skills").rglob("*.py"))
+        paths.extend((ROOT / "skills").rglob("*.md"))
     paths.extend((ROOT / "evals").glob("phase3*.py"))
-    hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
+    hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
     return {"files": hashes, "sha256": hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()}
 
 
@@ -384,6 +387,8 @@ def main(argv=None):
             parser.error("Không tìm thấy ca trong suite đã chọn")
     config = replace(AgentConfig(), console_log=False)
     if args.mode == "live":
+        if not config.api_key or config.api_key.startswith(("your_", "sk-your")):
+            raise SystemExit("Live mode requires a valid DEEPSEEK_API_KEY in the environment.")
         config.validate()
     args.output.mkdir(parents=True, exist_ok=True)
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]

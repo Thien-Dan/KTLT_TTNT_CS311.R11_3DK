@@ -20,7 +20,7 @@ class GitHubMCPClient:
     """Async client interacting with GitHub PRs, comments, and files."""
 
     def __init__(self, token: str | None = None, base_url: str = "https://api.github.com") -> None:
-        self.token = token or os.getenv("GITHUB_TOKEN", "")
+        self.token = os.getenv("GITHUB_TOKEN", "") if token is None else token
         self.base_url = base_url.rstrip("/")
         self.headers = {
             "Accept": "application/vnd.github+json",

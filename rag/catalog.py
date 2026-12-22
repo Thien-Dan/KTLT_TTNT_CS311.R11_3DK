@@ -31,13 +31,14 @@ def validate_source_url(value: str) -> str:
 
 def rule_applies(rule: dict, file_path: str) -> bool:
     """Apply declared metadata; exceptions remain part of the rule for the reviewer."""
+    normalized = file_path.replace("\\", "/")
     languages = rule.get('languages', ['any'])
-    suffix = Path(file_path).suffix.lower()
+    suffix = Path(normalized).suffix.lower()
     language = 'python' if suffix == '.py' else 'typescript' if suffix in {'.ts', '.tsx', '.mts', '.cts'} else suffix.lstrip('.')
     if 'any' not in languages and language not in languages:
         return False
     return not rule.get('paths') or any(
-        fnmatchcase(file_path, pattern) or (pattern.startswith('**/') and fnmatchcase(file_path, pattern[3:]))
+        fnmatchcase(normalized, pattern) or (pattern.startswith('**/') and fnmatchcase(normalized, pattern[3:]))
         for pattern in rule['paths'])
 
 

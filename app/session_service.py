@@ -244,6 +244,7 @@ class ReviewSessionService:
             job.future = self._executor.submit(process)
             job.future.add_done_callback(release_activity)
         except RuntimeError:
+            self._jobs.pop(thread_id, None)
             release_activity(None)
             raise
 
@@ -440,6 +441,7 @@ class ReviewSessionService:
             if costs.exists():
                 SpecialistCache(costs).delete_thread(thread_id)
             paths=list(self._trace_paths(thread_id).values())
+            paths.append(Path(self.config.log_dir)/f'graph_{thread_id}_scan.jsonl')
             paths.extend(Path(self.config.log_dir)/f'chat_{thread_id}_{row["id"]}.jsonl' for row in turns)
             for path in paths:
                 try:

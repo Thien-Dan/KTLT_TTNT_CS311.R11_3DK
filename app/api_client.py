@@ -16,8 +16,20 @@ class ReviewAPI:
         url = urlparse(self.base_url)
         if url.scheme not in {"http", "https"} or not url.netloc or url.username or url.password or url.query or url.fragment:
             raise ValueError("Backend URL phải là HTTP(S) URL, không chứa credentials/query.")
+        self._owns_client = client is None
         self.client = client or httpx.Client(base_url=self.base_url, timeout=httpx.Timeout(65.0, connect=5.0))
         self.workspace_key = None
+
+    def close(self) -> None:
+        if self._owns_client:
+            self.client.close()
+            self._owns_client = False
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        self.close()
 
     def headers(self):
         return {"X-Review-Session": self.workspace_key} if self.workspace_key else {}

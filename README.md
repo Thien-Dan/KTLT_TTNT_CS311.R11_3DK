@@ -1,6 +1,6 @@
 # Reviewdesk · Code Review Agent
 
-**SE373 · Nhóm 52 · Đề tài 02** · [Báo cáo kỹ thuật](docs/BAO_CAO.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Hồ sơ nộp](docs/README.md) · [Trace mẫu](docs/sample_traces/)
+**SE373 · Nhóm 52 · Đề tài 02** · [Bộ đánh giá](evals/README.md) · [Kho tri thức](knowledge_base/README.md) · [Quy ước nhóm](knowledge/CONVENTIONS.md) · [Kiểm thử](tests/README.md)
 
 Reviewdesk nhận bản vá hoặc pull request GitHub, tìm lỗi và đưa ra nhận xét theo từng dòng. Người duyệt có thể hỏi lại về bằng chứng, chỉnh sửa hoặc loại bỏ từng nhận xét. Mặc định, kết quả được lưu nội bộ. Để đăng lên GitHub, người duyệt phải chọn công bố và xác nhận trên đúng phiên bản PR đã phân tích.
 
@@ -53,9 +53,7 @@ Mở [Reviewdesk](http://127.0.0.1:5173) hoặc địa chỉ Vite in trên termi
 1. Mở lượt kiểm tra mới và đính kèm [bản vá PR01](evals/prs/PR01/change.patch). Chỉ gửi tệp `change.patch`.
 2. Gửi yêu cầu “Review thay đổi này”. Việc đính kèm tệp riêng lẻ chưa khởi chạy phân tích.
 3. Xem vị trí, bằng chứng và độ phủ. Khi thiếu ngữ cảnh, bản vá rời có thể cho kết quả khác với PR có nguồn ghim.
-4. Duyệt các nhận xét và lưu nội bộ. Với phiên bị gián đoạn, xem [các cách tiếp tục](docs/ARCHITECTURE.md#6-lưu-trạng-thái-kiểm-soát-chi-phí-và-phục-hồi).
-
-Để xem luồng mẫu mà không gọi model, mở [trace của sáu UC](docs/sample_traces/README.md).
+4. Duyệt các nhận xét và lưu nội bộ. Với phiên bị gián đoạn, có thể dùng chức năng tạm dừng / tiếp tục hoặc thử lại phần thiếu từ checkpoint SQLite ([agent/workflow.py](agent/workflow.py)).
 
 ## 3. Repository mục tiêu và quyền GitHub
 
@@ -82,7 +80,7 @@ Nếu chỉ xem PR, dùng Pull requests ở mức Read và bỏ quyền ghi tr�
 | `PR_TOOLS_ENABLED` | `false` | Bật MCP khi đã đặt `PR_TOOLS_REPOSITORIES`, ví dụ `Thien-Dan/fastapi-ecommerce-api-demo` |
 | `AGENT_APPROVAL_TIMEOUT_SECONDS` | `86400` | Thời hạn chờ duyệt |
 
-Khởi động lại backend sau khi đổi cấu hình. Xem [hướng dẫn MCP](docs/UC09_PR_TOOLS.md) để cấu hình quyền, nhật ký và client stdio. Dữ liệu phiên nằm trong `logs/`. Không đưa cơ sở dữ liệu phiên thật vào gói nộp.
+Khởi động lại backend sau khi đổi cấu hình. Xem [pr_tools/](pr_tools/) và [scripts/demo_external_mcp_client.py](scripts/demo_external_mcp_client.py) để cấu hình quyền, nhật ký và client stdio. Dữ liệu phiên nằm trong `logs/`. Không đưa cơ sở dữ liệu phiên thật vào gói nộp.
 
 ## 5. Đánh giá và tái lập
 
@@ -96,9 +94,9 @@ python -m evals.acceptance --output logs/evals/acceptance-01
 python -m evals.run --all --mode mock --output logs/evals/mock-01
 ```
 
-Chế độ mock kiểm tra luồng xử lý bằng phản hồi giả lập. Xem [kết quả và phương pháp đo](docs/BAO_CAO_KY_THUAT_CHI_TIET.md) để phân biệt nghiệm thu offline và đánh giá model thật. Các lệnh dựng PR và chấm lại nằm trong [hướng dẫn eval](evals/README.md#cách-chạy).
+Chế độ mock kiểm tra luồng xử lý bằng phản hồi giả lập. Các lệnh dựng PR và chấm lại nằm trong [hướng dẫn eval](evals/README.md).
 
-Để thử công cụ đọc diff và tìm mã nguồn, chạy `python -m examples.demo_review_tools` từ thư mục gốc. Các ví dụ [Streamlit](examples/phase2/README.md) và [kiểm thử](tests/README.md) dùng `requirements-dev.txt`.
+Để thử công cụ đọc diff và tìm mã nguồn, chạy `python -m examples.demo_review_tools` từ thư mục gốc. Các ví dụ [Phase 2](examples/phase2/README.md) và [kiểm thử](tests/README.md) dùng `requirements-dev.txt`.
 
 ## 6. Bản đồ mã nguồn
 
@@ -109,4 +107,3 @@ Chế độ mock kiểm tra luồng xử lý bằng phản hồi giả lập. Xe
 | [skills](skills/) và [rag](rag/) | Chỉ dẫn review và truy xuất từ [quy ước nhóm](knowledge/) cùng [catalog](knowledge_base/) |
 | [github_integration](github_integration/) và [pr_tools](pr_tools/) | GitHub REST, publisher và MCP server |
 | [evals](evals/) và [tests](tests/) | Dữ liệu, bộ chấm, kiểm thử và nghiệm thu |
-| [docs](docs/) | Báo cáo, sơ đồ, kịch bản demo và bằng chứng theo [mục 7 của đề tài](docs/2026-10-06_de_tai_02_code_review_agent.md#7-sản-phẩm-nộp) |

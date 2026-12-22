@@ -299,18 +299,13 @@ class MultiAgentOrchestrator:
                             shared_evidence[eid] = {'citation_id': eid, 'kind': 'diff', 'file_path': issue['file_path'],
                                 'lines': [{'new_line' if side == 'NEW' else 'old_line': number, 'text': text}]}
 
-        def review(role):
-            assigned = [scheduled[role]] if scheduled[role] else []
+        def review(role, assigned_item, slot):
+            assigned = [assigned_item] if assigned_item else []
             references = {k: v for k, v in known.items() if REVIEWER_FOR_CATEGORY.get(v['category']) == role}
             references = dict(list(references.items())[-6:])
             dispute = assigned[0].get('disputed') if assigned else None
             if dispute in known:
                 references[dispute] = known[dispute]
-            slot = role + ':' + hashlib.sha256(json.dumps(assigned, sort_keys=True).encode()).hexdigest()[:16]
-            prior = previous.get('roles', {}).get(role, {})
-            if not assigned and prior.get('coverage_status') == 'full':
-                slot = prior.get('cache_slot', slot)
-            slots[role] = slot
             cached = self.cache.get(key, slot)
             if cached and all(not d.get('finding_id') or d['finding_id'] in references for d in cached.get('work_decisions', [])):
                 return AnalysisResult.model_validate(cached)
@@ -385,8 +380,15 @@ class MultiAgentOrchestrator:
                         identity = (role, current.get('task_id'), tuple(current.get('evidence_ids', [])), cursors, tuple(answers))
                         if identity in dispatched:
                             continue
-                        scheduled[role] = dict(current, answers=answers) if answers else current
-                        jobs[role] = executor.submit(review, role)
+                        assigned_item = dict(current, answers=answers) if answers else current
+                        scheduled[role] = assigned_item
+                        assigned_list = [assigned_item] if assigned_item else []
+                        slot = role + ':' + hashlib.sha256(json.dumps(assigned_list, sort_keys=True).encode()).hexdigest()[:16]
+                        prior = previous.get('roles', {}).get(role, {})
+                        if not assigned_list and prior.get('coverage_status') == 'full':
+                            slot = prior.get('cache_slot', slot)
+                        slots[role] = slot
+                        jobs[role] = executor.submit(review, role, assigned_item, slot)
                         dispatched.add(identity)
                         break
                 if not jobs:
@@ -543,8 +545,10 @@ class MultiAgentOrchestrator:
             workflow = ReviewWorkflow(
                 analyzer=specialist,
                 checkpointer=saver,
+                config=self.config,
                 repo_root=self.repo_root,
                 retriever=retriever,
+                github_client=self.github_client,
             )
             sub_thread_id = f"{parent_id}_{role}"
             res = workflow.start(diff, thread_id=sub_thread_id, require_human_review=False)

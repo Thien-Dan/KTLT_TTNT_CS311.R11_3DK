@@ -107,10 +107,12 @@ class ObservedLLM:
         action = ReActParser.parse(response)
         if action.is_final or not action.tool_name:
             found = False
-            for block in re.findall(r"```(?:json)?\s*(.*?)```", action.final_answer or response, re.DOTALL):
+            candidate_text = action.final_answer or response
+            candidates = [candidate_text, *re.findall(r"```(?:json)?\s*(.*?)```", candidate_text, re.DOTALL)]
+            for block in candidates:
                 try:
                     data = json.loads(block)
-                except json.JSONDecodeError:
+                except (json.JSONDecodeError, TypeError):
                     continue
                 if isinstance(data, dict) and isinstance(data.get("issues"), list):
                     self.raw_issues.extend(data["issues"])

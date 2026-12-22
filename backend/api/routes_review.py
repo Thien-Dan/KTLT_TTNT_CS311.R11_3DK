@@ -6,7 +6,8 @@ import hashlib
 import json
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+import httpx
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
@@ -34,6 +35,7 @@ _EVENT_TYPE_MAP: dict[str, str] = {
     "final_answer": "final_answer",
     "error": "error",
     "node": "node",
+    "arbitration": "arbitration",
 }
 
 
@@ -220,10 +222,14 @@ async def start_review(
             diff_text, github_pr = await fetch_pr_snapshot(
                 owner, repo, number, github)
             review_source = {"kind": "pr", "label": payload.pr_url}
+        except ValueError as exc:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+        except httpx.HTTPError as exc:
+            raise github_error(exc) from exc
         except Exception as exc:
             raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Không thể tải diff từ GitHub: {exc}",
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Không thể tải diff từ GitHub. Thử lại sau.",
             ) from exc
 
     try:
@@ -253,7 +259,7 @@ async def start_review(
 )
 def list_reviews(
     svc: SessionDependency,
-    limit: int = 50,
+    limit: int = Query(default=50, ge=1, le=200),
 ) -> list[SessionSummary]:
     sessions = svc.list_sessions(limit=limit)
     return [
@@ -360,6 +366,10 @@ def submit_decision(
             verdict=updated_view.verdict,
             report=updated_view.report,
         )
+    except ConnectionError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
+    except httpx.HTTPError as exc:
+        raise github_error(exc) from exc
     except ValueError as exc:
         detail = str(exc)
         if "không tìm thấy" in detail.lower():
@@ -490,9 +500,11 @@ async def stream_trace(
         heartbeat_ticks = 0
         heartbeat_every = max(1, int(15 / poll_interval))
 
-        def drain():
+        async def drain():
             nonlocal positions
-            for record, cursor in svc.get_trace_since(thread_id, positions):
+            rows = await asyncio.to_thread(svc.get_trace_since, thread_id, dict(positions))
+            events = []
+            for record, cursor in rows:
                 positions = cursor
                 raw_type = record.get("type", "step")
                 sse_event = _EVENT_TYPE_MAP.get(raw_type, "step")
@@ -503,20 +515,21 @@ async def stream_trace(
                 if role is not None and record_role is not None and record_role != role:
                     continue
                 enriched = {**record, "event_label": sse_event, "agent_role": record_role}
-                yield {"event": sse_event, "id": _cursor_id(positions),
-                       "data": json.dumps(enriched, ensure_ascii=False)}
+                events.append({"event": sse_event, "id": _cursor_id(positions),
+                               "data": json.dumps(enriched, ensure_ascii=False)})
+            return events
 
         while True:
             try:
-                for event in drain():
+                for event in await drain():
                     yield event
 
                 try:
-                    session = svc.get_session(thread_id)
+                    session = await asyncio.to_thread(svc.get_session, thread_id)
                     if session.status in _TERMINAL_STATUSES:
                         # Work may have finished between the first read and
                         # status lookup. Drain final writes before terminating.
-                        for event in drain():
+                        for event in await drain():
                             yield event
                         yield {
                             "event": "status",
