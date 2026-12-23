@@ -44,7 +44,8 @@ def build_system_prompt(tools_schema: str, skill: Any | None = None) -> str:
               else SYSTEM_PROMPT_TEMPLATE.format(tools_schema=tools_schema))
     return prompt + ('\n\nTRANSPORT CONTRACT: Output exactly one JSON object without Markdown fences or surrounding prose. '
                      'Use {"thought":"brief note","action":"tool_name","action_input":{...}} for a tool, '
-                     'or {"final_answer":{...}} for the final domain schema. Never output both action and final_answer.')
+                     'or {"thought":"concise line-by-line analysis of the changed lines","final_answer":{...}} for the final domain schema. '
+                     'Never output both action and final_answer.')
 
 
 def build_step_prompt(

@@ -42,6 +42,7 @@ class AgentConfig:
     # "enabled" or "disabled". Thinking counts towards max_tokens and ignores temperature.
     thinking: str = field(default_factory=lambda: _env_str("DEEPSEEK_THINKING", "disabled"))
     impact_planner: bool = field(default_factory=lambda: _env_bool("AGENT_IMPACT_PLANNER", False))
+    adaptive_routing: bool = field(default_factory=lambda: _env_bool("AGENT_ADAPTIVE_ROUTING", False))
     max_iterations: int = field(default_factory=lambda: _env_int("AGENT_MAX_ITERATIONS", 6))
     temperature: float = field(default_factory=lambda: _env_float("AGENT_TEMPERATURE", 0.2))
     timeout_seconds: int = field(default_factory=lambda: _env_int("AGENT_TIMEOUT_SECONDS", 60))

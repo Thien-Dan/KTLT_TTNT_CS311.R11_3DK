@@ -420,12 +420,13 @@ class ReActAnalyzer:
             return source_result(result)
 
         dispatcher.register(name="git_diff_extractor", func=read_diff)
-        dispatcher.register(func=codebase_search)
-        dispatcher.register(func=read_source)
-        dispatcher.register(func=lookup_definition)
-        dispatcher.register(func=list_source_files, args_schema=SourceListArgs)
-        dispatcher.register(func=search_source, args_schema=SourceSearchArgs)
-        dispatcher.register(func=search_source_tree, args_schema=SourceTreeSearchArgs)
+        if not (self.config.adaptive_routing and not source.target.get('head_sha')):
+            dispatcher.register(func=codebase_search)
+            dispatcher.register(func=read_source)
+            dispatcher.register(func=lookup_definition)
+            dispatcher.register(func=list_source_files, args_schema=SourceListArgs)
+            dispatcher.register(func=search_source, args_schema=SourceSearchArgs)
+            dispatcher.register(func=search_source_tree, args_schema=SourceTreeSearchArgs)
         focus = set(getattr(self, "focus_rule_ids", []))
         retrieved = []
 
@@ -787,6 +788,13 @@ class ReActAnalyzer:
             )
         elif focus:
             task += f' Assigned scope: {self.role}.'
+            if getattr(self, 'role', None) in {'perf', 'security'}:
+                task += (
+                    ' Before emitting final_answer, explicitly analyze each changed hunk in "thought": '
+                    'check for typos or wrong attribute/variable names, type or comparison mismatches, '
+                    'logic/condition/boundary errors, regressions against the PR goal, and security or resource bugs. '
+                    'Report every concrete defect introduced by the changed lines (use citations=[] when no catalog rule applies).'
+                )
         else:
             task += (
                 ' PRECISION FIRST: Report only concrete, demonstrable defects introduced by the changed lines '
@@ -807,12 +815,13 @@ class ReActAnalyzer:
                          if r['content_kind'] == 'project_rule' and rule_applies(r, state['files'][0]['file_path'])}
             task += ('\nCheck each applicable rule including public API contracts and exceptions. Retrieve relevant IDs absent from standards via knowledge_retriever '
                      'before citing. Check exceptions. Titles alone are not evidence.\n' + json.dumps(directory, ensure_ascii=False))
-        if getattr(self, 'role', None) == 'test':
-            task += ('\nChanged paths across units (untrusted, first 40). Inspect related tests with read_source '
-                     'before claiming missing coverage.\n' + redact(json.dumps(list(state.get('snapshot_diffs', {}))[:40]))[:3000])
+        if getattr(self, 'role', None) in {'test', 'perf', 'security'}:
+            if getattr(self, 'role', None) == 'test':
+                task += ('\nChanged paths across units (untrusted, first 40). Inspect related tests with read_source '
+                         'before claiming missing coverage.\n' + redact(json.dumps(list(state.get('snapshot_diffs', {}))[:40]))[:3000])
             related_changes = (numbered_patch(diff) for path, diff in state.get('snapshot_diffs', {}).items()
                                if path != state['files'][0]['file_path'])
-            remaining = 4000
+            remaining = 4000 if getattr(self, 'role', None) == 'test' else 3000
             for patch in related_changes:
                 if remaining <= 0:
                     break

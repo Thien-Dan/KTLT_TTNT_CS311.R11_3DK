@@ -44,6 +44,64 @@ SPECIALIST_CLASSES = {
 }
 
 
+def _adaptive_role_plan(path: str, diff: str, *, has_pinned_tree: bool, retriever: Any,
+                        roles: tuple[str, ...], pending_roles: set[str]) -> tuple[tuple[str, ...], dict[str, str]]:
+    """Deterministically prune specialists that cannot add signal on this unit (0 LLM tokens)."""
+    import re as _re
+    from rag.catalog import rule_applies
+
+    low_path = path.replace("\\", "/").lower()
+    is_doc = low_path.endswith((".rst", ".md", ".txt", ".adoc"))
+    is_test = ("/tests/" in f"/{low_path}" or low_path.startswith("tests/")
+               or low_path.rsplit("/", 1)[-1].startswith("test_")
+               or low_path.endswith("_test.py"))
+    added_lines = "\n".join(line[1:] for line in diff.splitlines() if line.startswith("+") and not line.startswith("+++"))
+
+    skipped: dict[str, str] = {}
+    active: list[str] = []
+    for role in roles:
+        if role in pending_roles:
+            active.append(role)
+            continue
+        if is_doc:
+            skipped[role] = "Tệp tài liệu; chỉ dùng làm ngữ cảnh anh em cho tệp mã nguồn."
+            continue
+        if role == "test" and not has_pinned_tree and not is_test:
+            skipped[role] = "Chế độ diff rời không có cây test repository."
+            continue
+        if role == "style":
+            has_conv = any(
+                r.get("content_kind") == "project_rule" and rule_applies(r, path)
+                for r in getattr(retriever, "rules", [])
+            )
+            has_style_signal = bool(
+                low_path.endswith((".ts", ".tsx"))
+                or _re.search(r"except\s*:|=\s*\[\s*\]|=\s*\{\s*\}", added_lines)
+            )
+            if not has_conv and not has_style_signal:
+                skipped[role] = "Không có quy ước CONV-* khớp tệp hoặc dấu hiệu vi phạm style."
+                continue
+        if role == "security":
+            has_sec_signal = (
+                requires_security_followup(path, diff)
+                or bool(_re.search(
+                    r"\b(sql|select\b|insert\b|update\b|delete\b|execute|cursor|token|secret|password|passwd|api_key|"
+                    r"auth|jwt|cookie|session|eval|exec|subprocess|popen|shell|pickle|yaml\.load|http|https|url|"
+                    r"request|chmod|system|hashlib|md5|sha1|hmac|ssl|verify|open\(|path|tarfile|zipfile)\b",
+                    added_lines,
+                    _re.IGNORECASE,
+                ))
+            )
+            if is_test and not has_sec_signal:
+                skipped[role] = "Tệp test không có tín hiệu bảo mật trong các dòng thay đổi."
+                continue
+            if not has_sec_signal:
+                skipped[role] = "Không phát hiện bề mặt tấn công hay tín hiệu bảo mật trong các dòng thay đổi."
+                continue
+        active.append(role)
+    return tuple(active), skipped
+
+
 class MultiAgentOrchestrator:
     """Coordinates specialist agents running with independent checkpoints, followed by Arbiter deduplication."""
 
@@ -263,6 +321,18 @@ class MultiAgentOrchestrator:
                 for i in scan.get('candidates', [])
             ]
             review_notes = '\n'.join([*candidates[:3], *notes])[:1400]
+
+        skipped_roles: dict[str, str] = {}
+        if self.config.adaptive_routing and state.get('review_pass') != 'deep':
+            pending_roles = {item['reviewer'] for item in work.values() if item['status'] == 'pending'}
+            roles, skipped_roles = _adaptive_role_plan(
+                state['files'][0]['file_path'],
+                state['diff'],
+                has_pinned_tree=bool(source.target.get('head_sha')),
+                retriever=retriever,
+                roles=roles,
+                pending_roles=pending_roles,
+            )
 
         slots = {}
         registry = self.cache.get(key, 'finding_registry') or {}
@@ -520,6 +590,10 @@ class MultiAgentOrchestrator:
                        'missing_context':[str(failures[role]) if isinstance(failures[role], AnalysisFailure)
                                           else 'Specialist chưa tạo được kết quả hợp lệ.']}
                 for role in failures} | {
+                role: {'execution_status': 'completed', 'coverage_status': 'not_applicable',
+                       'scope_reason': reason, 'work': [], 'missing_context': [],
+                       'out_of_scope': [], 'checked_scope': [role]}
+                for role, reason in skipped_roles.items()} | {
                 role: {'execution_status': 'deferred', 'coverage_status': 'partial',
                        'work': [item for item in pending_work if item['reviewer'] == role],
                        'missing_context': [item['question'] for item in pending_work if item['reviewer'] == role]}
