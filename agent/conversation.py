@@ -624,8 +624,8 @@ class ConversationAgent:
         context['history_omitted_count_in_recent_window'] = len(history) - len(conversation)
         # A reference to an old business rule should not depend on the model
         # spending its limited tool steps paging backwards through every turn.
-        if self.history_search:
-            context['relevant_history'] = search_previous_turns(question[:160], 1)
+        if self.history_search and question.strip():
+            context['relevant_history'] = search_previous_turns(question.strip()[:160], 1)
 
         def validate(text):
             parsed = ConversationAnswer.model_validate(load_json(text))
@@ -723,6 +723,8 @@ class ConversationAgent:
         except ConversationCancelled:
             raise
         except Exception as exc:
+            if cancelled() or (isinstance(exc, AnalysisFailure) and exc.code == "cancelled"):
+                raise ConversationCancelled(spent) from exc
             raise AnalysisFailure(
                 "conversation_failed",
                 "Chưa trả lời được câu hỏi. Kiểm tra kết nối mô hình hoặc thử câu hỏi cụ thể hơn.",

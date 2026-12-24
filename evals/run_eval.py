@@ -105,9 +105,13 @@ def evaluate_result(case: dict[str, Any], state: AgentState) -> tuple[bool, str]
 
     if not has_defects:
         # Happy path: should not flag critical vulnerabilities
+        import re as _re
+        sentences = _re.split(r"[.!?\n]+", answer)
         for forbidden in expected.get("forbidden_findings", []):
-            if forbidden.lower() in answer and "no " not in answer:
-                return False, f"False positive detected: mentioned forbidden keyword '{forbidden}'"
+            needle = forbidden.lower()
+            for sentence in sentences:
+                if needle in sentence and not _re.search(r"\b(no|not|without|zero|none|free of)\b", sentence):
+                    return False, f"False positive detected: mentioned forbidden keyword '{forbidden}'"
         return True, "Passed (clean code correctly identified)"
     else:
         # Buggy path: must mention required concepts

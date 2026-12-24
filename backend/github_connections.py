@@ -17,7 +17,7 @@ class GitHubWorkspace:
     def close(self):
         # Existing worker references lose write credentials as well.
         self.client.token = ""
-        self.client.headers.pop("Authorization", None)
+        self.client.headers = {k: v for k, v in self.client.headers.items() if k != "Authorization"}
         self.service.publisher = None
         self.service.close(wait=False)
 

@@ -9,7 +9,7 @@ rules, 18 checklist items, architecture and three ADRs. The combined index has
 context cannot be cited as proof of a convention violation. These team documents
 describe the configured ecommerce target; they are not universal standards.
 
-- `rules.json`: the original 27 CWE, OWASP 2021, PEP and Google Python rules.
+- `rules.json`: 28 CWE, OWASP 2021, PEP and Google Python rules.
   Stable IDs are preserved. Python style rules carry a language filter. The four
   required demo rules have examples and specific false-positive notes.
 - `python_stdlib.json`: five additional Python 3.11 documentation chunks covering
@@ -21,6 +21,8 @@ describe the configured ecommerce target; they are not universal standards.
 - `performance_leaks.json`: nine resource management and performance rules.
 - `typing_architecture.json`: nine maintainability and type-safety references.
 - `testing_documentation.json`: eight testing and documentation references.
+- `python_data_contracts.json`: two Python data-contract and schema-validation rules.
+- `typescript_quality.json`: one TypeScript quality and type-safety reference.
 
 The eight added sources were checked on **2026-11-18**. Their `reviewed_at` and
 `source_version` record this review. Original rules without a recorded review
@@ -74,8 +76,9 @@ the catalog fingerprint. It is separate from the source catalog.
 
 ## Phase 3 — Module 1 extension
 
-The four additional catalogs contain 35 newly curated chunks, bringing the total
-from 35 to 70. They cover authorization, identity, resource management,
+The extended catalogs bring the official JSON corpus to 74 curated rules across
+9 files (98 citable rules including 24 `CONV-*` team rules, plus 22 context chunks
+= 120 chunks total). They cover authorization, identity, resource management,
 performance, typing/architecture, and testing/documentation. Numeric thresholds
 (e.g., complexity > 10 or long functions) are local review heuristics, **not**
 thresholds mandated by MITRE, PEPs or Google's guide. PEP 484 annotations are

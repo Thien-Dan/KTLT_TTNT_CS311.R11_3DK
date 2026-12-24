@@ -156,7 +156,7 @@ export type ConnectionStatus =
   'checking' | 'connected' | 'expired' | 'unavailable' | 'disconnected';
 export const MAX_BYTES = 1_000_000;
 export const hasCredential = (value: string) =>
-  /(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]+|sk-[A-Za-z0-9_-]{20,}/.test(value);
+  /(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]+|sk-[A-Za-z0-9_-]{20,}|Bearer\s+[A-Za-z0-9._-]{16,}/i.test(value);
 export const statusLabel: Record<string, string> = {
   draft: 'Đang thảo luận',
   running: 'Đang phân tích',
@@ -395,7 +395,7 @@ export type ChatTurn = {
   id: number;
   request_id: string;
   message: string;
-  intent: 'review' | 'discuss' | 'pause' | 'resume' | 'retry';
+  intent: 'review' | 'discuss' | 'pause' | 'resume' | 'retry' | 'status' | 'publish';
   status: string;
   error?: string;
   progress?: string;
@@ -454,6 +454,10 @@ export async function traceStream(
           expireConnection(handle);
           return;
         }
+        if (response.status === 400 || response.status === 403 || response.status === 404) {
+          onError(true);
+          return;
+        }
         throw new Error('Stream unavailable');
       }
       onError(false);
@@ -473,13 +477,15 @@ export async function traceStream(
             const line = pending.slice(0, end).replace(/\r$/, '');
             pending = pending.slice(end + 1);
             if (line === '') {
-              if (data.length) {
-                const parsed = JSON.parse(data.join('\n')) as Trace;
-                if (eventId) {
-                  cursor = eventId;
-                  position.value = cursor;
-                }
-                if (event !== 'heartbeat') onEvent({ ...parsed, event });
+              if (eventId) {
+                cursor = eventId;
+                position.value = cursor;
+              }
+              const payload = data.join('\n').trim();
+              if (event !== 'heartbeat' && payload) {
+                const parsed = JSON.parse(payload) as Trace;
+                onEvent({ ...parsed, event });
+                if (event === 'error') return;
                 if (event === 'status' && !isBusy(parsed.status)) return;
               }
               event = 'message';

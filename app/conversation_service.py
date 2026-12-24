@@ -66,6 +66,7 @@ class ConversationService:
     def db(self):
         conn = sqlite3.connect(self.host.db_path, timeout=20)
         conn.row_factory = sqlite3.Row
+        conn.create_function("py_casefold", 1, lambda s: s.casefold() if isinstance(s, str) else "")
         try:
             yield conn
             conn.commit()
@@ -189,7 +190,7 @@ class ConversationService:
         terms = list(dict.fromkeys(t.casefold() for t in (identifiers or [word for word in words(query) if len(word) >= 3]) if t.casefold() not in stop))[:8]
         if not terms:
             return []
-        score = '+'.join("(instr(lower(message || ' ' || COALESCE(answer,'')),?)>0)" for _ in terms)
+        score = '+'.join("(instr(py_casefold(message || ' ' || COALESCE(answer,'')),?)>0)" for _ in terms)
         with self.db() as conn:
             rows = conn.execute(
                 f"SELECT *,({score}) AS relevance FROM conversation_turns WHERE thread_id=? AND id<? AND status IN ('completed','failed') AND ({score})>0 ORDER BY relevance DESC,id ASC LIMIT ?",
@@ -289,6 +290,8 @@ class ConversationService:
             future=self.executor.submit(self.run, thread_id, turn_id, stop)
             future.add_done_callback(release_activity)
         except RuntimeError:
+            with self.lock:
+                self.stops.pop(turn_id, None)
             release_activity(None)
             self.update(
                 turn_id,
@@ -348,12 +351,15 @@ class ConversationService:
                 raise ConversationConflict('Chỉ tạm dừng được phiên đang phân tích.')
             if route == 'resume' and view.status != 'paused':
                 raise ConversationConflict('Chỉ tiếp tục được phiên đã tạm dừng.')
-            if route == 'retry' and (view.complete or not view.file_coverage):
-                raise ConversationConflict('Chưa có phần thiếu có thể thử lại.')
+            if route == 'retry' and (view.complete or not view.file_coverage or view.status not in {'incomplete', 'awaiting_review', 'failed'}):
+                raise ConversationConflict('Chưa có phần thiếu có thể thử lại hoặc phiên đang chạy.')
             self.update(turn_id, intent=route)
             if route in {'pause', 'resume', 'retry'}:
                 action = {'pause': self.host.pause, 'resume': self.host.resume_processing, 'retry': self.host.retry_incomplete}[route]
-                action(thread_id)
+                try:
+                    action(thread_id)
+                except ValueError as exc:
+                    raise ConversationConflict(str(exc)) from exc
                 answer = {'answer': {'pause': 'Đã yêu cầu tạm dừng sau bước đang xử lý.',
                                      'resume': 'Đã tiếp tục phần phân tích đang chờ.',
                                      'retry': 'Đã yêu cầu phân tích lại các phần chưa hoàn tất.'}[route],

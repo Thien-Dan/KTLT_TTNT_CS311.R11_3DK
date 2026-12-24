@@ -1,10 +1,20 @@
 """Human-authorized review events and commit checks, separate from model tools."""
 
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 
 from agent.redaction import redact
+
+
+def _run_async(coro):
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        return pool.submit(asyncio.run, coro).result()
 
 
 async def maintainer(client, target):
@@ -24,7 +34,7 @@ def authorize_decision(decision, target, client):
         return
     if not target or not decision.publish_to_github or decision.action == 'reject':
         raise ValueError('Hành động GitHub cần PR cụ thể và quyết định duyệt xuất bản rõ ràng.')
-    decision.github_actor = asyncio.run(maintainer(client, target))
+    decision.github_actor = _run_async(maintainer(client, target))
 
 
 def decision_digest(target, decision):

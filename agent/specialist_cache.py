@@ -22,6 +22,7 @@ class SpecialistCache:
     @contextmanager
     def db(self):
         conn = sqlite3.connect(self.path, timeout=30)
+        conn.execute("PRAGMA busy_timeout=30000")
         try:
             with conn:
                 yield conn

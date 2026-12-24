@@ -314,6 +314,8 @@ def main(argv=None):
     write_json(args.output / "blind_mapping.json", mapping)
     write_json(args.output / "blind_inputs.json", items)
     config = replace(AgentConfig(), temperature=0, console_log=False)
+    if not config.api_key or config.api_key.startswith(("your_", "sk-your")):
+        raise SystemExit("Blind judge requires a valid DEEPSEEK_API_KEY in the environment.")
     config.validate()
     results = []
     for index, item in enumerate(items):

@@ -44,6 +44,64 @@ SPECIALIST_CLASSES = {
 }
 
 
+def _adaptive_role_plan(path: str, diff: str, *, has_pinned_tree: bool, retriever: Any,
+                        roles: tuple[str, ...], pending_roles: set[str]) -> tuple[tuple[str, ...], dict[str, str]]:
+    """Deterministically prune specialists that cannot add signal on this unit (0 LLM tokens)."""
+    import re as _re
+    from rag.catalog import rule_applies
+
+    low_path = path.replace("\\", "/").lower()
+    is_doc = low_path.endswith((".rst", ".md", ".txt", ".adoc"))
+    is_test = ("/tests/" in f"/{low_path}" or low_path.startswith("tests/")
+               or low_path.rsplit("/", 1)[-1].startswith("test_")
+               or low_path.endswith("_test.py"))
+    added_lines = "\n".join(line[1:] for line in diff.splitlines() if line.startswith("+") and not line.startswith("+++"))
+
+    skipped: dict[str, str] = {}
+    active: list[str] = []
+    for role in roles:
+        if role in pending_roles:
+            active.append(role)
+            continue
+        if is_doc:
+            skipped[role] = "Tệp tài liệu; chỉ dùng làm ngữ cảnh anh em cho tệp mã nguồn."
+            continue
+        if role == "test" and not has_pinned_tree and not is_test:
+            skipped[role] = "Chế độ diff rời không có cây test repository."
+            continue
+        if role == "style":
+            has_conv = any(
+                r.get("content_kind") == "project_rule" and rule_applies(r, path)
+                for r in getattr(retriever, "rules", [])
+            )
+            has_style_signal = bool(
+                low_path.endswith((".ts", ".tsx"))
+                or _re.search(r"except\s*:|=\s*\[\s*\]|=\s*\{\s*\}", added_lines)
+            )
+            if not has_conv and not has_style_signal:
+                skipped[role] = "Không có quy ước CONV-* khớp tệp hoặc dấu hiệu vi phạm style."
+                continue
+        if role == "security":
+            has_sec_signal = (
+                requires_security_followup(path, diff)
+                or bool(_re.search(
+                    r"\b(sql|select\b|insert\b|update\b|delete\b|execute|cursor|token|secret|password|passwd|api_key|"
+                    r"auth|jwt|cookie|session|eval|exec|subprocess|popen|shell|pickle|yaml\.load|http|https|url|"
+                    r"request|chmod|system|hashlib|md5|sha1|hmac|ssl|verify|open\(|path|tarfile|zipfile)\b",
+                    added_lines,
+                    _re.IGNORECASE,
+                ))
+            )
+            if is_test and not has_sec_signal:
+                skipped[role] = "Tệp test không có tín hiệu bảo mật trong các dòng thay đổi."
+                continue
+            if not has_sec_signal:
+                skipped[role] = "Không phát hiện bề mặt tấn công hay tín hiệu bảo mật trong các dòng thay đổi."
+                continue
+        active.append(role)
+    return tuple(active), skipped
+
+
 class MultiAgentOrchestrator:
     """Coordinates specialist agents running with independent checkpoints, followed by Arbiter deduplication."""
 
@@ -264,6 +322,18 @@ class MultiAgentOrchestrator:
             ]
             review_notes = '\n'.join([*candidates[:3], *notes])[:1400]
 
+        skipped_roles: dict[str, str] = {}
+        if self.config.adaptive_routing and state.get('review_pass') != 'deep':
+            pending_roles = {item['reviewer'] for item in work.values() if item['status'] == 'pending'}
+            roles, skipped_roles = _adaptive_role_plan(
+                state['files'][0]['file_path'],
+                state['diff'],
+                has_pinned_tree=bool(source.target.get('head_sha')),
+                retriever=retriever,
+                roles=roles,
+                pending_roles=pending_roles,
+            )
+
         slots = {}
         registry = self.cache.get(key, 'finding_registry') or {}
         for item in self.cache.get(key, 'verification_queue') or []:
@@ -299,18 +369,13 @@ class MultiAgentOrchestrator:
                             shared_evidence[eid] = {'citation_id': eid, 'kind': 'diff', 'file_path': issue['file_path'],
                                 'lines': [{'new_line' if side == 'NEW' else 'old_line': number, 'text': text}]}
 
-        def review(role):
-            assigned = [scheduled[role]] if scheduled[role] else []
+        def review(role, assigned_item, slot):
+            assigned = [assigned_item] if assigned_item else []
             references = {k: v for k, v in known.items() if REVIEWER_FOR_CATEGORY.get(v['category']) == role}
             references = dict(list(references.items())[-6:])
             dispute = assigned[0].get('disputed') if assigned else None
             if dispute in known:
                 references[dispute] = known[dispute]
-            slot = role + ':' + hashlib.sha256(json.dumps(assigned, sort_keys=True).encode()).hexdigest()[:16]
-            prior = previous.get('roles', {}).get(role, {})
-            if not assigned and prior.get('coverage_status') == 'full':
-                slot = prior.get('cache_slot', slot)
-            slots[role] = slot
             cached = self.cache.get(key, slot)
             if cached and all(not d.get('finding_id') or d['finding_id'] in references for d in cached.get('work_decisions', [])):
                 return AnalysisResult.model_validate(cached)
@@ -385,8 +450,15 @@ class MultiAgentOrchestrator:
                         identity = (role, current.get('task_id'), tuple(current.get('evidence_ids', [])), cursors, tuple(answers))
                         if identity in dispatched:
                             continue
-                        scheduled[role] = dict(current, answers=answers) if answers else current
-                        jobs[role] = executor.submit(review, role)
+                        assigned_item = dict(current, answers=answers) if answers else current
+                        scheduled[role] = assigned_item
+                        assigned_list = [assigned_item] if assigned_item else []
+                        slot = role + ':' + hashlib.sha256(json.dumps(assigned_list, sort_keys=True).encode()).hexdigest()[:16]
+                        prior = previous.get('roles', {}).get(role, {})
+                        if not assigned_list and prior.get('coverage_status') == 'full':
+                            slot = prior.get('cache_slot', slot)
+                        slots[role] = slot
+                        jobs[role] = executor.submit(review, role, assigned_item, slot)
                         dispatched.add(identity)
                         break
                 if not jobs:
@@ -518,6 +590,10 @@ class MultiAgentOrchestrator:
                        'missing_context':[str(failures[role]) if isinstance(failures[role], AnalysisFailure)
                                           else 'Specialist chưa tạo được kết quả hợp lệ.']}
                 for role in failures} | {
+                role: {'execution_status': 'completed', 'coverage_status': 'not_applicable',
+                       'scope_reason': reason, 'work': [], 'missing_context': [],
+                       'out_of_scope': [], 'checked_scope': [role]}
+                for role, reason in skipped_roles.items()} | {
                 role: {'execution_status': 'deferred', 'coverage_status': 'partial',
                        'work': [item for item in pending_work if item['reviewer'] == role],
                        'missing_context': [item['question'] for item in pending_work if item['reviewer'] == role]}
@@ -543,8 +619,10 @@ class MultiAgentOrchestrator:
             workflow = ReviewWorkflow(
                 analyzer=specialist,
                 checkpointer=saver,
+                config=self.config,
                 repo_root=self.repo_root,
                 retriever=retriever,
+                github_client=self.github_client,
             )
             sub_thread_id = f"{parent_id}_{role}"
             res = workflow.start(diff, thread_id=sub_thread_id, require_human_review=False)

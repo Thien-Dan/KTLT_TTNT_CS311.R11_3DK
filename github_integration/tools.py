@@ -2,13 +2,14 @@
 
 import asyncio
 import hashlib
+import re
 
 import httpx
 
 from agent.dispatcher import ToolDispatcher
 from agent.redaction import redact
 from agent.severity import SEVERITY_LABELS, severity_rank
-from github_integration.actions import maintainer, publish_actions
+from github_integration.actions import _run_async, maintainer, publish_actions
 from github_integration.github_client import GitHubMCPClient
 from github_integration.offline_mock import OfflineMockClient
 from tools.review_tools import _private_patch
@@ -30,7 +31,7 @@ def register_mcp_tools(dispatcher: ToolDispatcher, client: GitHubMCPClient | Off
         if target and reviewed_diff is not None:
             return reviewed_diff
         if asyncio.iscoroutinefunction(mcp_client.get_pr_diff):
-            return asyncio.run(mcp_client.get_pr_diff(owner, repo, pr_number))
+            return _run_async(mcp_client.get_pr_diff(owner, repo, pr_number))
         return str(mcp_client.get_pr_diff(owner, repo, pr_number))
 
     def github_get_file(owner: str, repo: str, path: str, ref: str | None = None) -> str:
@@ -45,7 +46,7 @@ def register_mcp_tools(dispatcher: ToolDispatcher, client: GitHubMCPClient | Off
         else:
             ref = ref or "main"
         if asyncio.iscoroutinefunction(mcp_client.get_file_content):
-            return asyncio.run(mcp_client.get_file_content(owner, repo, path, ref))
+            return _run_async(mcp_client.get_file_content(owner, repo, path, ref))
         return str(mcp_client.get_file_content(owner, repo, path, ref))
 
     dispatcher.register(
@@ -78,7 +79,7 @@ def inline_comment_payload(target, issue):
             raise ValueError('Dòng sửa không hợp lệ.')
         if line != issue['line_number']:
             body += f"\n\nPhát hiện ở dòng {issue['line_number']}, đề xuất sửa dòng {line}."
-        fence = '`' * max(3, 1 + max((len(part) for part in code.split() if set(part) == {'`'}), default=0))
+        fence = '`' * max(3, 1 + max((len(m) for m in re.findall(r"`+", code)), default=0))
         body += f'\n\n{fence}suggestion\n{code.rstrip()}\n{fence}'
     body = redact(body)
     fingerprint = hashlib.sha256(
@@ -143,8 +144,10 @@ def publish_accepted_issues(target: dict, issues: list[dict],
     if not accepted and not (decision and (decision.get("github_review") or decision.get("github_check"))):
         return []
     try:
-        return asyncio.run(publish())
+        return _run_async(publish())
     except httpx.TransportError as exc:
         raise ConnectionError('Kết nối GitHub gián đoạn; tiếp tục phiên để kiểm tra và gửi phần còn thiếu.') from exc
+    except httpx.HTTPStatusError as exc:
+        raise ValueError(f"GitHub publication failed (HTTP {exc.response.status_code}).") from exc
     except httpx.HTTPError as exc:
-        raise ValueError(f"GitHub publication failed: {exc}") from exc
+        raise ValueError("GitHub publication failed due to an HTTP error.") from exc

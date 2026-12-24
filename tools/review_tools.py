@@ -1,6 +1,7 @@
 """Task B: read-only code-review tools for Team 52."""
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 from pathlib import Path, PurePosixPath
@@ -31,13 +32,15 @@ class CodebaseSearchArgs(BaseModel):
 def _safe_path(path):
     if not path or chr(0) in path:
         raise ValueError("Invalid relative path")
-    p = path.replace("\\\\", "/")
+    p = path.replace("\\", "/")
     if p.startswith("/") or ":" in p or ".." in PurePosixPath(p).parts:
         raise ValueError("Path must stay within repository")
     return p
 
 def _private(name):
-    parts = PurePosixPath(name).parts
+    parts = PurePosixPath(str(name).replace("\\", "/")).parts
+    if not parts:
+        return True
     return (any(p in BLOCKED or p.startswith(".") for p in parts[:-1])
             or parts[-1].startswith(".")
             or parts[-1].lower() in {"credentials.json", "secrets.json", "id_rsa", "id_ed25519"}
@@ -46,17 +49,21 @@ def _private(name):
 
 def _private_patch(name):
     """Allow public configuration patches without relaxing filesystem search."""
-    if PurePosixPath(name).name in {".env.example", ".env.sample", ".gitignore", ".dockerignore", ".gitattributes", ".editorconfig"}:
+    normalized = str(name).replace("\\", "/")
+    posix = PurePosixPath(normalized)
+    parts = posix.parts
+    if not parts:
+        return True
+    if posix.name in {".env.example", ".env.sample", ".gitignore", ".dockerignore", ".gitattributes", ".editorconfig"}:
         # Public config is eligible only outside protected/hidden directories.
-        return any(p in BLOCKED or p.startswith('.') for p in PurePosixPath(name).parts[:-1])
-    if PurePosixPath(name).name.endswith('.dockerignore'):
-        return any(p in BLOCKED or p.startswith('.') for p in PurePosixPath(name).parts[:-1])
-    parts = PurePosixPath(name).parts
+        return any(p in BLOCKED or p.startswith('.') for p in parts[:-1])
+    if posix.name.endswith('.dockerignore'):
+        return any(p in BLOCKED or p.startswith('.') for p in parts[:-1])
     if parts[-1].lower() == "secrets.toml":
         return True
     if len(parts) > 1 and parts[0] in {".github", ".streamlit"}:
         return _private("/".join(parts[1:]))
-    return _private(name)
+    return _private(normalized)
 
 def _result(name, **fields):
     return {"success": True, "tool": name, **fields}
@@ -87,7 +94,9 @@ def git_diff_extractor(repo_root, source="provided", diff_text=None, file_path=N
                 cmd += ["--cached"]
             if source == "commit":
                 cmd = ["git", "--no-pager", "show", "--format=", "--no-ext-diff", "--no-color", revision, "--"]
-            if source != "commit" and file_path:
+                if file_path:
+                    cmd.append(file_path)
+            elif file_path:
                 cmd += ["--", file_path]
             proc = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=10, check=False)
             if proc.returncode:
@@ -125,29 +134,32 @@ def codebase_search(repo_root, query, file_pattern="*", max_results=15, case_sen
         args = CodebaseSearchArgs(query=query, file_pattern=file_pattern, max_results=max_results, case_sensitive=case_sensitive)
         needle = args.query if args.case_sensitive else args.query.lower()
         matches, checked, scanned = [], 0, 0
-        for p in root.rglob("*"):
-            rel = p.relative_to(root).as_posix()
-            if _private(rel) or p.is_symlink() or not p.is_file() or p.suffix.lower() not in EXTS:
-                continue
-            if not p.match(args.file_pattern):
-                continue
-            checked += 1
-            if checked > 1200 or scanned > 12000000:
-                break
-            size = p.stat().st_size
-            if size > 512000:
-                continue
-            scanned += size
-            try:
-                lines = p.read_text(encoding="utf-8").splitlines()
-            except (OSError, UnicodeError):
-                continue
-            for number, line in enumerate(lines, 1):
-                hay = line if args.case_sensitive else line.lower()
-                if needle in hay:
-                    matches.append({"file_path": rel, "line": number, "code": line[:160]})
-                    if len(matches) >= args.max_results:
-                        return _result(name, query=query, matches=matches, match_count=len(matches), truncated=True)
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d not in BLOCKED and not d.startswith(".")]
+            for filename in filenames:
+                p = Path(dirpath) / filename
+                rel = p.relative_to(root).as_posix()
+                if _private(rel) or p.is_symlink() or not p.is_file() or p.suffix.lower() not in EXTS:
+                    continue
+                if not PurePosixPath(rel).match(args.file_pattern):
+                    continue
+                checked += 1
+                if checked > 1200 or scanned > 12000000:
+                    return _result(name, query=query, matches=matches, match_count=len(matches), truncated=True)
+                size = p.stat().st_size
+                if size > 512000:
+                    continue
+                scanned += size
+                try:
+                    lines = p.read_text(encoding="utf-8").splitlines()
+                except (OSError, UnicodeError):
+                    continue
+                for number, line in enumerate(lines, 1):
+                    hay = line if args.case_sensitive else line.lower()
+                    if needle in hay:
+                        matches.append({"file_path": rel, "line": number, "code": line[:160]})
+                        if len(matches) >= args.max_results:
+                            return _result(name, query=query, matches=matches, match_count=len(matches), truncated=True)
         return _result(name, query=query, matches=matches, match_count=len(matches), truncated=checked > 1200 or scanned > 12000000)
     except (OSError, ValueError, ValidationError) as exc:
         return _error(name, exc)

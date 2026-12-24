@@ -98,7 +98,8 @@ class AgentLogger:
                   'duration_ms': duration_ms, 'file_path': file_path, 'unit_id': unit_id,
                   'timestamp': datetime.now(UTC).isoformat()}
         if details is not None:
-            record['details'] = details
+            record['details'] = self._clean_data(details)
+        record = self._clean_data(record)
         self._append_jsonl(record)
         self._emit_event(LogEventType.NODE, record)
 
@@ -111,25 +112,27 @@ class AgentLogger:
 
     def log_session_start(self, task_id: str, task_description: str, code_context_preview: str = "") -> None:
         """Log the initialization of a review session."""
+        safe_description = self._clean(task_description)
+        safe_preview = self._clean(code_context_preview) if code_context_preview else ""
         if self.console_enabled:
             table = Table(title="🚀 Code Review Agent Session Started", border_style="blue")
             table.add_column("Field", style="bold cyan")
             table.add_column("Value", style="white")
             table.add_row("Session ID", self.session_id)
             table.add_row("Task ID", task_id)
-            table.add_row("Description", task_description)
-            if code_context_preview:
-                preview = code_context_preview[:200] + ("..." if len(code_context_preview) > 200 else "")
+            table.add_row("Description", safe_description)
+            if safe_preview:
+                preview = safe_preview[:200] + ("..." if len(safe_preview) > 200 else "")
                 table.add_row("Context Preview", preview)
             self.console.print(table)
 
-        record = {
+        record = self._clean_data({
             "type": LogEventType.SESSION_START.value,
             "session_id": self.session_id,
             "task_id": task_id,
-            "task_description": task_description,
+            "task_description": safe_description,
             "timestamp": datetime.now(UTC).isoformat(),
-        }
+        })
         self._append_jsonl(record)
         self._emit_event(LogEventType.SESSION_START, record)
 
@@ -192,27 +195,28 @@ class AgentLogger:
                 for issue in review_result.issues:
                     color = "red" if issue.severity == "critical" else ("yellow" if issue.severity == "major" else "blue")
                     loc = f"{issue.file_path or 'file'}:{issue.line_number or '?'}"
-                    issue_table.add_row(f"[{color}]{issue.severity.upper()}[/{color}]", issue.category, loc, issue.description)
+                    issue_table.add_row(f"[{color}]{issue.severity.upper()}[/{color}]", issue.category, loc, self._clean(issue.description))
                 self.console.print(issue_table)
 
-        record = {
+        record = self._clean_data({
             "type": LogEventType.FINAL_ANSWER.value,
             "session_id": self.session_id,
             "final_answer": safe_answer,
-            "summary": review_result.summary if review_result else "Review completed.",
+            "summary": self._clean(review_result.summary) if review_result else "Review completed.",
             "total_steps": review_result.total_steps if review_result else None,
             "total_duration_seconds": review_result.total_duration_seconds if review_result else None,
             "issues": [i.model_dump() for i in review_result.issues] if (review_result and review_result.issues) else [],
             "timestamp": datetime.now(UTC).isoformat(),
-        }
+        })
         self._append_jsonl(record)
         self._emit_event(LogEventType.FINAL_ANSWER, record)
 
     def log_guardrail_stop(self, reason: str, max_iterations: int, current_iteration: int) -> None:
         """Log when an iteration guardrail or safety circuit breaker triggers."""
+        safe_reason = self._clean(reason)
         if self.console_enabled:
             panel = Panel(
-                f"[bold red]Stopped by Safe Guardrail:[/bold red] {reason}\n"
+                f"[bold red]Stopped by Safe Guardrail:[/bold red] {safe_reason}\n"
                 f"[dim]Iterations executed: {current_iteration} / Max: {max_iterations}[/dim]",
                 title="⚠️ [bold red]SAFETY GUARDRAIL TRIGGERED[/bold red]",
                 border_style="red",
@@ -220,14 +224,14 @@ class AgentLogger:
             )
             self.console.print(panel)
 
-        record = {
+        record = self._clean_data({
             "type": LogEventType.GUARDRAIL_STOP.value,
             "session_id": self.session_id,
-            "reason": reason,
+            "reason": safe_reason,
             "current_iteration": current_iteration,
             "max_iterations": max_iterations,
             "timestamp": datetime.now(UTC).isoformat(),
-        }
+        })
         self._append_jsonl(record)
         self._emit_event(LogEventType.GUARDRAIL_STOP, record)
 
@@ -273,8 +277,9 @@ class AgentLogger:
             )
 
     def _append_jsonl(self, data: dict[str, Any]) -> None:
+        safe_data = self._clean_data(data)
         with open(self.jsonl_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(data, ensure_ascii=False) + "\n")
+            f.write(json.dumps(safe_data, ensure_ascii=False) + "\n")
 
     def _clean(self, text: str) -> str:
         if not self.redact_secrets or not text:

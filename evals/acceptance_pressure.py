@@ -469,10 +469,12 @@ def main(argv=None):
         ),
     )
     args = parser.parse_args(argv)
-    args.output.mkdir(parents=True, exist_ok=False)
     config = replace(AgentConfig(), console_log=False)
     if args.live_probes:
+        if not config.api_key or config.api_key.startswith(("your_", "sk-your")):
+            raise SystemExit("Live probes require a valid DEEPSEEK_API_KEY in the environment.")
         config.validate()
+    args.output.mkdir(parents=True, exist_ok=False)
     manifest = source_manifest()["sha256"]
     report = {
         "source_manifest_sha256": manifest,

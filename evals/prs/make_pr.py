@@ -34,9 +34,9 @@ class BuiltPR:
     diff: str
 
 
-def git(*args: str | Path, cwd: str | Path | None = None) -> str:
+def git(*args: str | Path, cwd: str | Path | None = None, input_bytes: bytes | None = None) -> str:
     result = subprocess.run(["git", *map(str, args)], cwd=cwd, env=os.environ | GIT_ENV,
-                            capture_output=True, check=False)
+                            input=input_bytes, capture_output=True, check=False)
     if result.returncode:
         raise RuntimeError(f"git {args[0]} failed: {result.stderr.decode('utf-8', 'replace').strip()}")
     return result.stdout.decode("utf-8")
@@ -55,7 +55,8 @@ def build_pr(pr_id: str, target: str | Path, out: str | Path, *,
     out = Path(out).resolve()
     git("clone", "-q", "--no-checkout", Path(target).resolve(), out)
     git("checkout", "-q", "-b", f"eval/{pr_id}", base, cwd=out)
-    git("apply", "--index", (prs / pr_id / "change.patch").resolve(), cwd=out)
+    patch_bytes = (prs / pr_id / "change.patch").resolve().read_bytes().replace(b"\r\n", b"\n")
+    git("apply", "--index", "-", cwd=out, input_bytes=patch_bytes)
     git("commit", "-q", "-m", pr_id, cwd=out)
     return BuiltPR(pr_id, out, git("rev-parse", "HEAD", cwd=out).strip(), git("diff", base, "HEAD", cwd=out))
 

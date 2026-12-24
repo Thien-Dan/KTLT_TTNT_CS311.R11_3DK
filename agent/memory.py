@@ -16,9 +16,18 @@ class ExternalMemory:
         self.threshold = threshold
         self._init_db()
 
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.db_path, timeout=30.0)
+        conn.execute("PRAGMA busy_timeout=30000")
+        return conn
+
     def _init_db(self) -> None:
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        with closing(sqlite3.connect(self.db_path)) as conn:
+        with closing(self._connect()) as conn:
+            try:
+                conn.execute("PRAGMA journal_mode=WAL")
+            except sqlite3.OperationalError:
+                pass
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS tool_output_memory (
@@ -48,7 +57,7 @@ class ExternalMemory:
             f"--- Preview (first 10 lines) ---\n{preview}\n..."
         )
 
-        with closing(sqlite3.connect(self.db_path)) as conn:
+        with closing(self._connect()) as conn:
             conn.execute(
                 "INSERT INTO tool_output_memory (ref_id, tool_name, char_count, summary, content) VALUES (?, ?, ?, ?, ?)",
                 (ref_id, tool_name, len(output), summary, output),
@@ -59,7 +68,7 @@ class ExternalMemory:
 
     def retrieve(self, ref_id: str) -> str | None:
         """Fetch full original tool output by ref_id."""
-        with closing(sqlite3.connect(self.db_path)) as conn:
+        with closing(self._connect()) as conn:
             row = conn.execute(
                 "SELECT content FROM tool_output_memory WHERE ref_id = ?",
                 (ref_id,),

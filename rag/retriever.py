@@ -135,8 +135,19 @@ class KnowledgeRetrieverTool:
         meaningful = set(tokens(query)) - generic
         if not meaningful:
             return []
-        if {'docker', 'dockerfile', 'container'} & meaningful:
-            filters.setdefault('language','docker')
+        file_paths = filters.get('file_paths') or []
+        has_code_files = any(
+            str(p).lower().endswith(('.py', '.ts', '.tsx', '.js', '.jsx', '.go', '.java', '.rs'))
+            for p in file_paths
+        )
+        has_docker_files = any(
+            'docker' in str(p).lower() or 'compose' in str(p).lower()
+            for p in file_paths
+        )
+        if ({'docker', 'dockerfile'} & meaningful or ('container' in meaningful and not has_code_files)) and (
+            not file_paths or has_docker_files
+        ):
+            filters.setdefault('language', 'docker')
         candidates = self.search(query,top_k=len(self.rules),**filters)
         requested = {word.strip('.,:;()[]`').casefold() for word in query.split()}
         candidates.sort(key=lambda row: row['rule_id'].casefold() not in requested)

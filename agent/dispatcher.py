@@ -269,6 +269,9 @@ class ToolDispatcher:
 
     def _generate_param_schema(self, func: Callable[..., Any]) -> dict[str, Any]:
         """Generate a basic JSON Schema from Python function signature."""
+        import types
+        from typing import Union, get_args, get_origin
+
         sig = inspect.signature(func)
         hints = get_type_hints(func)
         properties: dict[str, Any] = {}
@@ -279,15 +282,21 @@ class ToolDispatcher:
                 continue
             prop: dict[str, Any] = {"type": "string"}
             annotation = hints.get(param_name, param.annotation)
+            origin = get_origin(annotation)
+            if origin in (Union, types.UnionType):
+                non_none = [arg for arg in get_args(annotation) if arg is not type(None)]
+                if len(non_none) == 1:
+                    annotation = non_none[0]
+                    origin = get_origin(annotation)
             if annotation is int:
                 prop["type"] = "integer"
             elif annotation is float:
                 prop["type"] = "number"
             elif annotation is bool:
                 prop["type"] = "boolean"
-            elif annotation is dict:
+            elif annotation is dict or origin is dict:
                 prop["type"] = "object"
-            elif annotation is list:
+            elif annotation is list or origin is list:
                 prop["type"] = "array"
 
             properties[param_name] = prop

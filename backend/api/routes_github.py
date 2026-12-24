@@ -118,7 +118,7 @@ def pr_tools_info(client: Client):
     if not isinstance(client, MCPGitHubClient):
         raise HTTPException(status_code=404, detail="MCP pr-tools chưa được bật.")
     try:
-        recent = client.boundary.audit.recent_tools()
+        recent = client.boundary.audit.recent_tools() if client.token else []
         entries = client.allowed_repository_entries()
     except sqlite3.Error as exc:
         raise HTTPException(status_code=503, detail="Chưa đọc được nhật ký MCP. Hãy thử lại.") from exc
@@ -136,6 +136,8 @@ def pr_tools_info(client: Client):
 def upsert_pr_tools_repository(payload: MCPRepositoryPolicyRequest, client: Client):
     if not isinstance(client, MCPGitHubClient):
         raise HTTPException(status_code=404, detail="MCP pr-tools chưa được bật.")
+    if not client.token:
+        raise HTTPException(status_code=401, detail="Kết nối GitHub để thay đổi chính sách MCP.")
     parts = payload.full_name.strip().split("/")
     if len(parts) != 2 or not parts[0] or not parts[1]:
         raise HTTPException(status_code=400, detail="Nhập tên repository theo định dạng owner/repo.")
@@ -157,6 +159,8 @@ def upsert_pr_tools_repository(payload: MCPRepositoryPolicyRequest, client: Clie
 def delete_pr_tools_repository(owner: str, repo: str, client: Client):
     if not isinstance(client, MCPGitHubClient):
         raise HTTPException(status_code=404, detail="MCP pr-tools chưa được bật.")
+    if not client.token:
+        raise HTTPException(status_code=401, detail="Kết nối GitHub để thay đổi chính sách MCP.")
     try:
         client.revoke_repository(owner, repo)
         entries = client.allowed_repository_entries()
@@ -184,7 +188,7 @@ async def repository_choices(owner: str, repo: str, kind: Literal["pulls", "bran
             items = [{"name": r["name"], "sha": r["commit"]["sha"]} for r in rows]
         else:
             rows = await client.list_commits(owner, repo, page=page)
-            items = [{"sha": r["sha"], "message": r["commit"]["message"].splitlines()[0], "url": r["html_url"]} for r in rows]
+            items = [{"sha": r["sha"], "message": next(iter((r["commit"].get("message") or "").splitlines()), ""), "url": r["html_url"]} for r in rows]
         return {"items": items, "page": page, "has_next": len(rows) == 30}
     except httpx.HTTPError as exc:
         raise github_error(exc) from exc
@@ -213,14 +217,14 @@ class LoadPRResponse(BaseModel):
 
 
 @router.post("/load_pr", response_model=LoadPRResponse)
-def fetch_pr_diff(payload: LoadPRRequest, request: Request):
+async def fetch_pr_diff(payload: LoadPRRequest, request: Request):
     """Fetch diff text from a GitHub Pull Request URL."""
     try:
         client = get_github_client(request)
-        if isinstance(client, MCPGitHubClient):
-            diff_text, _ = asyncio.run(fetch_pr_snapshot(*parse_pr_url(payload.github_url), client))
+        if client is not None:
+            diff_text, _ = await fetch_pr_snapshot(*parse_pr_url(payload.github_url), client)
         else:
-            diff_text = load_pr_diff(payload.github_url)
+            diff_text = await asyncio.to_thread(load_pr_diff, payload.github_url)
         return LoadPRResponse(
             diff=diff_text,
             char_count=len(diff_text),
@@ -228,5 +232,10 @@ def fetch_pr_diff(payload: LoadPRRequest, request: Request):
         )
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except httpx.HTTPError as exc:
+        raise github_error(exc) from exc
     except Exception as exc:
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"Failed to fetch PR: {exc}") from exc
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Không thể tải diff từ GitHub. Thử lại sau.",
+        ) from exc

@@ -39,11 +39,16 @@ export const actionNames: Record<string, string> = {
   memory_retriever: 'Đọc lại ngữ cảnh',
   validate_review_output: 'Kiểm tra định dạng kết quả',
   read_source: 'Đọc mã ở commit đã chọn',
+  lookup_definition: 'Tra cứu định nghĩa hàm/lớp',
+  search_source_tree: 'Tìm kiếm toàn cây mã nguồn',
+  search_source: 'Tìm kiếm trong tệp mã nguồn',
+  list_source_files: 'Liệt kê cây tệp nguồn',
 };
 export const nodeNames: Record<string, string> = {
   'skill:diff-review': 'Đọc quy trình review diff',
   'skill:convention-check': 'Đọc quy trình đối chiếu quy ước',
   prepare_human_review: 'Chuẩn bị chờ người duyệt',
+  prepare_deep_review: 'Chuẩn bị phân tích chuyên sâu',
   extract_diff: 'Đọc và chia bản thay đổi',
   plan_review: 'Lập kế hoạch kiểm chứng ảnh hưởng',
   compress_context: 'Chuẩn bị ngữ cảnh',
@@ -52,7 +57,38 @@ export const nodeNames: Record<string, string> = {
   human_review: 'Duyệt phát hiện',
   mcp_publisher: 'Đăng nhận xét đã được cho phép',
   generate_report: 'Tạo báo cáo',
+  source_progress: 'Đọc cây mã nguồn ghim',
+  verification_round: 'Vòng kiểm chứng chéo',
+  verification_input: 'Nhận tác vụ kiểm chứng',
+  arbitration: 'Hợp nhất & khử trùng lặp',
 };
+export function safeReference(url?: string) {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    const project =
+      parsed.hostname === 'github.com' &&
+      parsed.pathname.startsWith('/se373agenticengineering/nhom-52/blob/main/knowledge/') &&
+      parsed.pathname.endsWith('.md');
+    return (
+      parsed.protocol === 'https:' &&
+      !parsed.username &&
+      !parsed.password &&
+      (project ||
+        [
+          'cwe.mitre.org',
+          'owasp.org',
+          'cheatsheetseries.owasp.org',
+          'peps.python.org',
+          'docs.python.org',
+          'google.github.io',
+          'www.typescriptlang.org',
+        ].includes(parsed.hostname))
+    );
+  } catch {
+    return false;
+  }
+}
 export function needsVietnamese(text: string) {
   return (
     !!text.trim() &&

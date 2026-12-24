@@ -79,54 +79,15 @@ or a lost human edit produce a non-passing result; they are not converted into
 approval. A paused thread can be inspected and resumed with the same case/mode/
 directory. Outputs from live and offline runs are explicitly labelled.
 
-## Streamlit: the same three cases
+## Web UI: the same three cases
 
-```powershell
-python -m pip install -r requirements-dev.txt
-python -m streamlit run app/streamlit_ui/legacy_streamlit_app.py
-```
-
-1. For a token-free demo, enable **Demo offline (mock LLM)** in the sidebar.
-   For a live run, leave it off and configure the provider key. The offline
-   database is separate from normal/live sessions.
-2. Select **Use case mẫu** as the input source and choose a scenario. Start the
-   review using its default Thread ID or a new unique ID for repeat runs.
-3. **Security:** inspect CWE citations, keep both issues as Accept, choose
-   **Chặn merge PR**, submit the review and download the report.
-4. **Large PR:** the run automatically pauses after four files. Restart the
-   app/service if desired, select the same environment, open `pr-refactor-large`
-   through the session manager and press **Resume**. Confirm eight completed
-   files, retained findings and the final report after approving findings.
-5. **Style:** choose Edit on the PEP8:E722 issue and enter
-   `except (ValueError, KeyError, TypeError):`. Submit and confirm the edited
-   recommendation appears in the downloaded report.
-
-Automated UI tests exercise these widgets with a real SQLite-backed service and
-only the model boundary scripted. This is not a screenshot-based visual audit or
-a statistical evaluation of model accuracy. D3 provides the broader benchmark.
+Giao diện Streamlit cũ đã được thay thế hoàn toàn bằng giao diện React/Vite tại `frontend/` kết nối với FastAPI backend (`backend/main.py`). Để thử 3 kịch bản trên giao diện web, khởi chạy backend và frontend theo hướng dẫn tại `README.md`, sau đó đính kèm các bản vá tương ứng.
 
 ## Tests
 
 ```powershell
-python -m pytest tests/workflow/test_offline_demo.py tests/app/test_streamlit_demo.py -q
+python -m pytest tests/workflow/test_offline_demo.py -q
 ```
-
-To explicitly run the three UI flows against the configured live provider:
-
-```powershell
-$env:RUN_LIVE_PHASE2_UI="1"
-$env:PHASE2_LIVE_EVIDENCE_DIR="logs/phase2_demo/my-live-ui-run"
-python -m pytest tests/app/test_streamlit_demo.py -k live -q
-Remove-Item Env:RUN_LIVE_PHASE2_UI
-Remove-Item Env:PHASE2_LIVE_EVIDENCE_DIR
-```
-
-Normal test runs skip those live variants. AppTest still drives the actual widgets
-and background service; it is an automated UI run rather than a browser screenshot.
-
-Coverage includes all three completed CLI/Web flows, a separate-process CLI
-restart, a new UI/service instance after file 4, patch-format validation, and
-guards against mode switching or applying mock responses to arbitrary patches.
 
 ## Recorded validation (2026-11-18)
 

@@ -1,4 +1,4 @@
-"""Bounded SSE subscribers; background threads never call Streamlit."""
+"""Bounded SSE subscribers running on daemon background threads."""
 
 import json
 import threading
@@ -106,6 +106,8 @@ class TimelineStreams:
                         if not event:
                             continue
                         data = json.loads(event["data"]) if event["data"] else {}
+                        if not isinstance(data, dict):
+                            continue
                         with self.lock:
                             # Advance only after parsing a complete event.
                             entry.cursor = event["id"] or entry.cursor

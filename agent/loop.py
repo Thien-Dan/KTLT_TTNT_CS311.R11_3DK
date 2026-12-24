@@ -49,10 +49,11 @@ def call_provider(config: AgentConfig, messages: list[dict[str, str]], *, output
     )
     raw_usage = getattr(response, "usage", None)
     usage = TokenUsage(
-        prompt_tokens=getattr(raw_usage, "prompt_tokens", 0) if raw_usage else 0,
-        completion_tokens=getattr(raw_usage, "completion_tokens", 0) if raw_usage else 0,
+        prompt_tokens=int(getattr(raw_usage, "prompt_tokens", 0) or 0) if raw_usage else 0,
+        completion_tokens=int(getattr(raw_usage, "completion_tokens", 0) or 0) if raw_usage else 0,
     )
-    message = response.choices[0].message if response.choices else None
+    choices = getattr(response, "choices", None) or []
+    message = choices[0].message if choices else None
     if output_schema is not None:
         calls = getattr(message, 'tool_calls', None) or []
         function = getattr(calls[0], 'function', None) if len(calls) == 1 else None
@@ -60,6 +61,8 @@ def call_provider(config: AgentConfig, messages: list[dict[str, str]], *, output
                 or not isinstance(function.arguments, str)):
             raise AnalysisFailure('strict_output_missing', 'Provider chưa trả đúng strict output envelope; không nhận content JSON thay thế.', token_usage=usage)
         return calls[0].function.arguments, usage
+    if message is None:
+        return '', usage
     return message.content or '', usage
 
 
